@@ -1,6 +1,6 @@
 # Guion en vivo (6 minutos)
 
-Abre un PowerShell en la raíz de Backend, en la rama de integración de k6. Usa los [comandos de Backend](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/829b51aa69d03201d59b5e99e2e3e08a63810090/scripts/h5/k6/README.md) para la demo local de Catálogo, con `--dashboard`. Deja el manifiesto privado y el token fuera de pantalla.
+Abre un PowerShell en la raíz de Backend, en la rama de integración de k6. Usa los [comandos de Backend](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/870775d0c0990d8fa4f0befa5a3f182ee08ec219/scripts/h5/k6/README.md) para la demo local de Catálogo, con `--dashboard`. Deja el manifiesto privado y el token fuera de pantalla.
 
 | Tiempo | Qué mostrar | Qué decir |
 |---|---|---|
@@ -65,4 +65,4 @@ El dashboard nativo se sirve localmente en `http://127.0.0.1:5665`. Mantén visi
 - **Aislamiento opcional:** ejecútalo en una corrida independiente con `-Profile aislamiento` solo si hay dos consumidores autorizados y el permiso incluye ambos. Esta fase no condiciona la demo principal.
 - **HTML y resultado:** abre `scripts/h5/k6/.local/apim-rate-limit/<run-id>/dashboard.html`; junto a este están `summary.json`, `k6-summary.json` y `evidence-index.json`. `FAIL` indica que no se cumplió un comportamiento esperado; `INCONCLUSIVE` significa que falta evidencia para adjudicarlo; `NOT_RUN` significa que solo se completó validación sin tráfico. Un PASS local es una simulación, no certificación de Azure. RL-06 también necesita evidencia de idempotencia.
 
-Si la ventana efectiva de limitación no cabe en 2–3 minutos, muestra la configuración y el inicio del bloqueo en vivo y presenta la evidencia saneada de una corrida completa previa. Nunca reduzcas `renewal-period`, frecuencia autorizada o límites desplegados para la exposición.
+Si la ventana efectiva de limitación no cabe en 2–3 minutos, muestra la configuración y el inicio del bloqueo en vivo. La recuperación puede cerrarse después con evidencia de una corrida Azure previamente autorizada, indicando revisión, operación y correlación. Si solo existe la simulación local, presenta la recuperación Azure como pendiente o inconclusa; no la uses como evidencia de APIM real. Nunca reduzcas `renewal-period`, frecuencia autorizada o límites desplegados para la exposición.

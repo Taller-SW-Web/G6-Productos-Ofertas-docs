@@ -1,6 +1,6 @@
 # Matriz de k6 H5
 
-Los comandos y la cobertura ejecutable están en [Backend, `scripts/h5/k6/`](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/829b51aa69d03201d59b5e99e2e3e08a63810090/scripts/h5/k6/README.md). Los responsables y criterios oficiales se mantienen en [H5-03](../03_PRUEBAS_DE_PERFORMANCE.md).
+Los comandos y la cobertura ejecutable están en [Backend, `scripts/h5/k6/`](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/870775d0c0990d8fa4f0befa5a3f182ee08ec219/scripts/h5/k6/README.md). Los responsables y criterios oficiales se mantienen en [H5-03](../03_PRUEBAS_DE_PERFORMANCE.md).
 
 | Caso · responsable | Cobertura | Evidencia y límite |
 |---|---|---|
