@@ -24,7 +24,8 @@ $expectedImages = @{
   'taxonomy-svc'=@('ghcr.io/taller-sw-web/g6-productos-ofertas-backend/taxonomy-svc@sha256:9985b160c275137efe427a2e1a6fee8089f17ae011f4f3bc9c1655b3da544ca3')
 }
 $gatewayState = az containerapp show -g $ResourceGroup -n api-gateway -o json | ConvertFrom-Json
-if ($gatewayState.properties.configuration.ingress.external -ne $true -or $gatewayState.properties.configuration.ingress.allowInsecure -ne $false -or @($gatewayState.properties.configuration.ingress.ipSecurityRestrictions).Count -ne 0) {
+$ipRestrictions = @($gatewayState.properties.configuration.ingress.ipSecurityRestrictions | Where-Object { $null -ne $_ })
+if ($gatewayState.properties.configuration.ingress.external -ne $true -or $gatewayState.properties.configuration.ingress.allowInsecure -ne $false -or $ipRestrictions.Count -gt 0) {
     throw 'Gateway no tiene el ingress público HTTPS esperado o conserva restricciones IP.'
 }
 if (-not (@($gatewayState.properties.template.containers[0].env | Where-Object { $_.name -eq 'GATEWAY_CORS_ALLOWED_ORIGINS' }).value -contains 'https://g6-productos-ofertas.vercel.app')) {
