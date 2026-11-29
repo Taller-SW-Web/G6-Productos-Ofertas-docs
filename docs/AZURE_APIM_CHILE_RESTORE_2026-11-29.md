@@ -1,6 +1,6 @@
 # Respaldo y restauración declarativa de APIM Chile
 
-Paquete: `apim-declarative-recovery-20261129.zip` en el contenedor privado `g6-h5-backups` del Storage Account `g6h5backchile261128`. Capturado el 2026-11-29 desde Azure Resource Manager API `2024-05-01`. El paquete contiene el snapshot ARM completo, plantillas ARM divididas por debajo del límite de tamaño, recursos JSON, OpenAPI 3 por API/revisión, 300 operaciones, todas las políticas XML descubiertas y metadatos de dependencias. Cada archivo se incluye en `sha256-manifest.txt`.
+Paquete: `apim-declarative-recovery-20261129-final.zip` en el contenedor privado `g6-h5-backups` del Storage Account `g6h5backchile261128`. Capturado el 2026-11-29 desde Azure Resource Manager API `2024-05-01`. El paquete contiene el snapshot ARM completo, plantillas ARM divididas por debajo del límite de tamaño, recursos JSON, OpenAPI 3 por API/revisión, 300 operaciones, todas las políticas XML descubiertas y metadatos de dependencias. Cada archivo se incluye en `sha256-manifest.txt`.
 
 ## Orden de restauración
 
@@ -56,3 +56,13 @@ Antes del despliegue:
 - El backup nativo complementario (`apim-g6-productos-chile-20261128.apimbackup`) tiene SHA-256 `9f5606633bdad8cc0e6bb51f491f7d116d7f38fb2ef8012b9a3d55c42c3fc4df`; Microsoft garantiza restauración solo 30 días y excluye VNet, identidad, diagnósticos, certificados y contenido del portal. El paquete declarativo en Blob constituye el respaldo duradero, con esos pasos manuales de dependencia.
 
 El deployment publicado de producción, confirmado por el equipo como READY en el commit `02ada63217bfd448c7be621fbadfa6e48a325f64`, reescribe `/api/v1/:path*` al Gateway ACA, no a APIM. El checkout local disponible durante esta verificación estaba en otro commit (`5144ea6b99160251fbc7fdfac9d5b3d38030c551`) y no representa el frontend publicado. No se modificó ni redesplegó el frontend. El Gateway queda accesible directamente con HTTPS público y CORS exacto para la web de producción.
+
+## Fuente canónica del script de encendido
+
+La fuente canónica de `start-9-apps.ps1` es `scripts/azure-h5-chile/start-9-apps.ps1` del repositorio Backend. La copia distribuida aquí debe ser idéntica; verifica después de cambios con PowerShell:
+
+```powershell
+$backend = (Resolve-Path ..\..\..\..\backend\scripts\azure-h5-chile\start-9-apps.ps1).Path
+$docs = (Resolve-Path .\scripts\azure-h5-chile\start-9-apps.ps1).Path
+if ((Get-FileHash $backend -Algorithm SHA256).Hash -ne (Get-FileHash $docs -Algorithm SHA256).Hash) { throw 'Las copias start-9-apps.ps1 divergen.' }
+```

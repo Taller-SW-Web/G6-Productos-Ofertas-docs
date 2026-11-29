@@ -57,21 +57,60 @@ foreach ($app in $apps) {
     }
 }
 
-# Reactiva microservicios primero, Gateway al final. maxReplicas=1 evita cambios de capacidad.
+# Reactiva primero microservicios y deja Gateway al final. ACA puede crear otra revisión al cambiar el escalado;
+# por eso se identifica y valida la revisión efectiva después de minReplicas=1.
 foreach ($app in @('bulk-svc','price-audit-svc','inventory-svc','taxonomy-svc','promotions-svc','catalog-svc','pricing-svc','combos-svc','api-gateway')) {
     $before = az containerapp show -g $ResourceGroup -n $app -o json | ConvertFrom-Json
-    $rev = $before.properties.latestReadyRevisionName
-    az containerapp revision activate -g $ResourceGroup -n $app --revision $rev -o none
-    if ($LASTEXITCODE -ne 0) { throw "No se pudo activar $rev" }
+    if ($LASTEXITCODE -ne 0) { throw "No se pudo leer configuración de $app" }
+    $readyBefore = $before.properties.latestReadyRevisionName
+    if (-not $readyBefore) { throw "$app no tiene latestReadyRevisionName antes de escalar." }
+
+    az containerapp revision activate -g $ResourceGroup -n $app --revision $readyBefore -o none
+    if ($LASTEXITCODE -ne 0) { throw "No se pudo activar $readyBefore" }
     az containerapp update -g $ResourceGroup -n $app --min-replicas 1 --max-replicas 1 -o none
     if ($LASTEXITCODE -ne 0) { throw "No se pudo fijar mínimo 1 para $app" }
+
     $after = az containerapp show -g $ResourceGroup -n $app -o json | ConvertFrom-Json
+    if ($LASTEXITCODE -ne 0) { throw "No se pudo volver a leer $app luego del escalado" }
+    $effectiveRevision = $after.properties.latestRevisionName
+    if (-not $effectiveRevision) { throw "$app no reporta latestRevisionName luego del escalado." }
+    $revision = az containerapp revision show -g $ResourceGroup -n $app --revision $effectiveRevision -o json | ConvertFrom-Json
+    if ($LASTEXITCODE -ne 0) { throw "No se pudo inspeccionar la revisión efectiva $effectiveRevision de $app" }
+    if ($revision.properties.active -ne $true) {
+        az containerapp revision activate -g $ResourceGroup -n $app --revision $effectiveRevision -o none
+        if ($LASTEXITCODE -ne 0) { throw "No se pudo activar revisión efectiva $effectiveRevision de $app" }
+        $revision = az containerapp revision show -g $ResourceGroup -n $app --revision $effectiveRevision -o json | ConvertFrom-Json
+        if ($LASTEXITCODE -ne 0 -or $revision.properties.active -ne $true) { throw "La revisión efectiva $effectiveRevision de $app no está activa." }
+    }
+
+    $actualImages = @($revision.properties.template.containers | ForEach-Object { $_.image } | Sort-Object)
+    $wantedImages = @($expectedImages[$app] | Sort-Object)
+    if (($actualImages -join "`n") -ne ($wantedImages -join "`n")) {
+        throw "La revisión efectiva $effectiveRevision de $app tiene imágenes distintas a las auditadas. No se reasignará tráfico."
+    }
+    if ($app -eq 'api-gateway') {
+        $effectiveCors = @($revision.properties.template.containers[0].env | Where-Object { $_.name -eq 'GATEWAY_CORS_ALLOWED_ORIGINS' }).value
+        if (-not ($effectiveCors -contains 'https://g6-productos-ofertas.vercel.app')) {
+            throw "La revisión efectiva de Gateway ($effectiveRevision) no contiene CORS aprobado."
+        }
+        if ($effectiveRevision -eq 'api-gateway--0000006' -and -not $effectiveCors) {
+            throw 'api-gateway--0000006 debe conservar GATEWAY_CORS_ALLOWED_ORIGINS.'
+        }
+    }
+    if ($app -ne 'api-gateway' -and $after.properties.configuration.ingress.external -ne $false) {
+        throw "$app dejó de tener ingress interno; no se reactivará con exposición pública."
+    }
+
     if ($after.properties.activeRevisionsMode -eq 'Multiple') {
         $latest = $after.properties.latestRevisionName
         $labelArgs = @()
         if ($app -eq 'api-gateway') { $labelArgs = @('--label-weight','g5-h5=0') }
         az containerapp ingress traffic set -g $ResourceGroup -n $app --revision-weight "$latest=100" @labelArgs -o none
-        if ($LASTEXITCODE -ne 0) { throw "No se pudo asignar tráfico a $latest" }
+        if ($LASTEXITCODE -ne 0) { throw "No se pudo asignar tráfico al 100% a $latest de $app" }
+        $trafficState = az containerapp show -g $ResourceGroup -n $app -o json | ConvertFrom-Json
+        if ($LASTEXITCODE -ne 0) { throw "No se pudo comprobar tráfico en $app" }
+        $targetWeight = @($trafficState.properties.configuration.ingress.traffic | Where-Object { $_.revisionName -eq $latest } | Measure-Object -Property weight -Sum).Sum
+        if ([int]$targetWeight -ne 100) { throw "La revisión efectiva $latest de $app no recibió 100% del tráfico." }
     }
 }
 $deadline = (Get-Date).AddMinutes($TimeoutMinutes)

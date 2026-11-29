@@ -81,7 +81,7 @@ El apagado puede dejar el estado `active` de una revisión mientras está en sca
 | Componente | Estado/decisión | Cargo que puede continuar |
 |---|---|---|
 | 9 ACA Consumption apps | Scale-to-zero, configuración/revisiones/secretos/ingress retenidos | Sin cargo de consumo de CPU/memoria con cero réplicas; pueden quedar cargos por solicitudes/telemetría/logs. ACA documenta que cero réplicas no incurre en consumo de recursos ([billing](https://learn.microsoft.com/azure/container-apps/billing)). |
-| APIM Developer | Conservado por bloqueo directo Gateway | Cargo fijo por instancia/capacidad y hora mientras provisionado; sin pausa por CLI que preserve el endpoint y estado. |
+| APIM Developer | Eliminado y ausencia verificada | Sin cargo recurrente de APIM desde su eliminación; restore/recreación futura tendría cargos. |
 | Service Bus Basic principal | Active; 19 colas | Cobro por operaciones/mensajes; los permisos/colas no deben borrarse. La tarifa vigente depende de región, operaciones y moneda ([pricing](https://azure.microsoft.com/en-us/pricing/details/service-bus/)). |
 | Storage backups Standard LRS | Private, mantiene snapshots | Capacidad almacenada, operaciones y transferencia. Mantenerlo hasta definir retención/recuperación; no borrar la única copia. |
 | Log Analytics `law-g6-apim-chile` | Conservado, retención 30 días | Ingesta y retención facturable según volumen/tier; App Insights workspace-based usa ese workspace. |
@@ -89,7 +89,7 @@ El apagado puede dejar el estado `active` de una revisión mientras está en sca
 | VM `rg-g6-productos-azure`, disco y Public IP | Conservados por dependencia de red/backup | VM deallocated evita compute, pero disco y Public IP Standard pueden facturar. |
 | VNet, NSG, subred, managed identities, alert rules | Conservados | VNet/NSG/identidades/reglas ordinarias no suelen tener tarifa propia; Public IP, logs/action receivers y servicios asociados sí pueden facturar. |
 
-No se obtuvo detalle de costos/Cost Management export ni un precio contractual, por lo que no se reportan importes. Revisar Cost Analysis por ResourceId y medidores de facturación antes del cierre final; APIM Developer, disco/IP, Log Analytics y storage son los focos residuales claros.
+No se obtuvo detalle de costos/Cost Management export ni un precio contractual, por lo que no se reportan importes. Revisar Cost Analysis por ResourceId y medidores de facturación antes del cierre final; disco/IP, Log Analytics y storage son los focos residuales claros; APIM ya no genera costos tras su eliminación.
 
 ## GitHub y despliegues
 
@@ -103,9 +103,9 @@ Se conservaron `azure-h5`, `azure-h5-chile` y `azure-h5-pilot-234`, sus secrets/
 | Recursos en `brazilsouth` | Ninguno en la suscripción Azure CLI accesible | Verificado con `az resource list`; confirmar en otros tenants si existen. |
 | `g6-sb-h5-int-32cdqgbnlk7ow` y cuatro alertas | Eliminados | Backup con integridad verificada; ya no quedan namespaces/alertas en los dos grupos antiguos. |
 | `g6-sb-test-261116-axl01` y alertas piloto | Eliminados | Backup con integridad verificada. |
-| Storage de respaldo y APIM | Conservados | No eliminar hasta definir retención o guardar copia independiente y completar migración Gateway. |
+| Storage de respaldo APIM | Conservado privado | Contiene copias verificadas; conservar hasta terminar la retención aprobada. |
 | Identidades H5 de integración/piloto | Conservadas | Verificar consumidores/pipelines ajenos y respaldar IDs/permisos antes de borrar. |
-| APIM | Conservado | No eliminar hasta cumplir criterios del bloqueo específico arriba. |
+| APIM `apim-g6-productos-chile` | Eliminado | Ausente verificado; restaurable desde el respaldo documentado. |
 
 No hay más recursos brasileños que eliminar en el ámbito de la única suscripción visible. El inventario no autoriza borrar ningún recurso adicional sin revisar ResourceId, tags y dependencias compartidas.
 
@@ -120,7 +120,7 @@ az containerapp list -g rg-g6-aca-chile -o table
 az containerapp revision list -g rg-g6-aca-chile -n api-gateway --all -o json
 az servicebus namespace list -o table
 az servicebus queue list -g rg-g6-aca-chile --namespace-name g6-sb-h5-chile-261127 -o table
-az apim show -g rg-g6-aca-chile -n apim-g6-productos-chile -o json
+az resource list -g rg-g6-aca-chile -o json | ConvertFrom-Json | Where-Object { $_.type -eq 'Microsoft.ApiManagement/service' }  # debe devolver vacío
 ```
 
-Las consultas finales confirman el namespace principal Active con 19 colas, 9 apps configuradas en min0/max1, Brasil vacío, APIM Succeeded y los recursos antiguos de SB ausentes. No se encendieron apps; por lo tanto quedan pendientes las pruebas runtime de rutas, JWT G7 positivo/negativo, CORS, Supabase y conectividad Gateway→servicios. Estado documental final: **PASS con validación runtime pendiente**. La limpieza Brasil, consolidación SB y retiro APIM constan como operaciones terminadas. Las pruebas HTTP e integración se difieren hasta el siguiente encendido autorizado; las nueve apps permanecen en cero réplicas.
+Las consultas finales confirman el namespace principal Active con 19 colas, 9 apps configuradas en min0/max1, Brasil vacío, APIM Succeeded y los recursos antiguos de SB ausentes. No se encendieron apps; por lo tanto quedan pendientes las pruebas runtime de rutas, JWT G7 positivo/negativo, CORS, Supabase y conectividad Gateway→servicios. Estado final: APIM eliminado, Gateway directo; las nueve Container Apps apagadas (0 revisiones activas y 0 réplicas). **PASS documental; validación runtime pendiente.** La limpieza Brasil, consolidación SB y retiro APIM constan como operaciones terminadas. Las pruebas HTTP e integración se difieren hasta el siguiente encendido autorizado; las nueve apps permanecen en cero réplicas.
