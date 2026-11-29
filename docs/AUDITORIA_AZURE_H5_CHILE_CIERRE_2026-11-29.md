@@ -74,7 +74,7 @@ Ejecutar desde PowerShell con Azure CLI autenticado y permiso sobre la suscripci
 ./scripts/azure-h5-chile/stop-9-apps.ps1
 ```
 
-El apagado puede dejar el estado `active` de una revisión mientras está en scale-to-zero según el comportamiento de ACA; el script verifica además que el número de réplicas sea cero. No usar `maxReplicas=0`: Azure lo rechaza. El Gateway retiene el ingress/IP actual; el script no elimina autenticación ni abre la red. Para probar llamadas externas se debe mantener APIM operativo hasta desbloquear la ruta directa.
+El apagado puede dejar el estado `active` de una revisión mientras está en scale-to-zero según el comportamiento de ACA; el script verifica además que el número de réplicas sea cero. No usar `maxReplicas=0`: Azure lo rechaza. APIM fue eliminado y el Gateway quedó preparado para acceso HTTPS directo. Las pruebas HTTP de llamadas externas quedan pendientes hasta una futura reactivación controlada de las nueve Container Apps; no requieren mantener APIM.
 
 ## Recursos de Chile preservados y costo residual
 
