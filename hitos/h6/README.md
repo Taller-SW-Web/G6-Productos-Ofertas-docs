@@ -2,11 +2,21 @@
 
 ## Fuente de verdad
 
-[`../HITO_6.md`](../HITO_6.md) contiene la rúbrica, los pesos y el estado inicial. Docs es la fuente normativa; Backend y Frontend deben enlazar al expediente sin copiar definiciones completas. La [matriz de aceptación](MATRIZ_ACEPTACION_H6.md), el [reparto de trabajo](REPARTO_TRABAJO_H6.md) y el [plan de evidencias/demos](PLAN_EVIDENCIAS_Y_DEMOS_H6.md) desarrollan el alcance. La [auditoría textual H5 de los tres repositorios](INVENTARIO_REFERENCIAS_H5.md) y su [inventario CSV por ruta, línea y decisión](INVENTARIO_REFERENCIAS_H5.csv) mantienen la trazabilidad de las referencias conservadas/corregidas.
+[`../HITO_6.md`](../HITO_6.md) contiene la rúbrica, los pesos y el estado inicial. Docs es la fuente normativa; Backend y Frontend deben enlazar al expediente sin copiar definiciones completas. La [matriz de aceptación](MATRIZ_ACEPTACION_H6.md), el [reparto de trabajo](REPARTO_TRABAJO_H6.md) y el [plan de evidencias/demos](PLAN_EVIDENCIAS_Y_DEMOS_H6.md) desarrollan el alcance. Los requisitos H6-03, H6-06 y H6-07 tienen planes especializados: [OWASP](PLAN_PRUEBAS_OWASP_H6.md), [UI/UX P0/P1/P2](PLAN_MEJORAS_UI_UX_H6.md) y [observabilidad/alertas](PLAN_OBSERVABILIDAD_ALERTAS_H6.md). Son diseños/backlog; no certifican implementación ni ejecuciones. La [auditoría textual H5 de los tres repositorios](INVENTARIO_REFERENCIAS_H5.md) y su [inventario CSV por ruta, línea y decisión](INVENTARIO_REFERENCIAS_H5.csv) mantienen la trazabilidad de las referencias conservadas/corregidas.
 
 ## Alcance
 
 H6 cubre resumen funcional, arquitectura final, seguridad OWASP, demo, integración entre módulos, UI/UX, observabilidad y repositorios. La auditoría de funcionalidad H6 abarca los ocho servicios de negocio y API Gateway. Hito 5 permanece histórico; se conservan sus contratos, pruebas, identificadores, actas y evidencias. La vigencia de contratos depende de su versión y aprobación técnica.
+
+## Planes técnicos especializados
+
+| Requisito | Fuente detallada | Responsable | Corte de estado |
+|---|---|---|---|
+| H6-03 OWASP y desarrollo seguro | [Plan de pruebas OWASP](PLAN_PRUEBAS_OWASP_H6.md) | Leonardo López; revisión de código Marco Castilla | Casos diseñados; todos pendientes de ejecución local reproducible. |
+| H6-06 UI/UX P0/P1/P2 | [Plan de mejoras UI/UX](PLAN_MEJORAS_UI_UX_H6.md) | Miguel Taco; auditoría de código Marco Castilla | Backlog acordado; no implementado ni probado por el plan. |
+| H6-07 observabilidad y alertas | [Plan de observabilidad y alertas](PLAN_OBSERVABILIDAD_ALERTAS_H6.md) | Marco Castilla | Diseño pendiente; no se crean/activan recursos ni reglas en este PR. |
+
+Los planes definen por separado acuerdo, diseño, implementación, ejecución de pruebas y evidencia. Toda aceptación de resultado requiere SHA/versión, entorno y alcance observados.
 
 ## Arquitectura y transición APIM
 
