@@ -2,6 +2,8 @@
 
 **Responsable:** Marco Castilla. **Responsables de componentes:** owners técnicos del servicio; auditoría funcional: Miguel Taco/Leonardo López. **Estado:** diseño H6 pendiente de implementación y pruebas. No se declara instrumentación, alertas o dashboard habilitados por este plan ni se crean recursos.
 
+Referencias oficiales de diseño: [Microsoft OpenTelemetry Distro para JavaScript](https://learn.microsoft.com/en-us/javascript/api/overview/azure/monitor-opentelemetry-readme?view=azure-node-latest), [Azure Service Bus end-to-end tracing](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-end-to-end-tracing), [tablas de Application Insights en Log Analytics](https://learn.microsoft.com/en-us/azure/azure-monitor/app/opentelemetry-filter) y [métricas Azure Service Bus](https://learn.microsoft.com/en-us/azure/service-bus-messaging/monitor-service-bus-reference). Confirmar compatibilidad con SDK/SKU actuales antes de implementación.
+
 ## 1. Corte y decisiones de diseño
 
 H6 requiere traza distribuida de nueve componentes, dashboard operativo, dos alertas notificadas y recuperación demostrable. Preferir Microsoft OpenTelemetry Distro compatible con Azure Monitor, Application Insights workspace-based, Log Analytics, Azure Monitor Workbooks y Action Groups. Evitar instrumentar dos veces un mismo proceso con SDKs distintos.
