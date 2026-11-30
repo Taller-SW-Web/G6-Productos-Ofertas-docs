@@ -90,18 +90,86 @@
 
 ### OWASP-H6-ZAP-05 — Baseline pasivo y active scan local acotado
 
-| Campo | Plan |
-|---|---|
-| Categoría | OWASP Top 10:2021 A05 Security Misconfiguration como foco de configuración; ZAP no asigna por sí solo una categoría completa ni certifica seguridad. |
-| Detecta | Hallazgos pasivos de cabeceras/configuración, rutas/documentación expuestas accidentalmente, errores HTTP y una superficie dinámica controlada que requiera seguimiento. |
-| Servicios y endpoint | Solamente base local documentada, importando OpenAPI local `0.7.0-rc.3` y limitando el contexto a `/api/v1/productos/administracion` y `/api/v1/productos`; Gateway/servicio local iniciado en ambiente desechable. |
-| Identidad | Baseline no autenticado; si se requiere sesión autenticada usar context/user de prueba sin almacenar token en reportes. No intentar grants reales. |
-| Preparación | Common §2, ZAP estable fijado por tag/digest antes de correr, validar `BASE_URL` es loopback y no producción/Azure. Excluir operaciones mutantes/carga/operación e idempotencia; límite de solicitudes y rate bajo. |
-| Pasos exactos (baseline, Bash) | `docker run --rm -t -v "${PWD}:/zap/wrk/:rw" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t "$BASE_URL/api/v1/productos/administracion" -m 2 -J zap-baseline.json -r zap-baseline.html`. Primero comprobar manualmente que el target resuelve a loopback; el comando no se ejecuta como parte de este encargo. Ver [ZAP Baseline Scan](https://www.zaproxy.org/docs/docker/baseline-scan/). |
-| Pasos exactos (activo opcional) | Solo tras autorización operativa del owner del entorno, BD aislada y revisión de scope: ZAP API import local, context con allowlist explícita, excluir operaciones `POST/PATCH/DELETE`, prueba activa solo de parámetros de lectura y límites bajos. Registrar versión/policy/alert threshold y ejecutar con `zap-api-scan.py -t openapi-local.yaml -f openapi -J zap-api.json`; revisar manualmente falsos positivos. No ejecutar sobre servicio compartido. |
-| Esperado / seguro | El baseline produce informe legible JSON/HTML, no cambia estado; hallazgos se clasifican por validez/impacto y no se ocultan por threshold. Si el endpoint administrativo responde 401 sin token, capturar ese control; ZAP no lo cuenta automáticamente como aprobación. |
-| Aceptación / rechazo | Aceptar escenario como evidencia ejecutada solo al guardar versión, scope, target local, SHA y reporte revisado; hallazgo High/Critical confirmado o una ruta fuera del allowlist rechaza la validación. ZAP `PASS` no equivale a ausencia de vulnerabilidades. |
-| Demo, responsable y estado | Mostrar baseline reproducible y triage en vivo con datos artificiales. Leonardo López; auditoría de código Marco Castilla. PENDIENTE, no ejecutado. |
+**Categoría:** OWASP Top 10:2021 A05 Security Misconfiguration como foco de configuración; ZAP no asigna por sí solo una categoría completa ni certifica seguridad.
+
+**Detecta:** hallazgos pasivos de cabeceras/configuración, rutas expuestas accidentalmente y errores HTTP en el scope seleccionado. Servicio: API Gateway local y `catalog-svc`; rutas permitidas `/api/v1/productos/administracion` y `/api/v1/productos`, contrastadas con OpenAPI local `0.7.0-rc.3`. La prueba baseline no autentica; si el endpoint devuelve 401 se registra como respuesta observada, no como cobertura autenticada. Para sesiones autenticadas se usaría un contexto ZAP local con usuario de prueba, sin exportar token.
+
+**Límites de seguridad:** Windows PowerShell y el navegador/curl del host utilizan la URL publicada en Windows (por ejemplo, `http://localhost:3000`). El proceso ZAP corre dentro de un contenedor; allí `localhost` designa el propio contenedor. Por ello se le pasa otra URL alcanzable desde su red Docker. Las siguientes instrucciones son para documentar una futura ejecución controlada; no se ejecutaron durante esta corrección.
+
+### Backend ejecutándose en Windows host
+
+Asignar el puerto real usado por el Gateway/servicio local. `curl.exe` consulta desde Windows; ZAP usará `host.docker.internal` para llegar al host desde Docker Desktop:
+
+```powershell
+$HostBaseUrl = 'http://localhost:3000'
+$ZapBaseUrl = 'http://host.docker.internal:3000'
+
+$hostCode = curl.exe --silent --show-error --output NUL --write-out '%{http_code}' "$HostBaseUrl/health/live"
+if ($LASTEXITCODE -ne 0 -or $hostCode -ne '200') { throw "Backend no responde desde Windows: HTTP $hostCode" }
+
+# Comprobación desde un contenedor, previa a ZAP. Debe imprimir HTTP 200.
+$containerCode = docker run --rm curlimages/curl:8.12.1 --silent --show-error --output /dev/null --write-out '%{http_code}' "$ZapBaseUrl/health/live"
+if ($LASTEXITCODE -ne 0 -or $containerCode -ne '200') { throw "Backend no es alcanzable desde Docker: HTTP $containerCode" }
+```
+
+El endpoint de health debe corresponder al Gateway local y responder sin credenciales. Si el proceso escucha únicamente en loopback, Docker Desktop no logra alcanzarlo o Windows Firewall lo bloquea, detenerse y corregir el binding/regla solo en el entorno local autorizado; no abrir puertos a redes públicas. No iniciar ACA ni cambiar recursos compartidos para resolver conectividad.
+
+### Backend ejecutándose en otra red Docker
+
+Usar una red **de prueba aislada** definida por Compose o creada para este propósito, compartida por Backend y contenedor temporal de ZAP. Desde Windows PowerShell, el navegador puede seguir usando el puerto publicado (`$HostBaseUrl`). Desde el contenedor, usar el DNS/alias del servicio y su puerto **interno**, no `localhost` ni la URL del host:
+
+```powershell
+$TestNetwork = 'g6-h6-security-test'
+$BackendService = 'api-gateway'
+$BackendPort = '3000' # sustituir por el puerto interno configurado en el Compose de prueba
+$HostBaseUrl = 'http://localhost:3000' # puerto publicado en Windows, si Compose lo expone
+$ZapBaseUrl = "http://${BackendService}:$BackendPort"
+
+docker network inspect $TestNetwork | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "No existe la red aislada $TestNetwork" }
+
+$containerCode = docker run --rm --network $TestNetwork curlimages/curl:8.12.1 --silent --show-error --output /dev/null --write-out '%{http_code}' "$ZapBaseUrl/health/live"
+if ($LASTEXITCODE -ne 0 -or $containerCode -ne '200') { throw "Backend no es alcanzable en ${TestNetwork}: HTTP $containerCode" }
+```
+
+Sustituir alias/puerto por los del Compose efectivamente probado; comprobar que el servicio escucha en una interfaz accesible dentro de esa red y que ZAP se conectará a la misma. Si la red está aislada de Docker Desktop, crear una red de prueba dedicada y unir únicamente los contenedores desechables necesarios; no reconfigurar una red compartida.
+
+### Baseline pasivo desde PowerShell
+
+Una vez que **la comprobación de conectividad dentro de Docker terminó con HTTP 200**, ejecutar desde el directorio de trabajo donde se guardarán los informes. Reemplazar `:stable` por el digest SHA-256 que se resolvió y registró para esa ejecución, conservando la imagen fijada:
+
+```powershell
+$ZapImage = 'ghcr.io/zaproxy/zaproxy:stable'
+docker pull $ZapImage
+if ($LASTEXITCODE -ne 0) { throw 'No se pudo descargar la imagen ZAP' }
+$ZapImage = docker image inspect $ZapImage --format '{{index .RepoDigests 0}}'
+if ($LASTEXITCODE -ne 0 -or $ZapImage -notmatch '@sha256:[0-9a-f]{64}$') { throw 'No se pudo fijar el digest de la imagen ZAP' }
+
+docker run --rm -t --mount "type=bind,source=$($PWD.Path),target=/zap/wrk" $ZapImage zap-baseline.py `
+  -t "$ZapBaseUrl/api/v1/productos/administracion" -m 2 `
+  -J /zap/wrk/zap-baseline.json -r /zap/wrk/zap-baseline.html
+```
+
+Si se eligió red Docker dedicada para Backend, añadir `--network $TestNetwork` a `docker run`; si Backend corre en el host, omitirlo para usar la red predeterminada de Docker Desktop y `host.docker.internal`. Confirmar que `--mount` apunta al directorio intencional de informes. El baseline ZAP hace spider y análisis pasivo, no envía ataques activos; ver [ZAP Baseline Scan](https://www.zaproxy.org/docs/docker/baseline-scan/). Aun así, mantener el alcance local y el entorno descartable de este expediente.
+
+### Active scan opcional, condicionado y no ejecutado
+
+Un active scan solamente procede con autorización operativa independiente del owner, Backend local aislado, datos artificiales/base descartable, allowlist revisada y rate/límite bajo. Prohibido dirigirlo a Azure compartido, producción, APIM/Gateway compartido o servicios de terceros. Preparar una especificación de trabajo `openapi-h6-readonly.yaml` derivada del OpenAPI normativo y revisada por el owner: incluir **solo** los `GET` autorizados y reemplazar en esa copia el servidor relativo `/api/v1` por la base alcanzable desde el contenedor (`$ZapBaseUrl/api/v1`). No editar el contrato fuente. Añadir archivo de contexto ZAP con include-regex limitado a esas rutas; excluir cualquier operación mutante, carga masiva, idempotencia, seguridad y administración. Revisar manualmente servidor, paths, métodos y contexto antes del comando y después verificar que reportes no contienen otras rutas.
+
+Con `$ZapImage` fijada por digest según el paso anterior, `$ZapBaseUrl` comprobada desde contenedor y `$PWD` apuntando a la carpeta con ambos archivos:
+
+```powershell
+docker run --rm -t --mount "type=bind,source=$($PWD.Path),target=/zap/wrk" $ZapImage zap-api-scan.py `
+  -t /zap/wrk/openapi-h6-readonly.yaml -f openapi `
+  -n /zap/wrk/zap-h6-readonly.context -c /zap/wrk/zap-api-readonly.conf `
+  -J /zap/wrk/zap-api.json -r /zap/wrk/zap-api.html
+```
+
+Añadir `--network $TestNetwork` solo para la red de prueba dedicada. El API Scan importa OpenAPI y luego hace active scan; inspeccionar la allowlist/contexto y configurar el perfil de reglas antes. Registrar imagen/digest, versión/policy, URLs y métodos de scope, recuento de requests y falsos positivos. Para referencias de uso de imagen/mount, parámetros (`-n`, `-c`, `-J`) y modo seguro, consultar [ZAP API Scan](https://www.zaproxy.org/docs/docker/api-scan/); el modo `-S` de esa herramienta es baseline, no active scan.
+
+**Resultado seguro esperado:** baseline genera reportes JSON/HTML en el directorio montado y no altera estado; las respuestas 401 se registran, no se califican como prueba de auth aprobada. Un active scan solo puede tocar recursos de lectura de prueba dentro de allowlist. Clasificar hallazgos por validez/impacto; no ocultarlos por threshold. Aceptar la evidencia únicamente al asociarla con SHA, imagen/digest, versión, scope, entorno y revisión manual. ZAP `PASS` no equivale a ausencia de vulnerabilidades.
+
+**Evidencia y demostración:** informar conectividad host y contenedor por separado, HTTP status, imagen/digest, SHA, allowlist/contexto, request count, reportes redactados y clasificación. En vivo, mostrar primero las dos comprobaciones de conectividad y luego el baseline; el active scan requiere autorización separada. Owner: Leonardo López; auditoría de código: Marco Castilla. **Estado: PENDIENTE, no ejecutado.**
 
 ## 4. Evidencias complementarias de desarrollo seguro
 
