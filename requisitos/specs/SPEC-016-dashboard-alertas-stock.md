@@ -99,4 +99,6 @@ Producto, categoría, marca, SKU, ubicación y estado.
 - decisiones de empaque/despacho.
 # Trazabilidad de contrato H5 (propuesta SEMIFINAL_G6)
 
-El endpoint operativo `GET /inventario/dashboard` acepta únicamente `sku` y `locationId`; no se deben enviar ni tratar como aplicados los filtros `productoId`, `categoriaId` o `marcaId`. La evolución de esos filtros depende de un adaptador backend a la población vendible de Catalog mediante `POST /interno/productos/skus/filtrar`, pendiente de implementación y autorización G7. Mientras tanto, parámetros desconocidos responden `400 VALIDACION`. Alertas y ubicaciones están especificadas en OpenAPI `0.7.0-rc.3`, `APPROVED_G6`, pero siguen `PENDIENTE_ENDPOINT_HTTP`.
+El endpoint operativo `GET /inventario/dashboard` acepta únicamente `sku` y `locationId`; no se deben enviar ni tratar como aplicados los filtros `productoId`, `categoriaId` o `marcaId`. La evolución de esos filtros depende de un adaptador backend a la población vendible de Catalog mediante `POST /interno/productos/skus/filtrar`, pendiente de implementación y autorización G7. Mientras tanto, parámetros desconocidos responden `400 VALIDACION`.
+
+Backend ya implementa y enruta `GET /inventario/alertas` (H01) y `GET /inventario/ubicaciones` (H02). El [OpenAPI 0.7.0-rc.3](../../contratos/http/openapi.yaml) registra ambas operaciones como `IMPLEMENTADO_BACKEND_PENDIENTE_VERIFICACION`. Quedan pendientes la verificación autenticada a través del Gateway directo de Chile y la confirmación del grant efectivo de G7.
