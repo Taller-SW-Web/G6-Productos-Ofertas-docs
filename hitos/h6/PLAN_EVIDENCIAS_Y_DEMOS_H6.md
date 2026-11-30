@@ -8,11 +8,11 @@ Recorrer procesos principales de la aplicación y servicios reales con usuarios/
 
 ## UI/UX
 
-Recorridos: (1) inicio y personalización; (2) Catalog e Inventory; (3) Pricing; (4) Bulk; (5) accesibilidad y responsive. Mostrar P0: errores contextuales recuperables, skeletons, carga/éxito/fallo, validación y foco, protección contra pérdida/duplicación, eficiencia de solicitudes y progreso Bulk. P1: microinteracciones, estados vacíos, jerarquía/navegación, tablas/búsquedas/filtros/paginación, accesibilidad/responsive y confirmaciones. P2: dashboard configurable, accesos rápidos, favoritos y persistencia de preferencias no sensibles. La interacción en vivo es evidencia principal; Playwright/a11y/CI son respaldo. No exigir capturas comparativas.
+El backlog ejecutable está en [Plan de mejoras UI/UX H6](PLAN_MEJORAS_UI_UX_H6.md): ocho tareas P0, ocho P1 y cinco P2, a cargo de Miguel Taco. Recorridos: (1) inicio y personalización; (2) Catalog e Inventory; (3) Pricing; (4) Bulk; (5) accesibilidad y responsive. El plan toma el Design System y las decisiones UX internas; la referencia externa [build-for-good-ux-skill](https://github.com/alper-dev/build-for-good-ux-skill) inspira la calidad de estados y recuperación, sin copiar código ni cambiar contratos. La interacción en vivo es evidencia principal; Playwright/a11y/CI son respaldo. No exigir capturas comparativas. Ninguna mejora se declara implementada por este plan.
 
 ## OWASP y desarrollo seguro
 
-Realizar pruebas activas localmente con bases descartables: auth sin JWT, JWT inválido y válido; autorización sin permisos; entradas SQLi verificando integridad; salida XSS segura; ZAP dinámico solo en entorno autorizado. Mostrar también los controles existentes CodeQL, Gitleaks y análisis de dependencias con sus resultados CI. Elegir al menos dos pruebas OWASP distintas para demostrar; el material no afirma que se hayan ejecutado.
+Seguir el [Plan de pruebas OWASP H6](PLAN_PRUEBAS_OWASP_H6.md), a cargo de Leonardo López, con auditoría de código de Marco. Ejecutar en local con base descartable, datos artificiales y credenciales de test; incluye autenticación, autorización, SQLi, XSS y ZAP con alcance controlado. Mostrar también CodeQL, Gitleaks y análisis de dependencias con sus resultados CI. Elegir al menos dos pruebas OWASP distintas para demostrar. El plan no afirma que se hayan ejecutado.
 
 Respaldo mínimo: instrucciones reproducibles, matriz de casos/esperados/resultado, colección/configuración de ejecución, resumen y enlaces a artefactos CI existentes. Registrar SHA, entorno y alcance. No conservar payloads destructivos ni datos reales.
 
@@ -22,7 +22,7 @@ Demostración preferida: observar dato inicial en consumidor externo, realizar u
 
 ## Observabilidad
 
-Demostrar en Azure trazas entre servicios, logs/métricas y correlación, dashboard operativo, al menos dos alertas reales con notificación y recuperación de incidente. Preferir OTel Distro/integración Azure Monitor y recursos existentes; evitar SDK duplicado. Hasta la ejecución, todo se mantiene como objetivo H6 pendiente. Respaldo: configuración pertinente y enlaces a alertas/consultas/ejecuciones sin secretos.
+Seguir el [Plan de observabilidad y alertas H6](PLAN_OBSERVABILIDAD_ALERTAS_H6.md), responsable Marco Castilla. Demostrar en Azure trazas entre servicios, logs/métricas y correlación, dashboard operativo, al menos dos alertas reales con notificación y recuperación de incidente. Preferir OTel Distro/integración Azure Monitor y recursos verificados; evitar SDK duplicado. El corte Chile 29/11/2026 documenta ACA scale-to-zero, Service Bus Basic Active y APIM retirado; revalidar estado antes de operar. Hasta ejecución, toda instrumentación, panel y alerta permanece como diseño H6 pendiente. No crear recursos ni alterar configuración como parte del expediente documental.
 
 ## Arquitectura y transición APIM
 
