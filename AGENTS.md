@@ -1,10 +1,8 @@
 # Instrucciones para agentes de G6 Productos y Ofertas
 
-## Objetivo vigente — Hito 5
+## Objetivo académico vigente — Hito 6
 
-> CI/CD incluyendo revision Seguridad — Evidencia de Pruebas de integración — Evidencia de Pruebas de performance — Uso de API Management y Mecanismo asincrónico entre Microservicios
-
-Los cuatro criterios y sus evidencias se registran en [hitos/HITO_5.md](hitos/HITO_5.md). H4 es el hito anterior y su AsyncAPI se conserva en `contratos/historico/h4/`; los contratos canónicos H5 son `contratos/http/openapi.yaml` y `contratos/eventos/asyncapi.yaml` (`0.7.0-rc.3`, aprobación G6 `APPROVED_G6`; baseline técnica `SEMIFINAL_G6`). Mantén la norma vigente de Azure Service Bus Basic y no infieras implementación, homologación o despliegue desde la documentación.
+La entrega está prevista para el 12/12/2026. Docs es la fuente normativa de objetivos y criterios en [`hitos/HITO_6.md`](hitos/HITO_6.md), con matriz en [`hitos/h6/MATRIZ_ACEPTACION_H6.md`](hitos/h6/MATRIZ_ACEPTACION_H6.md). Hito 5 y sus identificadores permanecen como antecedentes técnicos e históricos; no se renombra ni reescribe su evidencia. Los contratos HTTP/AsyncAPI conservan vigencia por su versión y aprobación técnica, no por el número del hito académico. El frontend usa temporalmente Gateway HTTPS directo: APIM fue retirado el 29/11/2026 y su restauración está prevista antes de la presentación H6, no está desplegado actualmente según ese corte.
 
 Para tareas de mensajería H5, la matriz de implementación Service Bus es la fuente única del seguimiento por flujo: [MATRIZ-IMPLEMENTACION-SERVICE-BUS-H5.md](integraciones/MATRIZ-IMPLEMENTACION-SERVICE-BUS-H5.md). Léela junto con la ADR, topología y plan H5 indicados abajo.
 

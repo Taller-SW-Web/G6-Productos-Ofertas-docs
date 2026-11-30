@@ -12,11 +12,13 @@ La documentación sigue un enfoque **contract-first**: las reglas funcionales, c
 
 ---
 
-## Hito 5 — objetivo vigente
+## Hito 6 — objetivo académico vigente
 
-> CI/CD incluyendo revision Seguridad — Evidencia de Pruebas de integración — Evidencia de Pruebas de performance — Uso de API Management y Mecanismo asincrónico entre Microservicios
+La entrega está prevista para el **12 de diciembre de 2026**. Docs mantiene la fuente normativa y el estado verificable del expediente en [HITO_6.md](hitos/HITO_6.md) y [el índice H6](hitos/h6/README.md). Hito 5 se conserva como antecedente histórico; sus contratos técnicos no pierden vigencia por el cambio de hito académico.
 
-Los cuatro criterios de aceptación y su seguimiento independiente están en [Hito 5](hitos/HITO_5.md). H4 es histórico; sus contratos se preservan bajo `contratos/historico/h4/`.
+El estado operativo fechado indica APIM Chile retirado el 29/11/2026 y frontend usando temporalmente el Gateway HTTPS directo. La restauración de APIM está prevista antes de la presentación y requiere verificación posterior; véase [retirada](docs/RETIRADA_APIM_CHILE_2026-11-29.md) y [restauración](docs/AZURE_APIM_CHILE_RESTORE_2026-11-29.md).
+
+H5 conserva sus criterios, contratos y evidencia histórica en [HITO_5.md](hitos/HITO_5.md) y [h5/](hitos/h5/). El estado y expediente académico vigentes se definen exclusivamente en los documentos H6 enlazados arriba.
 
 ## 1. Alcance del módulo
 

@@ -1,0 +1,25 @@
+# Hito 6 — índice y reglas del expediente
+
+## Fuente de verdad
+
+[`../HITO_6.md`](../HITO_6.md) contiene la rúbrica, los pesos y el estado inicial. Docs es la fuente normativa; Backend y Frontend deben enlazar al expediente sin copiar definiciones completas. La [matriz de aceptación](MATRIZ_ACEPTACION_H6.md), el [reparto de trabajo](REPARTO_TRABAJO_H6.md) y el [plan de evidencias/demos](PLAN_EVIDENCIAS_Y_DEMOS_H6.md) desarrollan el alcance.
+
+## Alcance
+
+H6 cubre resumen funcional, arquitectura final, seguridad OWASP, demo, integración entre módulos, UI/UX, observabilidad y repositorios. La auditoría de funcionalidad H6 abarca los ocho servicios de negocio y API Gateway. Hito 5 permanece histórico; se conservan sus contratos, pruebas, identificadores, actas y evidencias. La vigencia de contratos depende de su versión y aprobación técnica.
+
+## Arquitectura y transición APIM
+
+El diagrama de despliegue final será editable `.drawio`; crear una base Mermaid y reproducirla/editarla en draw.io. Debe incluir únicamente componentes y conexiones confirmados: Vercel, APIM restaurado, Gateway, ocho servicios, Container Apps/red, Service Bus Basic, Supabase PostgreSQL/Storage, identidad G7, consumidores externos, Application Insights, Log Analytics, Azure Monitor y alertas, según aplique y se verifique.
+
+Estado temporal documentado: APIM Chile fue retirado el 29/11/2026; el frontend publicado utiliza Gateway HTTPS directo. Arquitectura objetivo para presentación: `Frontend / consumidores → APIM → API Gateway → microservicios`. Modo temporal: `Frontend / consumidores → API Gateway → microservicios`. APIM debe restaurarse poco antes de la presentación; este plan no afirma que esté restaurado ni autoriza hacerlo ahora. Ver fuentes operativas fechadas en la raíz de Docs: `docs/RETIRADA_APIM_CHILE_2026-11-29.md` y `docs/AZURE_APIM_CHILE_RESTORE_2026-11-29.md`.
+
+Criterios para transición: configuración del destino HTTP del frontend; lógica comercial inalterada; sin doble prefijo `/api/v1`; JWT G7, roles, scopes y CORS compatibles en ambos modos; correlación/observabilidad verificables; consumidores externos contractualmente compatibles; retorno temporal a Gateway directo sin revertir negocio; y verificación de autenticación, rate limiting, cuotas y demás políticas APIM aprobadas. Cada estado se registra como recurso disponible, configuración, despliegue, ejecución, resultado de pruebas o certificación funcional; no se infiere uno de otro.
+
+## Política local/Azure
+
+Preferir local si simplifica el trabajo: UI/UX, pruebas OWASP activas con datos descartables, backend/PostgreSQL cuando sea viable. Usar Azure si replicar el servicio/integración local es más complejo, incluyendo Service Bus, Application Insights/alertas e integraciones externas reales. Encender recursos Azure requerirá un encargo operativo separado.
+
+## Estados
+
+Cada criterio comienza pendiente salvo evidencia H6 comprobable. Mantener separados requisito académico, alcance G6, criterios internos, dependencias, evidencia prevista, implementación real y resultado real de pruebas. No usar PASS, COMPLETADO ni CERTIFICADO sin evidencia asociada a commit/versión, entorno y alcance.
