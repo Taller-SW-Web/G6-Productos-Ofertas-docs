@@ -2,7 +2,7 @@
 
 ## Fuente de verdad
 
-[`../HITO_6.md`](../HITO_6.md) contiene la rúbrica, los pesos y el estado inicial. Docs es la fuente normativa; Backend y Frontend deben enlazar al expediente sin copiar definiciones completas. La [matriz de aceptación](MATRIZ_ACEPTACION_H6.md), el [reparto de trabajo](REPARTO_TRABAJO_H6.md) y el [plan de evidencias/demos](PLAN_EVIDENCIAS_Y_DEMOS_H6.md) desarrollan el alcance.
+[`../HITO_6.md`](../HITO_6.md) contiene la rúbrica, los pesos y el estado inicial. Docs es la fuente normativa; Backend y Frontend deben enlazar al expediente sin copiar definiciones completas. La [matriz de aceptación](MATRIZ_ACEPTACION_H6.md), el [reparto de trabajo](REPARTO_TRABAJO_H6.md) y el [plan de evidencias/demos](PLAN_EVIDENCIAS_Y_DEMOS_H6.md) desarrollan el alcance. La [auditoría textual H5 de los tres repositorios](INVENTARIO_REFERENCIAS_H5.md) y su [inventario CSV por ruta, línea y decisión](INVENTARIO_REFERENCIAS_H5.csv) mantienen la trazabilidad de las referencias conservadas/corregidas.
 
 ## Alcance
 
