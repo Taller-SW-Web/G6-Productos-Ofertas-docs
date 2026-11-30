@@ -12,17 +12,30 @@ La documentación sigue un enfoque **contract-first**: las reglas funcionales, c
 
 ---
 
-## Hito 5 — objetivo vigente
+## Hito 6 — objetivo académico vigente
 
-> CI/CD incluyendo revision Seguridad — Evidencia de Pruebas de integración — Evidencia de Pruebas de performance — Uso de API Management y Mecanismo asincrónico entre Microservicios
+La entrega está prevista para el **12 de diciembre de 2026**. Docs mantiene la fuente normativa y el estado verificable del expediente en [HITO_6.md](hitos/HITO_6.md) y [el índice H6](hitos/h6/README.md). Hito 5 se conserva como antecedente histórico; sus contratos técnicos no pierden vigencia por el cambio de hito académico.
 
-Los cuatro criterios de aceptación y su seguimiento independiente están en [Hito 5](hitos/HITO_5.md). H4 es histórico; sus contratos se preservan bajo `contratos/historico/h4/`.
+El estado operativo fechado indica APIM Chile retirado el 29/11/2026 y frontend usando temporalmente el Gateway HTTPS directo. La restauración de APIM está prevista antes de la presentación y requiere verificación posterior; véase [retirada](docs/RETIRADA_APIM_CHILE_2026-11-29.md) y [restauración](docs/AZURE_APIM_CHILE_RESTORE_2026-11-29.md).
+
+### Estado técnico y operativo de mensajería y borde (corte 29/11/2026)
+
+- **Decisión:** Azure Service Bus Basic continúa adoptado para mensajería interna entre bounded contexts G6. Los contratos externos usan HTTP autenticado; la arquitectura objetivo de presentación incluye APIM antes del Gateway.
+- **Infraestructura aprovisionada:** la auditoría de cierre de Chile registra el namespace principal `g6-sb-h5-chile-261127` en estado Active y 19 colas; respaldos e integridad fueron verificados. Nueve Container Apps permanecen en scale-to-zero. APIM Chile fue eliminado tras respaldar su configuración.
+- **Implementación:** existe código y configuración en distintos flujos; no se presume habilitación global a partir de infraestructura. La matriz Service Bus conserva estado, SHA y dependencias por flujo.
+- **Pruebas:** la auditoría post-retiro no ejecutó pruebas runtime porque las apps permanecen apagadas. El piloto Pricing/Price Audit y cualquier evidencia previa mantienen su alcance/SHA originales.
+- **Operación actual documentada:** Gateway HTTPS directo es el camino temporal; APIM no está restaurado en el corte. Su restauración se prevé antes de H6 y requiere pruebas posteriores.
+- **Pendiente para H6:** certificar por servicio/flujo implementación, autenticación, pruebas, despliegue, integraciones externas y observabilidad con evidencia correspondiente.
+
+Fuentes: [cierre Azure Chile](docs/AUDITORIA_AZURE_H5_CHILE_CIERRE_2026-11-29.md), [retiro APIM](docs/RETIRADA_APIM_CHILE_2026-11-29.md), [restauración APIM](docs/AZURE_APIM_CHILE_RESTORE_2026-11-29.md) y [matriz de flujos Service Bus](integraciones/MATRIZ-IMPLEMENTACION-SERVICE-BUS-H5.md).
+
+H5 conserva sus criterios, contratos y evidencia histórica en [HITO_5.md](hitos/HITO_5.md) y [h5/](hitos/h5/). El estado y expediente académico vigentes se definen exclusivamente en los documentos H6 enlazados arriba.
 
 ## 1. Alcance del módulo
 
 ### Seguimiento de mensajería H5
 
-El [registro de compatibilidad Backend H5](integraciones/COMPATIBILIDAD-BACKEND-CONTRATOS-H5.md) identifica ajustes prescritos y estados sin atribuirlos como aplicados. La [matriz única de implementación Service Bus H5](integraciones/MATRIZ-IMPLEMENTACION-SERVICE-BUS-H5.md) registra relaciones, handlers, evidencia por SHA, dependencias y fases de ejecución. Los 40 mensajes y 18 pares heredados H4 son inventarios lógicos, no prueba de colas o handlers. Para tareas H5, consulta esta matriz junto con la ADR, topología y plan H5. El piloto Pricing/Price Audit es parcial y no representa una migración global.
+El [registro de compatibilidad Backend H5](integraciones/COMPATIBILIDAD-BACKEND-CONTRATOS-H5.md) identifica ajustes prescritos y estados sin atribuirlos como aplicados. La [matriz única de implementación Service Bus H5](integraciones/MATRIZ-IMPLEMENTACION-SERVICE-BUS-H5.md) registra relaciones, handlers, evidencia por SHA, dependencias y fases de ejecución. Los 40 mensajes y 18 pares heredados H4 son inventarios lógicos, no prueba de colas o handlers. Para tareas H5, consulta esta matriz junto con la ADR, topología y plan H5. El namespace Chile y sus 19 colas cuentan con evidencia de aprovisionamiento; las colas no acreditan consumers funcionales. El piloto Pricing/Price Audit es parcial y no representa una migración global.
 
 Productos y Ofertas cubre 16 funcionalidades principales:
 
@@ -94,7 +107,7 @@ El inventario detallado de funcionalidades, responsables y artefactos canónicos
 
 ## 2. Cómo navegar este repositorio
 
-La [nota de retiro fusionado de CI/CD Oracle y de infraestructura VM/Compose](ops/RETIRO-INFRAESTRUCTURA-ORACLE-VM.md) registra el merge de Backend #245 y enlaza los SHA y ejecuciones de CI verificadas. Los artefactos retirados siguen disponibles en el historial Git; Azure Container Apps H5 permanece como operación vigente. El cierre no declara migrada completamente la mensajería H5.
+La [nota de retiro fusionado de CI/CD Oracle y de infraestructura VM/Compose](ops/RETIRO-INFRAESTRUCTURA-ORACLE-VM.md) registra el merge de Backend #245 y enlaza los SHA y ejecuciones de CI verificadas. Los artefactos retirados siguen disponibles en el historial Git. Según el corte Chile del 29/11/2026, las nueve apps ACA están conservadas en scale-to-zero, Service Bus está Active y APIM se eliminó. Véanse las fuentes operativas enlazadas arriba; no se declara migrada completamente la mensajería H5.
 
 | Artefacto | Ubicación | Propósito |
 |---|---|---|
@@ -114,8 +127,8 @@ La [nota de retiro fusionado de CI/CD Oracle y de infraestructura VM/Compose](op
 | AsyncAPI H5 canónico | [`contratos/eventos/asyncapi.yaml`](contratos/eventos/asyncapi.yaml) | Contrato `0.7.0-rc.3`; `APPROVED_G6`, baseline técnica `SEMIFINAL_G6` |
 | Catálogo de errores | [`contratos/http/catalogo-errores.md`](contratos/http/catalogo-errores.md) | Semántica estable de errores del módulo |
 | Catálogo de eventos | [`contratos/eventos/catalogo-eventos.md`](contratos/eventos/catalogo-eventos.md) | Eventos publicados y consumidos |
-| Arquitectura objetivo H5 | [`arquitectura/decisiones/ADR-H5-SERVICE-BUS-BASIC.md`](arquitectura/decisiones/ADR-H5-SERVICE-BUS-BASIC.md) | Azure Service Bus Basic interno G6, adoptado; piloto aislado #234 validado; implementación compartida y verificaciones globales pendientes |
-| Topología y operación H5 | [`contratos/eventos/TOPOLOGIA-SERVICE-BUS-BASIC-H5.md`](contratos/eventos/TOPOLOGIA-SERVICE-BUS-BASIC-H5.md), [`arquitectura/operacion-service-bus-basic-h5.md`](arquitectura/operacion-service-bus-basic-h5.md) | Arquitectura adoptada; piloto aislado Pricing → Price Audit validado en Azure según #234; recursos y activación compartidos pendientes de verificar |
+| Decisión de mensajería H5 (fuente técnica) | [`arquitectura/decisiones/ADR-H5-SERVICE-BUS-BASIC.md`](arquitectura/decisiones/ADR-H5-SERVICE-BUS-BASIC.md) | Azure Service Bus Basic interno G6, adoptado; recursos Chile aprovisionados según auditoría 29/11; implementación y pruebas por flujo/SHA |
+| Topología y operación Service Bus | [`contratos/eventos/TOPOLOGIA-SERVICE-BUS-BASIC-H5.md`](contratos/eventos/TOPOLOGIA-SERVICE-BUS-BASIC-H5.md), [`arquitectura/operacion-service-bus-basic-h5.md`](arquitectura/operacion-service-bus-basic-h5.md) | Decisión/topología H5 preservadas; namespace Chile Active con 19 colas; consumers no se presumen desplegados o probados |
 
 | Inventario y frontera H5 | [`contratos/eventos/INVENTARIO-40-MENSAJES-H5.md`](contratos/eventos/INVENTARIO-40-MENSAJES-H5.md), [`integraciones/MATRIZ-EXTERNOS-ASYNCAPI-H5.md`](integraciones/MATRIZ-EXTERNOS-ASYNCAPI-H5.md) | 40 mensajes H4, 13 asignaciones a G5, 18 pares internos H4; transición externa HTTP bajo hipótesis G5 de planificación |
 | Baseline HTTP H5 y propuesta G5–G6 | [`contratos/http/PROPUESTA-OPERACIONES-CUPONES-H5.md`](contratos/http/PROPUESTA-OPERACIONES-CUPONES-H5.md), [`integraciones/REFERENCIA-G5-G6-H5-REVISION-01.md`](integraciones/REFERENCIA-G5-G6-H5-REVISION-01.md) | Cuatro rutas externas incluidas en OpenAPI `0.7.0-rc.3`, `APPROVED_G6`; homologación formal y grants G7 pendientes |
@@ -170,9 +183,9 @@ Ante una diferencia entre documentación narrativa y un contrato ejecutable, se 
 
 ## 4. Arquitectura
 
-### Mensajería H5 — decisión vigente
+### Mensajería interna y borde externo — decisión y estado operativo
 
-G6 adoptó Azure Service Bus Basic exclusivamente para comunicación asíncrona interna entre sus bounded contexts. Las integraciones externas son HTTP autenticado por APIM/Gateway; no se exponen credenciales ni acceso directo al broker. El broker del runtime H4 permanece sujeto a su compatibilidad transitoria. La adopción arquitectónica no equivale a migración global. El piloto aislado Pricing → Price Audit cuenta con pruebas Azure reales según [Backend #234](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/issues/234); esto no acredita vigencia de sus recursos, release de aplicaciones compartidas, infraestructura compartida, migración global, autorización G7 ni homologación G5. Para la frontera G5–G6 H5, la aceptación se asume solo para planificación conforme a [`G5-G6-H5-REVISION-01`](integraciones/REFERENCIA-G5-G6-H5-REVISION-01.md); homologación bilateral efectiva, grants G7, implementación, E2E y despliegue se acreditan por separado.
+La decisión adoptada por G6 es Azure Service Bus Basic para mensajería interna; no es una nueva decisión académica H6. La infraestructura de Chile está aprovisionada: namespace principal Active y 19 colas según auditoría 29/11/2026. Código/configuración, pruebas, despliegue y autorización se verifican por flujo y SHA; el piloto #234 no prueba migración global. APIM se retiró temporalmente y Gateway HTTPS directo es el modo documentado mientras las Container Apps permanecen en scale-to-zero. Se prevé restaurar APIM antes de H6; no está restaurado en ese corte. Grants G7 y homologación externa conservan estado específico por operación.
 
 Para mensajería H5 consultar primero la [ADR](arquitectura/decisiones/ADR-H5-SERVICE-BUS-BASIC.md), la [topología](contratos/eventos/TOPOLOGIA-SERVICE-BUS-BASIC-H5.md) y el [plan de migración](integraciones/PLAN-MIGRACION-MENSAJERIA-H5.md). El AsyncAPI H4 se conserva por sus semánticas funcionales; no se derivan de él infraestructura, colas o bindings H5. Véase el [índice de transición](integraciones/INDICE-TRANSICION-MENSAJERIA-H4-H5.md).
 
@@ -454,11 +467,13 @@ Este repositorio busca mantener:
 
 ---
 
-## 14. Próxima evolución documental
+## 14. Decisión y estado operativo de mensajería
 
 ### Decisión H5 adoptada: Azure Service Bus Basic
 
-H4 conserva RabbitMQ como arquitectura histórica en snapshots y fixtures; H5 canónico usa Service Bus Basic interno y fronteras externas HTTP autenticadas. G6 adoptó Azure Service Bus Basic exclusivamente para flujos internos H5. Los consumidores externos G1–G5 acceden a G6 por HTTP autenticado; G7 conserva la autoridad de identidad y grants. Para las 13 asignaciones históricas de `modulo-ventas`, la aceptación de la propuesta G5–G6 se asume solo para planificación; homologación bilateral efectiva y autorización G7 siguen pendientes. Decisión interna, homologación, grants, implementación, pruebas y despliegue son estados separados; ninguno se presume alcanzado por estos documentos.
+H4 conserva RabbitMQ como arquitectura histórica en snapshots y fixtures; H5 canónico usa Service Bus Basic interno y fronteras externas HTTP autenticadas. G6 adoptó Azure Service Bus Basic exclusivamente para flujos internos. H5 se refiere al origen de la decisión técnica y no es el hito académico vigente. Los consumidores externos G1–G5 acceden a G6 por HTTP autenticado; G7 conserva la autoridad de identidad y grants. Para las 13 asignaciones históricas de `modulo-ventas`, la aceptación de la propuesta G5–G6 se asume solo para planificación; homologación bilateral efectiva y autorización G7 siguen pendientes. Decisión interna, homologación, grants, implementación, pruebas y despliegue son estados separados; ninguno se presume alcanzado por estos documentos.
+
+Estado de infraestructura posterior: namespace Service Bus Chile Active con 19 colas; APIM retirado el 29/11/2026 y Gateway HTTPS directo temporal, según [auditoría](docs/AUDITORIA_AZURE_H5_CHILE_CIERRE_2026-11-29.md). Las pruebas runtime post-retiro no se ejecutaron con apps ACA en scale-to-zero. Este estado documentado no certifica todos los flujos; usar la matriz por flujo/SHA y preparar H6 según su expediente.
 
 Basic no ofrece topics, sessions, detección de duplicados administrada ni `DefaultMessageTimeToLive`; el máximo de 256 KB incluye propiedades. La expiración comercial de reservas depende del estado y `expires_at` autoritativo de Inventario, no del TTL del broker. Véanse la [ADR adoptada](arquitectura/decisiones/ADR-H5-SERVICE-BUS-BASIC.md), la [topología H5](contratos/eventos/TOPOLOGIA-SERVICE-BUS-BASIC-H5.md) y el [plan de migración](integraciones/PLAN-MIGRACION-MENSAJERIA-H5.md).
 

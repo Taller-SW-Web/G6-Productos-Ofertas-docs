@@ -1,6 +1,6 @@
 # Arquitectura del Módulo de Productos y Ofertas
 
-**Fecha de actualización:** 2026-11-22
+**Fecha de actualización:** 2026-11-30
 **Repositorio de documentación:** `Taller-SW-Web/G6-Productos-Ofertas-docs`  
 **Archivo:** `arquitectura/Arquitectura.md`  
 **Contrato HTTP canónico H5:** `contratos/http/openapi.yaml` (`0.7.0-rc.3`, `APPROVED_G6`; corte `0.6.x` histórico)
@@ -9,25 +9,27 @@
 **Catálogo canónico de errores:** `contratos/http/catalogo-errores.md` (códigos autoritativos para el contrato candidato)
 **Contrato humano de integración:** `contratos/http/Contrato_Api.md`  
 **Modelo conceptual:** `Modelo_Conceptual.md`  
-**Estado de mensajería:** H5 adoptado por G6: Azure Service Bus Basic exclusivamente interno; HTTP autenticado vía APIM/Gateway para externos. Aprovisionamiento, implementación, autorización G7, homologación G5, pruebas runtime y despliegue siguen pendientes por separado. H4 RabbitMQ queda heredado.
+**Estado de mensajería y borde (corte operativo 2026-11-29):** Azure Service Bus Basic está adoptado para mensajería interna G6; el namespace Chile principal está aprovisionado y Active con 19 colas según auditoría. La implementación y pruebas se verifican por flujo/SHA y no se infieren como completas. Las nueve Container Apps permanecen en scale-to-zero. APIM Chile fue retirado; Gateway HTTPS directo es temporal. Restauración APIM prevista antes de H6, aún no realizada en este corte. H4 RabbitMQ queda como compatibilidad histórica.
 **Estado contractual H5:** OpenAPI y AsyncAPI canónicos `0.7.0-rc.3`, aprobados internamente `APPROVED_G6`; los cortes `0.6.x` y la línea base `0.5.0` se conservan como antecedentes históricos/compatibilidad. AsyncAPI `rc.3` reconcilia nombres físicos de infraestructura base con una observación histórica de Oracle; conserva sus contratos definidos. No acredita homologación, despliegue ni ejecución. La implementación, despliegue y conformidad E2E no se acreditan mediante este documento.
 
-> Esta arquitectura describe conceptos y antecedentes. Para implementar mensajería H5, prevalecen la ADR y topología Service Bus Basic enlazadas abajo; los detalles RabbitMQ de esta página son exclusivamente H4.
+> Esta arquitectura conserva decisiones y antecedentes. Para mensajería interna prevalecen la ADR y topología Service Bus Basic enlazadas abajo; los detalles RabbitMQ de esta página son exclusivamente H4. El estado de recursos y ejecución se limita al corte fechado anterior.
 > Las SPEC son la fuente de verdad para reglas funcionales; `contratos/http/openapi.yaml` gobierna HTTP; `contratos/eventos/asyncapi.yaml` gobierna mensajería; `contratos/http/catalogo-errores.md` gobierna la semántica estable de `code`.
 
 ---
 
 # 0. Objetivo
 
-## Mensajería H5 vigente
+## Decisión técnica H5 y estado operativo actual
 
-G6 adoptó **Azure Service Bus Basic** como broker exclusivamente interno para Hito 5. Las integraciones externas se realizan por HTTP autenticado a través de APIM/Gateway G6. La adopción no acredita recursos aprovisionados, identidades o grants, código, pruebas runtime ni despliegue. Un integrante asumió la configuración Azure, aún pendiente de evidencia verificable. G5 no homologó el cambio de sus integraciones; G7 aún debe autorizar identidades/grants aplicables.
+H5 fue el origen de la decisión técnica, no el hito académico vigente. La decisión adoptada para mensajería interna G6 es **Azure Service Bus Basic**; no convierte decisiones técnicas H5 en nuevas decisiones académicas H6. La auditoría operativa del 29/11/2026 acredita el namespace principal de Chile Active con 19 colas y las apps en scale-to-zero. La existencia de recursos no acredita procesamiento correcto de cada flujo. H6 mantiene la certificación por servicio y flujo como trabajo pendiente. El estado de implementación, pruebas runtime, homologación externa y autorización G7 se evalúa por flujo y SHA. Para externos, APIM fue retirado temporalmente y el modo actual documentado es Gateway HTTPS directo; APIM se prevé restaurar antes de la presentación H6 y no consta restaurado en ese corte.
+
+Fuentes operativas posteriores: [auditoría Chile](../docs/AUDITORIA_AZURE_H5_CHILE_CIERRE_2026-11-29.md), [retiro APIM](../docs/RETIRADA_APIM_CHILE_2026-11-29.md) y [restauración prevista](../docs/AZURE_APIM_CHILE_RESTORE_2026-11-29.md). La ADR, topología y matriz H5 siguen siendo fuentes técnicas aplicables; sus documentos/evidencias históricos se conservan sin reescritura.
 
 Orden normativo de implementación H5: [ADR H5](decisiones/ADR-H5-SERVICE-BUS-BASIC.md) → [topología Service Bus](../contratos/eventos/TOPOLOGIA-SERVICE-BUS-BASIC-H5.md) → [plan de migración](../integraciones/PLAN-MIGRACION-MENSAJERIA-H5.md) → contratos HTTP/homologaciones aplicables. El [snapshot AsyncAPI H4](../contratos/historico/h4/eventos/asyncapi.yaml) preserva semántica y payloads funcionales; sus servidores, bindings, routing keys y topología RabbitMQ no autorizan diseñar colas o infraestructura H5. Véase el [índice H4→H5](../integraciones/INDICE-TRANSICION-MENSAJERIA-H4-H5.md).
 
 ## 0.1. Antecedentes H4
 
-Las secciones de esta arquitectura que muestran RabbitMQ describen exclusivamente H4/compatibilidad transitoria. No son instrucciones de aprovisionamiento ni de desarrollo para H5. Los diagramas objetivo H5 se expresan con Service Bus Basic y HTTP externo.
+Las secciones de esta arquitectura que muestran RabbitMQ describen exclusivamente H4/compatibilidad transitoria. No son instrucciones de aprovisionamiento ni de desarrollo para H5. Los diagramas reflejan la decisión interna adoptada de Service Bus Basic y HTTP externo; el corte de recursos y ejecución se da en el encabezado y las fuentes fechadas.
 
 
 
@@ -336,7 +338,7 @@ backend/
 │
 ├── infra/
 │   ├── docker/
-│   ├── messaging/ (Service Bus Basic, objetivo H5)
+│   ├── messaging/ (Service Bus Basic, mensajería interna adoptada H5)
 │   ├── postgres/
 │   └── local/
 │
@@ -743,9 +745,9 @@ La coordinación se implementa con:
 
 # 10. Mensajería asíncrona
 
-### 10.0. H5 adoptado (objetivo; implementación pendiente)
+### 10.0. H5 adoptado — infraestructura Chile provisionada; estado por flujo
 
-La [ADR-H5 adoptada](decisiones/ADR-H5-SERVICE-BUS-BASIC.md) plantea Azure Service Bus Basic exclusivamente para comunicación interna entre bounded contexts G6. Los consumidores externos G1–G5 conservan HTTP autenticado; G7 mantiene identidad y grants. Sustituir los 13 mensajes que AsyncAPI H4 asigna a G5 requiere homologación G5 y autorización G7. No se modifica en esta propuesta el snapshot AsyncAPI H4 `../contratos/historico/h4/eventos/asyncapi.yaml`, el OpenAPI `0.6.0-rc.4` ni sus fixtures. Véanse [topología candidata](../contratos/eventos/TOPOLOGIA-SERVICE-BUS-BASIC-H5.md), [inventario de 40 mensajes](../contratos/eventos/INVENTARIO-40-MENSAJES-H5.md) y [plan de migración](../integraciones/PLAN-MIGRACION-MENSAJERIA-H5.md).
+La [ADR-H5 adoptada](decisiones/ADR-H5-SERVICE-BUS-BASIC.md) fija Azure Service Bus Basic exclusivamente para comunicación interna entre bounded contexts G6. El namespace Chile está Active con 19 colas según auditoría del 29/11/2026; eso acredita aprovisionamiento, no la operación de cada handler. Consumidores externos G1–G5 conservan HTTP autenticado; G7 mantiene identidad y grants. Homologación, implementación, pruebas y despliegue se certifican por flujo/SHA. Se preservan el snapshot AsyncAPI H4 y los contratos/fixtures históricos. Véanse la [topología](../contratos/eventos/TOPOLOGIA-SERVICE-BUS-BASIC-H5.md), [inventario](../contratos/eventos/INVENTARIO-40-MENSAJES-H5.md), [matriz por flujo](../integraciones/MATRIZ-IMPLEMENTACION-SERVICE-BUS-H5.md) y [plan de migración](../integraciones/PLAN-MIGRACION-MENSAJERIA-H5.md).
 
 La expiración de reservas sigue siendo una regla de negocio de Inventory basada en su persistencia y `expires_at`; no depende del TTL del mensaje. Basic no permite configurar `DefaultMessageTimeToLive` y su máximo/default de mensajes es 14 días. Inventory conserva el mecanismo existente `ReservationExpirationService`; H5 no propone un worker de expiración paralelo. El GET candidato de estado devuelve por separado `estado_persistido` y vigencia efectiva, y cualquier pago/consumo vuelve a validar `expires_at` dentro de la operación atómica. Véase la [propuesta HTTP de estado de reserva](../contratos/http/PROPUESTA-OPERACIONES-CUPONES-H5.md).
 
@@ -2107,7 +2109,7 @@ flowchart LR
   postventa["M2 / Postventa (G5)"]
   despacho["Despacho y Entrega"]
   seguridad["Seguridad y Usuarios"]
-  apim["Azure API Management<br/>frontera HTTP externa objetivo H5; despliegue no acreditado"]
+  apim["Azure API Management<br/>frontera objetivo para presentación; APIM retirado en corte 29/11/2026"]
   po["Productos y Ofertas<br/>Gateway G6 + bounded contexts"]
 
   gestor -->|"Backoffice"| apim
@@ -2121,7 +2123,7 @@ flowchart LR
   po -->|"Valida identidad y autorización local"| seguridad
 ```
 
-En C4 nivel 2, APIM es la frontera externa y Gateway G6 es su siguiente salto. Service Bus Basic aparece solo dentro de G6. APIM no se presenta como desplegado y las autorizaciones/grants siguen pendientes.
+En C4 nivel 2 se muestra la arquitectura objetivo de presentación: APIM como frontera externa y Gateway G6 como siguiente salto. En el corte 29/11/2026 APIM está retirado y el modo temporal es Gateway HTTPS directo. Service Bus Basic está limitado a mensajería interna; el recurso Chile está provisionado con 19 colas, mientras implementación y pruebas se acreditan por flujo/SHA. Grants y homologaciones dependen de cada operación.
 
 ---
 
@@ -2138,7 +2140,7 @@ flowchart TB
   dispatch["Despacho"]
   security["Seguridad y Usuarios"]
 
-  apim["Azure API Management<br/>frontera externa objetivo H5; despliegue no acreditado"]
+  apim["Azure API Management<br/>frontera objetivo para presentación; APIM retirado en corte 29/11/2026"]
 
   subgraph module["Productos y Ofertas — G6"]
     fe["React SPA"]
@@ -2153,7 +2155,7 @@ flowchart TB
     inventory["inventory-svc"]
     bulk["bulk-svc"]
 
-    mq[("Azure Service Bus Basic\nobjetivo H5; provisión pendiente")]
+    mq[("Azure Service Bus Basic\nnamespace Chile Active; 19 colas; estado por flujo")]
     db[("PostgreSQL<br/>schemas aislados")]
     cache[("Valkey<br/>opcional")]
     storage[("Object Storage")]
@@ -2212,7 +2214,7 @@ flowchart TB
 ```mermaid
 flowchart LR
   http["HTTP adapters"]
-  bus[("Azure Service Bus Basic\nobjetivo H5; provisión pendiente")]
+  bus[("Azure Service Bus Basic\nnamespace Chile Active; 19 colas; estado por flujo")]
   db[("taxonomy schema")]
 
   subgraph svc["taxonomy-svc"]
@@ -2251,7 +2253,7 @@ Reglas contractuales adicionales del componente SEO/Taxonomía:
 ```mermaid
 flowchart LR
   http["HTTP adapters"]
-  bus[("Azure Service Bus Basic\nobjetivo H5; provisión pendiente")]
+  bus[("Azure Service Bus Basic\nnamespace Chile Active; 19 colas; estado por flujo")]
   db[("catalog schema")]
 
   subgraph svc["catalog-svc"]
@@ -2285,7 +2287,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   http["HTTP adapters"]
-  bus[("Azure Service Bus Basic\nobjetivo H5; provisión pendiente")]
+  bus[("Azure Service Bus Basic\nnamespace Chile Active; 19 colas; estado por flujo")]
   db[("pricing schema")]
 
   subgraph svc["pricing-svc"]
@@ -2315,7 +2317,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   http["HTTP adapters"]
-  bus[("Azure Service Bus Basic\nobjetivo H5; provisión pendiente")]
+  bus[("Azure Service Bus Basic\nnamespace Chile Active; 19 colas; estado por flujo")]
   db[("price_audit schema")]
   storage[("Archive Storage")]
 
@@ -2343,7 +2345,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   http["HTTP adapters"]
-  bus[("Azure Service Bus Basic\nobjetivo H5; provisión pendiente")]
+  bus[("Azure Service Bus Basic\nnamespace Chile Active; 19 colas; estado por flujo")]
   db[("promotions schema")]
 
   subgraph svc["promotions-svc"]
@@ -2378,7 +2380,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   http["HTTP adapters"]
-  bus[("Azure Service Bus Basic\nobjetivo H5; provisión pendiente")]
+  bus[("Azure Service Bus Basic\nnamespace Chile Active; 19 colas; estado por flujo")]
   db[("combos schema")]
 
   subgraph svc["combos-svc"]
@@ -2408,7 +2410,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   http["HTTP adapters"]
-  bus[("Azure Service Bus Basic\nobjetivo H5; provisión pendiente")]
+  bus[("Azure Service Bus Basic\nnamespace Chile Active; 19 colas; estado por flujo")]
   db[("inventory schema")]
 
   subgraph svc["inventory-svc"]
@@ -2480,7 +2482,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   http["HTTP adapters"]
-  bus[("Azure Service Bus Basic\nobjetivo H5; provisión pendiente")]
+  bus[("Azure Service Bus Basic\nnamespace Chile Active; 19 colas; estado por flujo")]
   db[("bulk schema")]
   storage[("File Storage")]
 
@@ -2973,7 +2975,7 @@ El ejemplo histórico H4 era:
 ```text
 pnpm install
 # H4 legado solamente: docker compose up -d postgres rabbitmq
-# Para H5, la mensajería objetivo es Azure Service Bus Basic; provisión pendiente.
+# La mensajería interna adoptada usa Azure Service Bus Basic; el namespace Chile está provisionado. La implementación permanece verificable por flujo/SHA.
 pnpm dev:<servicio>
 ```
 
@@ -3164,7 +3166,7 @@ Debe cumplir:
 
 # 54. Pendientes de integración arquitectónica
 
-> El inventario RabbitMQ de esta sección corresponde a H4. La infraestructura objetivo H5 es Azure Service Bus Basic y continúa pendiente de aprovisionamiento/implementación.
+> El inventario RabbitMQ de esta sección corresponde a H4. La decisión adoptada para mensajería interna G6 es Azure Service Bus Basic; el namespace Chile está aprovisionado (19 colas) según el corte 29/11/2026. La implementación de flujos y pruebas continúa verificándose por servicio/SHA.
 
 P2 cerró:
 
@@ -3175,7 +3177,7 @@ P2 cerró:
 Pendientes que requieren código/infra real:
 
 1. Registrar scopes/grants en Seguridad.
-2. H4: los antiguos recursos RabbitMQ se operaban desde IaC/configuración; para H5 no crear infraestructura RabbitMQ. El aprovisionamiento Service Bus Basic está pendiente.
+2. H4: los antiguos recursos RabbitMQ se operaban desde IaC/configuración; para el transporte H5 no crear infraestructura RabbitMQ. Service Bus Basic permanece como arquitectura interna adoptada; el aprovisionamiento Chile no certifica los flujos.
 3. Ejecutar contract tests runtime.
 4. Sincronizar prototipos HTML después del freeze documental.
 

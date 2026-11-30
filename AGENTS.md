@@ -1,16 +1,16 @@
 # Instrucciones para agentes de G6 Productos y Ofertas
 
-## Objetivo vigente — Hito 5
+## Objetivo académico vigente — Hito 6
 
-> CI/CD incluyendo revision Seguridad — Evidencia de Pruebas de integración — Evidencia de Pruebas de performance — Uso de API Management y Mecanismo asincrónico entre Microservicios
-
-Los cuatro criterios y sus evidencias se registran en [hitos/HITO_5.md](hitos/HITO_5.md). H4 es el hito anterior y su AsyncAPI se conserva en `contratos/historico/h4/`; los contratos canónicos H5 son `contratos/http/openapi.yaml` y `contratos/eventos/asyncapi.yaml` (`0.7.0-rc.3`, aprobación G6 `APPROVED_G6`; baseline técnica `SEMIFINAL_G6`). Mantén la norma vigente de Azure Service Bus Basic y no infieras implementación, homologación o despliegue desde la documentación.
+La entrega está prevista para el 12/12/2026. Docs es la fuente normativa de objetivos y criterios en [`hitos/HITO_6.md`](hitos/HITO_6.md), con matriz en [`hitos/h6/MATRIZ_ACEPTACION_H6.md`](hitos/h6/MATRIZ_ACEPTACION_H6.md). Hito 5 y sus identificadores permanecen como antecedentes técnicos e históricos; no se renombra ni reescribe su evidencia. Los contratos HTTP/AsyncAPI conservan vigencia por su versión y aprobación técnica, no por el número del hito académico. El frontend usa temporalmente Gateway HTTPS directo: APIM fue retirado el 29/11/2026 y su restauración está prevista antes de la presentación H6, no está desplegado actualmente según ese corte.
 
 Para tareas de mensajería H5, la matriz de implementación Service Bus es la fuente única del seguimiento por flujo: [MATRIZ-IMPLEMENTACION-SERVICE-BUS-H5.md](integraciones/MATRIZ-IMPLEMENTACION-SERVICE-BUS-H5.md). Léela junto con la ADR, topología y plan H5 indicados abajo.
 
 ## Norma de mensajería H5 (obligatoria)
 
-La arquitectura objetivo adoptada por G6 para Hito 5 es **Azure Service Bus Basic exclusivamente para mensajería interna entre bounded contexts G6**. Las integraciones externas usan HTTP autenticado a través de APIM/Gateway G6; contratos, homologación G5 y autorización G7 se verifican por separado. La adopción no demuestra recursos Azure aprovisionados, identidades/grants, implementación, pruebas runtime ni despliegue. Estados vigentes: `ADOPTADA_G6`, `PENDIENTE_APROVISIONAMIENTO_AZURE`, `PENDIENTE_IMPLEMENTACION`, `PENDIENTE_HOMOLOGACION_G5` y `PENDIENTE_AUTORIZACION_G7`. Un colaborador asumió la configuración de recursos Azure; esta asignación no es evidencia de provisión.
+La decisión arquitectónica adoptada para mensajería interna G6 es **Azure Service Bus Basic**; las integraciones externas usan HTTP autenticado a través del borde disponible (temporalmente Gateway HTTPS directo mientras APIM está retirado). El cierre operativo de Chile del 29/11/2026 documenta el namespace principal Active con 19 colas y respaldos verificados. Esto acredita aprovisionamiento de esos recursos, no implementación funcional general ni aprobación de todos los flujos. La implementación y pruebas se certifican por flujo y SHA usando la matriz H5, sin inferir que todo está completo. Homologación G5, autorización/grants G7 y pruebas runtime se mantienen según la dependencia y evidencia de cada flujo.
+
+En el corte documentado, APIM fue retirado el 29/11/2026; el frontend publicado usa temporalmente Gateway HTTPS directo. APIM está previsto para restaurarse antes de H6, pero aún no consta restaurado. Consulta [auditoría Chile](docs/AUDITORIA_AZURE_H5_CHILE_CIERRE_2026-11-29.md), [retiro](docs/RETIRADA_APIM_CHILE_2026-11-29.md) y [plan de restauración](docs/AZURE_APIM_CHILE_RESTORE_2026-11-29.md). La matriz H5, ADR y topología siguen siendo fuentes técnicas e históricas y no se sobrescriben.
 
 RabbitMQ es arquitectura heredada H4, preservada en [`contratos/historico/h4/eventos/asyncapi.yaml`](contratos/historico/h4/eventos/asyncapi.yaml). El AsyncAPI canónico [`contratos/eventos/asyncapi.yaml`](contratos/eventos/asyncapi.yaml) es H5 `0.7.0-rc.3`, con aprobación interna `APPROVED_G6` y baseline técnica `SEMIFINAL_G6`; la homologación externa sigue pendiente donde aplique y no se acredita implementación ni recursos. Service Bus Basic aplica solo a mensajería interna G6; consumidores externos usan HTTP autenticado.
 
