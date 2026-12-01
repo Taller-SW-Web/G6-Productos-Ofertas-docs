@@ -1,106 +1,110 @@
-# Entorno local integrado H6 (Windows)
+# Entorno local para pruebas H6 (Windows)
 
-**Corte de auditoría:** 2026-11-30. **Revisión:** Backend `5579d5d1fe366e8cb53f971f90d7e5649975b44f`; Docs `8da5172b2bf629c4a44fc26152148f5c6cc8669f`; Frontend `a438da897a8d803d970ed928a8f2557718250850`. Esta guía es una receta auditable, no una declaración de sistema integrado ni homologación.
+Esta guía permite empezar pruebas H6 sin esperar que todos los servicios estén integrados. Usa los kits oficiales de Backend y distingue claramente UI mock, servicios locales y autenticación G7.
 
-## Alcance y estados
+## Requisitos
 
-`PASS` significa ejecución comprobada en el corte indicado; `NOT_RUN` no se ha ejecutado; `BLOCKED` tiene una dependencia concreta; `NOT_APPLICABLE` no aplica. Infraestructura creada, conectividad, arranque, health, HTTP, flujo funcional, autenticación, homologación externa y despliegue son niveles separados.
+- Windows 10/11, PowerShell 7 (`pwsh`), Git y Docker Desktop con Compose v2.
+- Node.js **22.22.3** recomendado (cumple Backend y Frontend) y npm 10 o superior.
+- Python 3.10+ para generar/validar el kit PostgreSQL.
+- Docker Desktop iniciado; espacio y memoria suficientes para PostgreSQL y el emulador.
+- Cada usuario acepta personalmente las licencias al inicializar Service Bus. No automatizar la aceptación.
 
-| Componente | PostgreSQL local | Bus local | Arranca | Health | HTTP | Integración | Bloqueos al corte |
-|---|---|---|---|---|---|---|---|
-| API Gateway | NOT_APPLICABLE | NOT_APPLICABLE | NOT_RUN | NOT_RUN | NOT_RUN | BLOCKED | Requiere upstreams, issuer/JWKS G7 y CORS explícito; rutas por sí solas no bastan. |
-| Catalog | BLOCKED | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | TLS verify-full/CA estrictos para DB local; Storage/Auth remotos en capacidades que los requieren. |
-| Taxonomy | BLOCKED | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | TLS verify-full/CA estrictos. |
-| Pricing | PASS infraestructura/esquema solamente | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | No ejecutada conexión autenticada del servicio ni flujo de negocio. |
-| Price Audit | PASS infraestructura/esquema solamente | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | No ejecutada conexión autenticada, Inbox ni efecto del consumidor. |
-| Promotions | BLOCKED | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | BLOCKED | TLS estricto y configuración G7/servicios externos; no habilitar cupones por el emulador. |
-| Inventory | PASS compatibilidad de configuración local | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | Sin ejecución del servicio; confirmar esquema/rol en prueba del servicio. |
-| Combos | BLOCKED | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | TLS verify-full/CA estrictos. |
-| Bulk | PASS compatibilidad de URL local | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | BLOCKED | Operaciones de archivos dependen de Supabase Storage; DB no sustituye Storage. |
-| Frontend (todos los módulos) | NOT_APPLICABLE | NOT_APPLICABLE | NOT_RUN | NOT_RUN | NOT_RUN | BLOCKED | Mock aislado sí está disponible; API real necesita Gateway y sesión/issuer G7. |
+Comprueba versiones:
 
-**Evidencia ejecutada:** el kit PostgreSQL validó estructura, 8 esquemas, 44 migraciones y seed sintético contra el contenedor etiquetado `org.g6.kit=db-local-h5`; no se usó `-Recrear`. El validador Service Bus reportó 19 colas y health local HTTP 200. No se ejecutó el smoke 19/19 ni se probó ningún productor/consumidor, servicio HTTP, autenticación, ZAP o Azure. El contenedor SQL Edge es provisional/depreciado. El emulador limita a 10 conexiones, TTL 1 hora y no valida Managed Identity/RBAC.
+```powershell
+node --version
+npm --version
+pwsh --version
+python --version
+docker --version
+docker compose version
+```
 
-## Requisitos y preparación
+## Preparar repositorios
 
-Windows 10/11, PowerShell 7 (`pwsh`), Git, Docker Desktop con Compose, Python 3.10+ según kit local DB y Node/npm según `engines` de cada repositorio. En el equipo auditado: Node 24.3.0, npm 11.4.2, PowerShell 7.6.9, Python 3.13.7 y Docker Engine 29.9.3/Compose 5.7.1; Node 24.3.0 **no cumple** Backend `>=24.15.0` ni la alternativa `^22.22.3`. Usa una versión admitida por `package.json`/lock antes de certificar.
+Usa clones limpios/actualizados o worktrees propios y conserva cualquier cambio local. No guardes secretos en Git.
 
 ```powershell
 $root = "$HOME\source\g6"
-git clone https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend.git "$root\backend"
-git clone https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend.git "$root\frontend"
-git clone https://github.com/Taller-SW-Web/G6-Productos-Ofertas-docs.git "$root\docs"
-Set-Location "$root\backend"
+$backend = "$root\backend"
+$frontend = "$root\frontend"
+Set-Location $backend
 git status --short
 ```
 
-Si ya existen clones, conserva cambios locales; verifica `git status` y sincroniza en rama de trabajo de forma segura. No pegues credenciales en tickets o commits.
+## PostgreSQL local
 
-## PostgreSQL
+Procedimiento técnico y limitaciones: [README del kit PostgreSQL](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/master/ops/local-db/README.md).
 
-Desde la raíz Backend, instala/valida el kit existente:
+Desde la raíz de Backend:
 
 ```powershell
+Set-Location $backend
 pwsh -NoProfile -File .\ops\local-db\instalar-local.ps1
 ```
 
-Escucha solo en `127.0.0.1:54329`, DB `g6_local`. Credenciales privadas de desarrollo se generan localmente; no se reutilizan contra Supabase ni se publican. No usar `-Recrear` salvo que se verifique la etiqueta/propiedad del contenedor y que los datos son descartables. Para parar, sigue el README del kit y confirma el nombre/label antes de afectar un contenedor.
-
-Variables son específicas por servicio; la configuración observada usa `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`, `PGSSLMODE` y a veces `PGSSLROOTCERT`, o `DATABASE_URL`. Roles: `catalog_dev_login`, `taxonomy_dev_login`, `pricing_dev_login`, `price_audit_dev_login`, `promotions_dev_login`, `inventory_dev_login`, `combos_dev_login`, `bulk_dev_login`. No todas las aplicaciones aceptan la conexión sin cambios: Catalog, Taxonomy, Promotions y Combos exigen TLS/CA incompatible con el listener local; no relajes producción ni inventes un bypass. Pricing, Price Audit, Inventory y Bulk parecen admitir loopback sin TLS por configuración, pero siguen pendientes de prueba real por servicio. Auth, Storage, buckets y Realtime no vienen con PostgreSQL local.
-
-## Service Bus local
-
-Lee primero `ops/local-service-bus/README.md`; la inicialización presenta licencias que cada usuario debe aceptar personalmente. No automatices aceptación. No apuntes a Azure.
+El kit crea/valida PostgreSQL 17 en `127.0.0.1:54329`, base `g6_local`, con datos sintéticos y credenciales de desarrollo privadas. Para validar otra vez ejecuta el mismo comando: valida estructura/ledger y no duplica el seed. Para detener solo el contenedor del kit tras revisar identidad/propiedad:
 
 ```powershell
-Set-Location "$root\backend\ops\local-service-bus"
-.\scripts\Inicializar-G6Bus.ps1
+docker inspect g6-pg17-local --format '{{ index .Config.Labels "org.g6.kit" }}'
+docker stop g6-pg17-local
+```
+
+La etiqueta esperada es `db-local-h5`. Si no coincide o el contenedor no es el del kit, no lo detengas. No uses `-Recrear` salvo que hayas confirmado inequívocamente que es la base descartable del kit y que no contiene datos que deban conservarse. No apuntes el kit a Supabase ni uses esas credenciales fuera de localhost.
+
+## Azure Service Bus local
+
+Procedimiento técnico, topología y límites: [README del kit Service Bus](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/master/ops/local-service-bus/README.md). Ejecuta los scripts desde el directorio del kit:
+
+```powershell
+Set-Location "$backend\ops\local-service-bus"
+.\scripts\Inicializar-G6Bus.ps1  # primera vez; aceptar licencias personalmente
 .\scripts\Validar-G6Bus.ps1
 .\scripts\Iniciar-G6Bus.ps1
 .\scripts\Estado-G6Bus.ps1
 Invoke-WebRequest http://127.0.0.1:5300/health
 ```
 
-Solo cuando todos los consumidores G6 estén detenidos y tras comprobar que no hay procesos activos conectados:
+La validación comprueba las 19 colas; health debe responder HTTP 200. Opcionalmente, para probar transporte con el SDK y consumidores G6 detenidos:
 
 ```powershell
 .\scripts\Probar-G6Bus.ps1 -TodasLasColas
 ```
 
-Puertos locales: AMQP 5672 y health 5300. Transporte 19/19 no demuestra lógica comercial. No iniciar más consumidores simultáneos que el límite de 10 conexiones.
+Ese smoke demuestra transporte, no integración comercial. El emulador permite hasta 10 conexiones, TTL máximo de una hora y no valida Managed Identity/RBAC de Azure. Detén el kit desde el mismo directorio:
 
-## Servicios, Gateway y autenticación
+```powershell
+.\scripts\Detener-G6Bus.ps1
+```
 
-No existe todavía una receta certificada para iniciar los nueve componentes. Cada microservicio requiere su propio `.env.local`, rol PostgreSQL correcto, variables de identidad y configuración de bus específica; revisar `apps/<servicio>/README*`, `package.json`, configuración real y contratos antes de ejecutar. No existe un harness G7 local aprobado identificado en esta auditoría. No desactivar JWT, scopes, roles ni controles. Gateway requiere URLs de upstream, `AUTH_ISSUER`/`AUTH_JWKS_URL` y CORS explícito; readiness con ruta no configurada es `unverified`. `/health` es liveness, no readiness.
+No detengas contenedores ajenos. No conectes clientes a namespaces Azure durante estas pruebas.
 
-Service Bus adaptado en la rama de integración solo cubre Pricing y Price Audit como prueba candidata: requiere `NODE_ENV=development`, `MESSAGING_PROVIDER=AZURE_SERVICE_BUS`, namespace centinela `g6-local-emulator.servicebus.windows.net`, flag local explícito y la cadena fija documentada en kit. Nunca exportes esa cadena en ambientes compartidos ni habilites `G6_SERVICE_BUS_PRODUCTION_ENABLED`; el adaptador aún requiere typecheck, pruebas negativas y flujo real antes de considerarse certificado.
+## Qué puede probar cada integrante
 
-## Frontend: dos escenarios
+**Miguel Taco:** pruebas funcionales locales por componente cuando el servicio esté disponible, regresiones, UI/UX en mock, skeletons, navegación y reporte de defectos. Captura PNG para estado estático y GIF para skeleton/transiciones dinámicas. Identifica cada evidencia como `MOCK` o `BACKEND LOCAL`.
 
-**A. UI aislada/mock.** Desde Frontend, instala dependencias y usa el `.env.example`/README del checkout; `VITE_DATA_MODE=mock` debe permanecer explícito. Etiqueta capturas y GIF como MOCK. Para skeleton y transiciones dinámicas usa GIF; latencia artificial es evidencia de UI, no de backend.
+**Leonardo López:** pruebas de integración entre servicios que estén disponibles, contratos HTTP/mensajería y revisión de Outbox/Inbox cuando el flujo esté realmente ejecutable; pruebas OWASP en un entorno aislado y descartable expresamente autorizado. ZAP activo solo contra servicios locales permitidos por su plan, nunca contra recursos compartidos o producción.
 
-**B. API local real.** `VITE_DATA_MODE=api` no basta: requiere Gateway local con rutas/upstreams activos, CORS permitido y sesión emitida por G7. No se halló issuer G7 local aprobado. Pruebas con fake contractual de Gateway/G7 no equivalen a autenticación real ni homologación. `VITE_G6_READ_DEMO=true` es otra ruta de lectura pública explícita y requiere allowlist `PUBLIC_READ_ONLY`; no habilita escritura ni sesión. Revisa `VITE_GATEWAY_ORIGIN`, `VITE_G7_API_BASE` y deja deshabilitado admin API salvo sesión real autorizada. Verifica que ningún `.env.local` apunte a hosts productivos.
+**Ambos y demás integrantes:** pueden empezar con lo disponible; no esperen a que los nueve servicios estén conectados. Reporte mínimo por prueba: SHA probado, función, resultado `FUNCIONA` / `FALLA` / `NO PROBADO` y, si falla, pasos concretos para reproducirlo.
 
-El estado API por módulo debe tomarse del contrato y de las rutas implementadas en el SHA Frontend usado; no hay prueba local real ejecutada para ningún módulo en este corte.
+## Frontend en modo mock
 
-## Orden, comprobaciones y evidencias
+Consulta el [README del Frontend](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend/blob/master/README.md). En otra terminal:
 
-1. Revisar SHAs y `git status` de los tres repositorios.
-2. Iniciar Docker y PostgreSQL; validar kit y conectividad local.
-3. Aceptar licencia e iniciar Service Bus si el caso lo requiere.
-4. Configurar y arrancar solo los servicios compatibles necesarios; mantener consumidores por debajo de 10 conexiones.
-5. Iniciar Gateway solo con upstreams/auth configurados.
-6. Iniciar Frontend en mock para pruebas visuales o en API únicamente tras habilitar Gateway y sesión real autorizada.
-7. Registrar comando, fecha, SHA, configuración sin secretos, resultado y evidencia por nivel: infraestructura, conectividad, servicio, flujo, frontend, auth y homologación.
+```powershell
+Set-Location $frontend
+npm ci
+$env:VITE_DATA_MODE = 'mock'
+npm run dev
+```
 
-Pruebas básicas antes de flujo: kit PostgreSQL, `Validar-G6Bus.ps1`, health del emulador, health/readiness de cada servicio, HTTP contractual con autorización válida. Para una futura pareja Pricing → Price Audit, demostrar evento de lógica real, fila Outbox, publicación, recepción, Inbox/idempotencia, efecto verificable en PostgreSQL, correlation ID, reintento/error y cierre limpio. No declarar PASS hasta completar cada elemento.
+Vite abre `http://127.0.0.1:5173`. Mantén el modo mock explícito y etiqueta sus capturas; no lo presentes como datos del backend. Para detener, `Ctrl+C` en la terminal del Frontend.
 
-Taco: probar componentes/UI, regresiones, latencia y capturar PNG/GIF etiquetados MOCK o API real. López: ejecutar contratos, mensajería e inventario Outbox/Inbox y el plan OWASP en laboratorio local expresamente autorizado; esta guía no inicia ZAP ni escaneos activos. Otros integrantes usan los mismos prerequisitos y evidencias ligadas a SHA.
+## Límites de Backend API y autenticación
 
-## Apagado y limpieza
+Seleccionar `VITE_DATA_MODE=api` no levanta Gateway ni los microservicios. La API real necesita Gateway con upstreams configurados, CORS correcto y una sesión emitida por G7. No hay un issuer G7 local aprobado en este procedimiento; no desactives JWT, roles ni scopes y no dirijas variables locales a hosts productivos.
 
-Detén primero procesos que tú iniciaste con sus mecanismos/documentación de servicio; luego detén únicamente los contenedores identificados del kit local. No uses `docker compose down -v` ni `-Recrear` de forma indiscriminada, no mates procesos ajenos y no borres volúmenes sin confirmar propiedad y descartabilidad. Conserva evidencia necesaria. Revisa `git status --short` antes de limpiar checkout.
+El kit PostgreSQL no provee Supabase Auth, Storage ni buckets. Algunos servicios necesitan esos componentes; además, Catalog, Taxonomy, Promotions y Combos exigen TLS/CA que no coincide con PostgreSQL local sin TLS. No modifiques TLS de producción para las pruebas. El PR Backend #340 propone el emulador para Pricing → Price Audit, pero hasta verificar el recorrido real no debe declararse una integración funcional. El modo local de Service Bus debe quedar limitado a development, namespace centinela y cadena fija; no usar connection strings del emulador en producción.
 
-## Bloqueos para demo integral
-
-Faltan adaptación TLS local segura para cuatro servicios, ejecuciones de DB por servicio, dependencias Supabase Auth/Storage ausentes, integración/certificación del adaptador de bus, recorrido productor/consumidor con Outbox/Inbox, Gateway con upstreams y G7 real, Frontend API autenticado y validación de procesos. Azure es necesario para certificar nube, RBAC/Managed Identity y límites/retención cloud; no se usó ni se modificó en esta auditoría. Por estos bloqueos no hay estado global READY.
+Para OWASP, `g6_local` es la base de desarrollo del kit y **no cumple** el sufijo exigido para un objetivo de seguridad descartable. No la uses para escaneos que puedan mutar datos. El plan OWASP requiere una base separada llamada `*_h6_security_test`, en PostgreSQL local aislado, con datos sintéticos y sin datos compartidos. Si no existe esa base aislada, marca la prueba `NO PROBADO`; nunca relajes el sufijo ni ejecutes contra una base compartida, remota o Azure.
