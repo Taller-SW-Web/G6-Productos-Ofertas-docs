@@ -532,3 +532,7 @@ La aceptación G6 habilita desarrollo en los bounded contexts propios. No acredi
 ## Operación Azure H5
 
 El [índice Azure G6](ops/azure/README.md) enlaza el checkpoint histórico y las reglas para revalidarlo. El snapshot al 22/11/2026 no autoriza cambios ni sustituye contratos o ADR.
+
+### Operación local del emulador
+
+La guía de instalación y ejecución del [emulador local Service Bus](arquitectura/operacion-service-bus-local.md) describe límites, seguridad y pruebas; las [evidencias locales H6](hitos/h6/evidencias/integracion-local/service-bus/README.md) registran únicamente validaciones ejecutadas. La guía enlaza con la ADR, topología y plan H5 vigentes.
