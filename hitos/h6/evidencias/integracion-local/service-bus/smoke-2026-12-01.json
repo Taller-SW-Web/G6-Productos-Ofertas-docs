@@ -1,0 +1,141 @@
+{
+  "fecha_local": "2026-11-30 21:37 America/Lima",
+  "commit_backend_probado": "fb267428165066303e4a30da8dcd65262178e1bf",
+  "imagenes": {
+    "emulador": {
+      "referencia": "mcr.microsoft.com/azure-messaging/servicebus-emulator:latest",
+      "digest": "sha256:5a96d893b245031740f7d46e0fe5ff282d24b78c4b7d761dd57590f3f010a9b3"
+    },
+    "sql": {
+      "referencia": "mcr.microsoft.com/azure-sql-edge:latest",
+      "digest": "sha256:902628a8be89e35dfb7895ca31d602974c7bafde4d583a0d0873844feb1c42cf",
+      "estado": "SQL Edge temporal; compatible en ejecución observada, sin afirmar soporte oficial"
+    }
+  },
+  "herramientas": {
+    "docker_engine": "29.9.3",
+    "docker_compose": "v5.7.1",
+    "node": "v24.3.0",
+    "npm": "11.4.2",
+    "azure_service_bus_sdk": "7.10.0"
+  },
+  "comandos": [
+    "docker compose --env-file .env -f docker-compose.yml config --quiet",
+    ".\\scripts\\Validar-G6Bus.ps1",
+    ".\\scripts\\Iniciar-G6Bus.ps1",
+    "node smoke/probar-colas.mjs --todas"
+  ],
+  "readiness_http": 200,
+  "smoke": {
+    "mode": "19-colas",
+    "transport": "official-service-bus-emulator-amqp",
+    "summary": {
+      "total": 19,
+      "passed": 19,
+      "failed": 0
+    },
+    "results": [
+      {
+        "queue": "g6.price-audit.from.pricing",
+        "ok": true,
+        "durationMs": 182
+      },
+      {
+        "queue": "g6.catalog.from.taxonomy",
+        "ok": true,
+        "durationMs": 53
+      },
+      {
+        "queue": "g6.catalog.from.bulk",
+        "ok": true,
+        "durationMs": 58
+      },
+      {
+        "queue": "g6.catalog.from.pricing",
+        "ok": true,
+        "durationMs": 89
+      },
+      {
+        "queue": "g6.catalog.from.inventory",
+        "ok": true,
+        "durationMs": 50
+      },
+      {
+        "queue": "g6.bulk.from.catalog",
+        "ok": true,
+        "durationMs": 49
+      },
+      {
+        "queue": "g6.bulk.from.inventory",
+        "ok": true,
+        "durationMs": 59
+      },
+      {
+        "queue": "g6.bulk.from.pricing",
+        "ok": true,
+        "durationMs": 58
+      },
+      {
+        "queue": "g6.pricing.from.catalog",
+        "ok": true,
+        "durationMs": 49
+      },
+      {
+        "queue": "g6.pricing.from.bulk",
+        "ok": true,
+        "durationMs": 52
+      },
+      {
+        "queue": "g6.inventory.from.catalog",
+        "ok": true,
+        "durationMs": 56
+      },
+      {
+        "queue": "g6.inventory.from.bulk",
+        "ok": true,
+        "durationMs": 44
+      },
+      {
+        "queue": "g6.promotions.from.catalog",
+        "ok": true,
+        "durationMs": 47
+      },
+      {
+        "queue": "g6.promotions.from.pricing",
+        "ok": true,
+        "durationMs": 44
+      },
+      {
+        "queue": "g6.promotions.from.inventory",
+        "ok": true,
+        "durationMs": 41
+      },
+      {
+        "queue": "g6.combos.from.catalog",
+        "ok": true,
+        "durationMs": 45
+      },
+      {
+        "queue": "g6.combos.from.inventory",
+        "ok": true,
+        "durationMs": 51
+      },
+      {
+        "queue": "g6.taxonomy.from.catalog",
+        "ok": true,
+        "durationMs": 42
+      },
+      {
+        "queue": "g6.promotions.commands",
+        "ok": true,
+        "durationMs": 44
+      }
+    ]
+  },
+  "limitaciones": [
+    "El smoke valida envío, recepción Peek-Lock y complete en broker local; no ejecuta microservicios ni lógica comercial.",
+    "DLQ tras MaxDeliveryCount, retries de aplicación, Managed Identity/RBAC, autorización G7 y Azure real: NOT_RUN.",
+    "TTL local PT1H difiere de P14D en Azure Basic.",
+    "Azure SQL Edge está retirado/depreciado por Microsoft; se conserva solo de manera temporal, sin declarar soporte oficial."
+  ]
+}

@@ -47,3 +47,7 @@ Enlace normativo principal: [ADR Service Bus Basic](../../arquitectura/decisione
 ## Snapshot de infraestructura Azure
 
 Consulta el [índice Azure G6](../../ops/azure/README.md) y el [checkpoint al 22/11/2026](../../ops/azure/checkpoints/CHECKPOINT-AZURE-G6-H5-2026-11-22.md). Es evidencia histórica; revalida antes de operar. No modifica criterios ni fuentes normativas.
+
+## Emulador local de Service Bus
+
+Para el laboratorio local de transporte y sus límites frente a Azure Basic, consulta la [guía operativa](../../arquitectura/operacion-service-bus-local.md). Las [evidencias reproducibles](../../hitos/h6/evidencias/integracion-local/service-bus/README.md) distinguen smoke local de integración funcional y cloud.
