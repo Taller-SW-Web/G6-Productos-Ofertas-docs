@@ -54,7 +54,17 @@ Cada fila constituye una tarea revisable con problema, pantallas, comportamiento
 - Miguel Taco mantiene estos IDs, prioriza orden P0→P1→P2 y ejecuta auditoría funcional por escenario; desarrollo implementa en los componentes reales del Frontend con PR funcionales apropiados, no como parte de esta documentación.
 - Backend: participa solo cuando contrato/API real necesita una corrección acordada; endpoint/campo/estado nuevo requiere cambio normativo y homologación que corresponda. No introducir endpoints para preferencias locales.
 - Marco Castilla audita diffs, comportamiento/error mapping, accesibilidad de código y regresión. La prueba funcional se informa separadamente de auditoría de código.
-- Cada implementación registra pantallas/módulos afectados, MK relacionado, decisión UXD/LUX, screenshot/clip opcional como soporte, test, SHA y limitación. El modo demo/mock se rotula; nunca se muestra como integración real.
+- Cada mejora implementada debe incluir evidencia visual verificable, guardada en el repositorio Frontend dentro de `docs/h6/evidencias-ui-ux/`, enlazada desde su issue y PR. La matriz por ID, prioridad, artefactos, condiciones, issue/PR, SHA, pruebas y revisión se mantiene en [`MATRIZ_EVIDENCIAS_UI_UX_H6.md` del Frontend](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend/blob/master/docs/h6/evidencias-ui-ux/MATRIZ_EVIDENCIAS_UI_UX_H6.md). Esta ruta canónica estará disponible al integrarse el PR documental de Frontend que incorpora la matriz; hasta entonces, consultar el PR enlazado desde los issues. No registrar como verificada una mejora por contar únicamente con imagen o GIF.
+- **GIF obligatorio:** cuando el criterio dependa de transición, interacción, foco, animación, tiempo, persistencia o respuesta temporal. Para `UX-P0-02` skeleton loading siempre es obligatorio un GIF que muestre solicitud/carga iniciada, skeleton real adaptado a la vista, respuesta y sustitución por contenido, incluyendo estabilidad visual; un PNG aislado no basta. También se requiere GIF, entre otros, para cambios de estado, errores/éxito, validación y foco, cambios no guardados, doble envío, progreso Bulk, microinteracciones, navegación de diálogo por teclado, filtros/paginación interactivos y personalización persistente cuando aplique. Si la aceptación tiene además una composición estática relevante, adjuntar PNG adicional.
+- **PNG:** se usa para resultados estáticos verificables: estado vacío, composición/jerarquía, tablas y columnas, legibilidad, mensaje puramente visual y responsive (una captura por viewport relevante). PNG no sustituye GIF si el criterio requiere observar comportamiento.
+- La evidencia debe representar el Frontend real del SHA indicado. Se puede usar latencia controlada únicamente en entorno de pruebas y se declara; el componente skeleton debe ser el real. Se permite grabar con OBS, Xbox Game Bar, Playwright Video u otra herramienta equivalente y convertir con FFmpeg. Instrucción reproducible para Windows PowerShell:
+
+```powershell
+ffmpeg -y -i .\captura.mp4 -vf "fps=10,scale=960:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse" -loop 0 .\evidencia.gif
+```
+
+- Mantener GIF breve (habitualmente 3–10 s), FPS/resolución legibles, sin tiempos muertos y con tamaño razonable; el recorte o conversión no debe alterar ni omitir el comportamiento. No incluir datos reales, tokens, correos privados o secretos; distinguir fixtures/mocks de integraciones reales. Conservar el video original solo cuando ayude a reproducir interacciones largas, preferentemente como artefacto de CI/PR y sin inflar el repo. Añadir pasos, entorno, condiciones, SHA, prueba y resultado observado en issue/PR/matriz.
+- Antes de enviar a revisión, verificar que cada ID implementado tenga el tipo de evidencia aplicable, artefacto legible, pasos reproducibles, pruebas automatizadas pertinentes (Playwright, unitarias o accesibilidad), criterios completos y SHA. Marco puede auditar inicialmente el diff y la evidencia en GitHub y seleccionar casos críticos/dudosos para reproducción local; esto reduce ejecuciones repetidas, pero no exime pruebas lógicas, funcionales, de accesibilidad, autorización, datos ni integraciones. La evidencia visual nunca sustituye esas pruebas ni la demostración en vivo.
 
 ## 4. Secuencia de demostración H6
 
@@ -63,5 +73,7 @@ Cada fila constituye una tarea revisable con problema, pantallas, comportamiento
 3. Pricing: mostrar conflicto/resultado con datos del servicio; feedback no proclama éxito antes del resultado.
 4. Bulk: solicitud recibida → procesamiento → resultado por fila/dominio solo con estado API real.
 5. Completar con teclado y viewport estrecho; mostrar que el foco vuelve al control iniciador y reduced-motion se respeta.
+
+Los artefactos deben seguir la [política visual y matriz](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend/blob/master/docs/h6/evidencias-ui-ux/MATRIZ_EVIDENCIAS_UI_UX_H6.md). Para skeleton loading H6-06 se exige un GIF de la secuencia completa; la matriz y los adjuntos por ID no son resultados hasta que estén ligados a SHA y pruebas ejecutadas.
 
 Los estados de la matriz de aceptación H6 se actualizan únicamente después de la revisión funcional y evidencia por SHA; este plan mantiene toda la implementación y evidencia real pendientes.
