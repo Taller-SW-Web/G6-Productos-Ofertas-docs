@@ -12,7 +12,7 @@ La topología mantiene la cola piloto `g6.price-audit.from.pricing` y las 18 ent
 - PowerShell 5.1 o superior.
 - Node.js 20+ y npm para smoke SDK.
 - Aceptar las licencias del emulador y Azure SQL Edge antes de inicializar. El script crea una contraseña SQL aleatoria local.
-- El paquete se ubica en Backend bajo `ops/local-service-bus/`. PostgreSQL del backend es independiente y no se instala aquí.
+- El paquete se ubica en Backend bajo `ops/local-service-bus/` (cambio propuesto en [Backend #339](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/pull/339)). PostgreSQL del backend es independiente y no se instala aquí.
 
 ## Instalación y configuración
 
@@ -101,3 +101,7 @@ Basic no tiene topics/subscriptions; G6 modela una entrega por destinatario con 
 - [Matriz de implementación H5](../integraciones/MATRIZ-IMPLEMENTACION-SERVICE-BUS-H5.md)
 - [Documentación Microsoft del emulador](https://learn.microsoft.com/en-us/azure/service-bus-messaging/overview-emulator)
 - [Operación del paquete en Backend](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/master/ops/local-service-bus/README.md)
+
+## Decisión temporal de motor SQL
+
+Se intentó mcr.microsoft.com/mssql/server:2022-latest en Docker Engine 29.9.3 linux/amd64 (16 CPU y ~3.64 GiB asignados). El contenedor salió con código 1 y log Can't find package [system]; el emulador no alcanzó readiness SQL. Con la imagen disponible no se identificó alternativa SQL Server vigente que pudiera verificarse. Azure SQL Edge se probó como fallback y permitió readiness HTTP 200 y smoke 19/19, pero está retirado/depreciado. Se conserva provisionalmente por compatibilidad observada, sin afirmar soporte oficial; debe reemplazarse con una dependencia SQL vigente cuando pueda probarse. El puerto SQL permanece interno a Compose.
