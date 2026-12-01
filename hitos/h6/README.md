@@ -13,7 +13,7 @@ H6 cubre resumen funcional, arquitectura final, seguridad OWASP, demo, integraci
 | Requisito | Fuente detallada | Responsable | Corte de estado |
 |---|---|---|---|
 | H6-03 OWASP y desarrollo seguro | [Plan de pruebas OWASP](PLAN_PRUEBAS_OWASP_H6.md) | Leonardo López; revisión de código Marco Castilla | Casos diseñados; todos pendientes de ejecución local reproducible. |
-| H6-06 UI/UX P0/P1/P2 | [Plan de mejoras UI/UX](PLAN_MEJORAS_UI_UX_H6.md); matriz visual en Frontend ([PR #113](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend/pull/113), pendiente de integración) | Miguel Taco; auditoría de código Marco Castilla | Backlog acordado; no implementado ni probado por el plan. |
+| H6-06 UI/UX P0/P1/P2 | [Plan de mejoras UI/UX](PLAN_MEJORAS_UI_UX_H6.md); matriz visual incorporada por Frontend [PR #113](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend/pull/113) | Miguel Taco; auditoría de código Marco Castilla | Backlog acordado; no implementado ni probado por el plan. |
 | H6-07 observabilidad y alertas | [Plan de observabilidad y alertas](PLAN_OBSERVABILIDAD_ALERTAS_H6.md) | Marco Castilla | Diseño pendiente; no se crean/activan recursos ni reglas en este PR. |
 
 Los planes definen por separado acuerdo, diseño, implementación, ejecución de pruebas y evidencia. Toda aceptación de resultado requiere SHA/versión, entorno y alcance observados.
@@ -28,8 +28,13 @@ Criterios para transición: configuración del destino HTTP del frontend; lógic
 
 ## Política local/Azure
 
-Preferir local si simplifica el trabajo: UI/UX, pruebas OWASP activas con datos descartables, backend/PostgreSQL cuando sea viable. Usar Azure si replicar el servicio/integración local es más complejo, incluyendo Service Bus, Application Insights/alertas e integraciones externas reales. Encender recursos Azure requerirá un encargo operativo separado.
+Usar primero el [runbook de entorno integrado H6](GUIA_ENTORNO_LOCAL_INTEGRADO_H6.md). Ya existe un emulador local de Service Bus y un kit PostgreSQL; sus límites y estado por componente están en la guía. La réplica local sirve para pruebas aisladas cuando el servicio la soporte. Azure continúa siendo necesario para certificar Managed Identity/RBAC, retención y operación cloud; operar Azure requiere encargo separado.
 
 ## Estados
 
 Cada criterio comienza pendiente salvo evidencia H6 comprobable. Mantener separados requisito académico, alcance G6, criterios internos, dependencias, evidencia prevista, implementación real y resultado real de pruebas. No usar PASS, COMPLETADO ni CERTIFICADO sin evidencia asociada a commit/versión, entorno y alcance.
+
+
+## Entorno reproducible
+
+Punto único de entrada para Backend, Frontend, PostgreSQL y Service Bus local: [Guía de entorno integrado H6](GUIA_ENTORNO_LOCAL_INTEGRADO_H6.md). La guía separa evidencia ejecutada de componentes pendientes; no declara preparación global.

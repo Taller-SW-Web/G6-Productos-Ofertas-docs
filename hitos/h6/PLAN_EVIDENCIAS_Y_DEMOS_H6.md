@@ -27,3 +27,8 @@ Seguir el [Plan de observabilidad y alertas H6](PLAN_OBSERVABILIDAD_ALERTAS_H6.m
 ## Arquitectura y transición APIM
 
 El diagrama editable draw.io se finalizará después de verificar arquitectura desplegada. Base preferida Mermaid. Documentar modo temporal directo a Gateway y restaurar APIM poco antes de la presentación mediante encargo operativo separado. Tras restauración, probar políticas, prefijos, JWT/G7, CORS, correlación y retorno temporal a Gateway directo. Este plan no autoriza cambios Azure ni acredita que APIM esté activo.
+
+
+## Preparación local
+
+Usar la [Guía de entorno integrado H6](GUIA_ENTORNO_LOCAL_INTEGRADO_H6.md) como procedimiento único. Las evidencias deben identificar SHA y distinguir mock, API local, autenticación real, flujo integrado y despliegue.
