@@ -2,6 +2,18 @@
 
 Estado: procedimiento con despliegue parcial confirmado en Supabase compartido (Inventario 0002 y Promociones 0004, 11/10/2026); el resto de contextos requiere verificacion independiente. Cada owner ejecuta sus migraciones; DevOps mantiene este procedimiento. [Arquitectura §7–8](..\..\arquitectura\Arquitectura.md) y [modelo conceptual](..\..\arquitectura\Modelo_Conceptual.md) gobiernan el aislamiento.
 
+## Reconstrucción local con Docker
+
+Para desarrollo y demostraciones, usa el kit mantenido en [Backend `ops/local-db`](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/tree/master/ops/local-db). Desde la raíz de un checkout Backend, en Windows con Docker Desktop iniciado, Git, Python 3.10+ y PowerShell 7:
+
+```powershell
+pwsh -NoProfile -File .\ops\local-db\instalar-local.ps1
+```
+
+El instalador genera el SQL desde migraciones versionadas, crea PostgreSQL 17 en Docker enlazado solo a `127.0.0.1:54329`, instala los ocho schemas de negocio y aplica/valida datos ficticios. En una segunda ejecución compara las 44 rutas y SHA-256 del ledger con el manifiesto generado antes de validar el seed; una discrepancia detiene el proceso sin aplicar cambios a la base. `-SinSeed` crea solo el esquema; `-Recrear` elimina únicamente el contenedor local identificado por el kit y reconstruye la base. Consulta el README del kit para requisitos, variables, fixtures y resultados de validación.
+
+Esta ruta no ejecuta cambios en Supabase ni crea una réplica de la plataforma gestionada. Supabase Auth, Storage, Realtime y sus objetos/buckets siguen separados y no están incluidos en PostgreSQL local. No uses en la base local credenciales ni URLs de la conexión gestionada descrita en las secciones siguientes.
+
 ## 1. Convenciones y responsabilidades
 
 | Schema | Servicio / responsable |
