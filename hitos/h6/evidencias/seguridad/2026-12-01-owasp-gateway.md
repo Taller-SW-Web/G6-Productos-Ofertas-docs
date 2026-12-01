@@ -54,8 +54,13 @@ Desde Docs, con el Backend en el SHA indicado y Gateway compilado (`npm run buil
 pwsh -NoProfile -File ./hitos/h6/evidencias/seguridad/ensayo-owasp-gateway.ps1 -BackendPath <ruta-del-checkout-backend>
 ```
 
-El script usa `G6_SECURITY_MODE=G7_AUTHENTICATED`, issuer/JWKS sintéticos locales, upstreams locales inactivos y detiene el Gateway en `finally`. Si Docker responde ejecuta ZAP por digest; si no, inspecciona cabeceras HTTP. No modifica seguridad ni demuestra G7 real.
+El script usa `G6_SECURITY_MODE=G7_AUTHENTICATED`, issuer/JWKS sintéticos locales, upstreams locales inactivos y detiene el Gateway en `finally`. Recompila el Backend limpio del SHA indicado y ejecuta ZAP por digest; si Docker o ZAP fallan, el ensayo falla. Conserva JSON y HTML de cada ejecución en un directorio nuevo. No modifica seguridad ni demuestra G7 real.
 
 Resultado del ensayo limpio: health 200; sin token, bearer malformado e identidad falsificada: **401 / 401 / 401**; origen ajeno: HTTP 404 sin `Access-Control-Allow-Origin` (cuatro aserciones PASS). Las cuatro rutas inspeccionadas mostraron `X-Powered-By: Express`; `Cache-Control` y `X-Content-Type-Options` no estaban presentes en esas respuestas. ZAP: exit 2, 8 URL, 0 FAIL, 2 WARN, 66 reglas PASS; avisos `X-Powered-By` y `Non-Storable Content`. El proceso Gateway se detuvo al terminar.
 
 El ensayo demuestra A05 y los casos negativos A07 solo en esta configuración local. El control positivo HTTP 200 y el 403 con permisos insuficientes requieren identidades QA autorizadas y permanecen pendientes. Las alertas ZAP requieren revisión; no se declara un PASS limpio ni se cierra H6-03 automáticamente.
+## Actualización del ensayo — 2026-12-01
+
+El ensayo recompiló `api-gateway` desde el SHA indicado, verificó que `dist` se regenerara y ejecutó ZAP obligatoriamente. Resultado: compilación PASS; health 200; tres rechazos HTTP 401 y comprobación CORS PASS; ZAP exit 2, 0 FAIL, 2 WARN y 66 reglas PASS. Gateway detenido al final. [JSON del ensayo](zap-baseline-ensayo-2026-12-01.json) · [HTML del ensayo](zap-baseline-ensayo-2026-12-01.html).
+
+El plan aprobado identifica AUTH-01, AUTHZ-02, INJ-03, XSS-04 y ZAP-05; no define un caso CORS-02 independiente. AUTH-01, AUTHZ-02 e INJ-03 requieren identidades permitidas; XSS-04 requiere la interfaz y su escenario autorizado. CORS y rechazos son evidencia adicional, no un segundo caso completo del plan. La segunda prueba completa y el cierre de #337 siguen pendientes.

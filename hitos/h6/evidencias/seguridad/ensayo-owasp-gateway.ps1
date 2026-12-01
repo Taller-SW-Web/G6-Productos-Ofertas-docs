@@ -1,13 +1,22 @@
 #requires -Version 7.0
 [CmdletBinding()]
-param([Parameter(Mandatory)][string]$BackendPath, [int]$Port = 31879)
+param([Parameter(Mandatory)][string]$BackendPath, [int]$Port = 31879, [string]$OutputPath = (Join-Path ([IO.Path]::GetTempPath()) ("g6-h6-zap-" + [guid]::NewGuid().ToString("N"))))
 $ErrorActionPreference = 'Stop'
 $expectedSha = 'e46939fd9185e40ecb2d2f2102a3175382f75e7c'
 $root = (Resolve-Path -LiteralPath $BackendPath).Path
 $sha = (& git -C $root rev-parse HEAD).Trim()
 if ($LASTEXITCODE -ne 0 -or $sha -ne $expectedSha) { throw "Backend SHA no coincide con $expectedSha" }
+$tracked = @(& git -C $root status --porcelain)
+if ($LASTEXITCODE -ne 0 -or $tracked.Count -ne 0) { throw 'Backend contiene cambios versionados; no acredita el SHA.' }
 $entry = Join-Path $root 'dist/apps/api-gateway/main.js'
-if (-not (Test-Path -LiteralPath $entry)) { throw 'Compila primero con npm run build:api-gateway.' }
+$before = if (Test-Path -LiteralPath $entry) { (Get-Item -LiteralPath $entry).LastWriteTimeUtc } else { [datetime]::MinValue }
+Push-Location $root
+try { & npm run build:api-gateway; if ($LASTEXITCODE -ne 0) { throw 'FAIL: compilación Gateway.' } } finally { Pop-Location }
+if (-not (Test-Path -LiteralPath $entry) -or (Get-Item -LiteralPath $entry).LastWriteTimeUtc -le $before) { throw 'FAIL: dist no fue regenerado por la compilación actual.' }
+$shaAfter = (& git -C $root rev-parse HEAD).Trim()
+$trackedAfter = @(& git -C $root status --porcelain)
+if ($LASTEXITCODE -ne 0 -or $shaAfter -ne $expectedSha -or $trackedAfter.Count -ne 0) { throw 'Backend cambió durante la compilación.' }
+Write-Output "PASS compilación Gateway SHA=$shaAfter"
 $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, $Port)
 try { $listener.Start() } catch { throw "Puerto local $Port ocupado o no disponible." } finally { $listener.Stop() }
 $start = [Diagnostics.ProcessStartInfo]::new()
@@ -53,16 +62,23 @@ try {
     $content = ($r.Headers['X-Content-Type-Options'] -join ',')
     Write-Output "CABECERAS $path HTTP=$($r.StatusCode) X-Powered-By=$power Cache-Control=$cache X-Content-Type-Options=$content"
   }
-  if (Get-Command docker -ErrorAction SilentlyContinue) {
-    & docker info --format '{{.ServerVersion}}' *> $null
-    if ($LASTEXITCODE -eq 0) {
-      $image='ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c'
-      & docker run --rm $image zap-baseline.py -t "http://host.docker.internal:$Port/api/v1/productos/administracion" -m 2
-      $zapExit=$LASTEXITCODE
-      Write-Output "ZAP_EXIT=$zapExit (0=sin alertas; 2=advertencias; otros=fallo)"
-      if ($zapExit -notin @(0,2)) { $failed++ }
-    } else { Write-Output 'ZAP NO EJECUTADO: Docker no disponible; cabeceras revisadas arriba.' }
-  } else { Write-Output 'ZAP NO EJECUTADO: Docker no instalado; cabeceras revisadas arriba.' }
+  if (-not (Get-Command docker -ErrorAction SilentlyContinue)) { throw 'NO EJECUTADO / FAIL: Docker no instalado.' }
+  & docker info --format '{{.ServerVersion}}' *> $null
+  if ($LASTEXITCODE -ne 0) { throw 'NO EJECUTADO / FAIL: Docker no responde.' }
+  New-Item -ItemType Directory -Path $OutputPath -ErrorAction Stop | Out-Null
+  $output = (Resolve-Path -LiteralPath $OutputPath).Path
+  $image='ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c'
+  & docker run --rm --mount "type=bind,source=$output,target=/zap/wrk" $image zap-baseline.py -t "http://host.docker.internal:$Port/api/v1/productos/administracion" -m 2 -r zap-baseline.html -J zap-baseline.json
+  $zapExit=$LASTEXITCODE
+  Write-Output "ZAP_EXIT=$zapExit; artefactos=$output"
+  if ($zapExit -notin @(0,2)) { throw "FAIL: ZAP terminó con código $zapExit." }
+  foreach ($name in @('zap-baseline.json','zap-baseline.html')) {
+    $artifact = Join-Path $output $name
+    if (-not (Test-Path -LiteralPath $artifact) -or (Get-Item -LiteralPath $artifact).Length -eq 0) { throw "FAIL: falta artefacto $name." }
+  }
+  try { $report = Get-Content -Raw -LiteralPath (Join-Path $output 'zap-baseline.json') | ConvertFrom-Json } catch { throw 'FAIL: JSON ZAP inválido.' }
+  if (-not $report.site -or -not $report.'@version') { throw 'FAIL: reporte ZAP incompleto.' }
+  if ($zapExit -eq 2) { Write-Output 'ZAP EJECUTADO CON ADVERTENCIAS; no es PASS limpio.' }
   if ($failed -gt 0) { throw "$failed aserciones o ejecuciones fallidas." }
 } finally {
   if ($process -and -not $process.HasExited) { $process.Kill($true); $process.WaitForExit() }
