@@ -34,7 +34,7 @@ La guía breve [Entorno local para pruebas](ENTORNO_LOCAL_PARA_PRUEBAS.md) enlaz
 
 ## Política local/Azure
 
-Preferir local si simplifica el trabajo: UI/UX, pruebas OWASP activas con datos descartables, backend/PostgreSQL cuando sea viable. Usar Azure si replicar el servicio/integración local es más complejo, incluyendo Service Bus, Application Insights/alertas e integraciones externas reales. Encender recursos Azure requerirá un encargo operativo separado.
+Preferir los kits locales para UI/UX, pruebas OWASP aisladas con datos descartables, PostgreSQL y pruebas de transporte con el emulador local de Service Bus. El emulador no certifica integración comercial, Managed Identity/RBAC ni comportamiento cloud; esas validaciones y el despliegue requieren Azure. Encender recursos Azure requerirá un encargo operativo separado.
 
 ## Estados
 
