@@ -11,11 +11,15 @@ Guía y límites: [Backend `ops/local-db/README.md`](https://github.com/Taller-S
 pwsh -NoProfile -File .\ops\local-db\instalar-local.ps1
 
 # Detener solo el contenedor identificado del kit
-docker inspect g6-pg17-local --format '{{ index .Config.Labels "org.g6.kit" }}'
-docker stop g6-pg17-local
+$container = docker inspect g6-pg17-local --format '{{ index .Config.Labels "org.g6.kit" }}' 2>$null
+if ($LASTEXITCODE -eq 0 -and $container -ceq 'db-local-h5') {
+    docker stop g6-pg17-local
+} else {
+    Write-Error 'No se detuvo el contenedor: no se pudo verificar org.g6.kit=db-local-h5.'
+}
 ```
 
-Detén el contenedor solo si la etiqueta corresponde a `db-local-h5`. Para reconstruir desde cero, lee antes el README y usa `pwsh -NoProfile -File .\ops\local-db\instalar-local.ps1 -Recrear`; destruye los datos de ese contenedor. PostgreSQL local no replica Supabase Auth/Storage ni provee identidad o grants G7.
+Para reconstruir desde cero, lee antes el README y usa `pwsh -NoProfile -File .\ops\local-db\instalar-local.ps1 -Recrear`; destruye los datos de ese contenedor. PostgreSQL local no replica Supabase Auth/Storage ni provee identidad o grants G7.
 
 ## Emulador Service Bus local
 

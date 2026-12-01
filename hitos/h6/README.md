@@ -30,7 +30,7 @@ Criterios para transición: configuración del destino HTTP del frontend; lógic
 
 ## Entorno local
 
-La guía breve [Entorno local para pruebas](ENTORNO_LOCAL_PARA_PRUEBAS.md) enlaza los kits PostgreSQL y Service Bus existentes y explica sus límites. PostgreSQL local permite probar esquemas/datos; el emulador prueba transporte. La conexión del emulador con microservicios requiere integrar su adaptador. No se asume arranque automático de nueve componentes ni autenticación del Frontend sin G7.
+La guía breve [Entorno local para pruebas](ENTORNO_LOCAL_PARA_PRUEBAS.md) enlaza los kits PostgreSQL y Service Bus existentes y explica sus límites. PostgreSQL local permite probar esquemas/datos; existe un emulador local de Azure Service Bus para probar transporte y mensajería compatible. La conexión del emulador con microservicios requiere integrar su adaptador. Azure real sigue siendo necesario para validar Managed Identity/RBAC y el despliegue cloud. No se asume arranque automático de nueve componentes ni autenticación del Frontend sin G7.
 
 ## Política local/Azure
 
