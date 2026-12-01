@@ -1,5 +1,7 @@
 # Hito 6 — índice y reglas del expediente
 
+**Regla común de evidencia:** Para cualquier prueba o corrección H6, registra lo mínimo necesario para demostrar qué se hizo y qué resultado se obtuvo: versión/commit probado, funcionalidad o flujo, resultado, defecto y reproducción si falla, y evidencia cuando sea necesaria. Conserva la distinción entre mock, ejecución local, integración externa y despliegue. No se exigen automáticamente matrices o reportes duplicados, hashes de artefactos, capturas de éxitos sencillos ni snapshots por cada consulta. SHA de Git sí; SHA-256 de artefactos solo si un control técnico pertinente lo requiere. La CI obligatoria, protecciones GitHub y evidencias de seguridad se mantienen.
+
 ## Fuente de verdad
 
 [`../HITO_6.md`](../HITO_6.md) contiene la rúbrica, los pesos y el estado inicial. Docs es la fuente normativa; Backend y Frontend deben enlazar al expediente sin copiar definiciones completas. La [matriz de aceptación](MATRIZ_ACEPTACION_H6.md), el [reparto de trabajo](REPARTO_TRABAJO_H6.md) y el [plan de evidencias/demos](PLAN_EVIDENCIAS_Y_DEMOS_H6.md) desarrollan el alcance. Los requisitos H6-03, H6-06 y H6-07 tienen planes especializados: [OWASP](PLAN_PRUEBAS_OWASP_H6.md), [UI/UX P0/P1/P2](PLAN_MEJORAS_UI_UX_H6.md) y [observabilidad/alertas](PLAN_OBSERVABILIDAD_ALERTAS_H6.md). Son diseños/backlog; no certifican implementación ni ejecuciones. La [auditoría textual H5 de los tres repositorios](INVENTARIO_REFERENCIAS_H5.md) y su [inventario CSV por ruta, línea y decisión](INVENTARIO_REFERENCIAS_H5.csv) mantienen la trazabilidad de las referencias conservadas/corregidas.
@@ -13,7 +15,7 @@ H6 cubre resumen funcional, arquitectura final, seguridad OWASP, demo, integraci
 | Requisito | Fuente detallada | Responsable | Corte de estado |
 |---|---|---|---|
 | H6-03 OWASP y desarrollo seguro | [Plan de pruebas OWASP](PLAN_PRUEBAS_OWASP_H6.md) | Leonardo López; revisión de código Marco Castilla | Casos diseñados; todos pendientes de ejecución local reproducible. |
-| H6-06 UI/UX P0/P1/P2 | [Plan de mejoras UI/UX](PLAN_MEJORAS_UI_UX_H6.md); matriz visual en Frontend ([PR #113](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend/pull/113), pendiente de integración) | Miguel Taco; auditoría de código Marco Castilla | Backlog acordado; no implementado ni probado por el plan. |
+| H6-06 UI/UX P0/P1/P2 | [Plan de mejoras UI/UX](PLAN_MEJORAS_UI_UX_H6.md) | Miguel Taco; auditoría de código Marco Castilla | Backlog acordado; no implementado ni probado por el plan. |
 | H6-07 observabilidad y alertas | [Plan de observabilidad y alertas](PLAN_OBSERVABILIDAD_ALERTAS_H6.md) | Marco Castilla | Diseño pendiente; no se crean/activan recursos ni reglas en este PR. |
 
 Los planes definen por separado acuerdo, diseño, implementación, ejecución de pruebas y evidencia. Toda aceptación de resultado requiere SHA/versión, entorno y alcance observados.
@@ -26,9 +28,13 @@ Estado temporal documentado: APIM Chile fue retirado el 29/11/2026; el frontend 
 
 Criterios para transición: configuración del destino HTTP del frontend; lógica comercial inalterada; sin doble prefijo `/api/v1`; JWT G7, roles, scopes y CORS compatibles en ambos modos; correlación/observabilidad verificables; consumidores externos contractualmente compatibles; retorno temporal a Gateway directo sin revertir negocio; y verificación de autenticación, rate limiting, cuotas y demás políticas APIM aprobadas. Cada estado se registra como recurso disponible, configuración, despliegue, ejecución, resultado de pruebas o certificación funcional; no se infiere uno de otro.
 
+## Entorno local
+
+La guía breve [Entorno local para pruebas](ENTORNO_LOCAL_PARA_PRUEBAS.md) enlaza los kits PostgreSQL y Service Bus existentes y explica sus límites. PostgreSQL local permite probar esquemas/datos; existe un emulador local de Azure Service Bus para probar transporte y mensajería compatible. La conexión del emulador con microservicios requiere integrar su adaptador. Azure real sigue siendo necesario para validar Managed Identity/RBAC y el despliegue cloud. No se asume arranque automático de nueve componentes ni autenticación del Frontend sin G7.
+
 ## Política local/Azure
 
-Preferir local si simplifica el trabajo: UI/UX, pruebas OWASP activas con datos descartables, backend/PostgreSQL cuando sea viable. Usar Azure si replicar el servicio/integración local es más complejo, incluyendo Service Bus, Application Insights/alertas e integraciones externas reales. Encender recursos Azure requerirá un encargo operativo separado.
+Preferir los kits locales para UI/UX, pruebas OWASP aisladas con datos descartables, PostgreSQL y pruebas de transporte con el emulador local de Service Bus. El emulador no certifica integración comercial, Managed Identity/RBAC ni comportamiento cloud; esas validaciones y el despliegue requieren Azure. Encender recursos Azure requerirá un encargo operativo separado.
 
 ## Estados
 
