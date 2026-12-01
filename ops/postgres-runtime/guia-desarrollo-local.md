@@ -8,7 +8,7 @@ Este manual sirve para guardar la configuración local de cada microservicio y c
 > pwsh -NoProfile -File .\ops\local-db\instalar-local.ps1
 > ```
 >
-> El comando genera el esquema a partir de migraciones versionadas, levanta PostgreSQL 17 en Docker solo en `127.0.0.1:54329`, carga `seed_demo.sql` y ejecuta su validador. Para crear el esquema sin datos usa `-SinSeed`; para reiniciar el entorno local gestionado por el kit usa `-Recrear`. Una ejecución posterior valida la base existente sin duplicar el seed. El README del kit documenta conteos, conexión, pruebas y limitaciones.
+> El comando genera el esquema a partir de migraciones versionadas, levanta PostgreSQL 17 en Docker solo en `127.0.0.1:54329`, carga `seed_demo.sql` y ejecuta su validador. Para crear el esquema sin datos usa `-SinSeed`; para reiniciar el entorno local gestionado por el kit usa `-Recrear`. Una ejecución posterior compara las 44 rutas y SHA-256 del ledger con el manifiesto, valida la base existente y no duplica el seed; ante una discrepancia, aborta antes de escribir en la base. El README del kit documenta conteos, conexión, pruebas y limitaciones.
 >
 > Para cargar la conexión local generada en una sesión PowerShell, desde la raíz Backend ejecuta `. .\ops\local-db\salida\conexion_local_privada.ps1` y cambia `$env:PGUSER` al login del servicio. Ese archivo contiene la contraseña aleatoria local, está excluido de Git y no se comparte. Cada servicio solo usará estas variables si su implementación configura efectivamente un cliente PostgreSQL; cargar variables no activa un adaptador ni prueba una integración HTTP.
 >
