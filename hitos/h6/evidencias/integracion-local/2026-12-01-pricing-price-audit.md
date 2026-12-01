@@ -7,13 +7,13 @@
 
 ## Entorno y procedimiento
 
-PostgreSQL 17.11 en la base local descartable `g6_local`, con datos sintéticos y roles separados de Pricing y Price Audit. Service Bus Emulator local; Docker Engine 29.9.1 y Node 24.22.0 (la guía recomienda 22.22.3). Sin acceso a Supabase compartido ni Azure.
+PostgreSQL 17.11 en la base local descartable `g6_local`, con datos sintéticos y roles separados de Pricing y Price Audit. Service Bus Emulator local; Docker Engine 29.9.1 y Node v24.22.0 disponible en PATH; no se detectaron nvm ni fnm en PATH. La guía recomienda 22.22.3. Las compilaciones focalizadas y el piloto pasaron con la versión disponible; esto no certifica compatibilidad general. Sin acceso a Supabase compartido ni Azure.
 
 1. `pwsh -NoProfile -File ops/local-db/instalar-local.ps1`: la instalación inicial pasó. En el reintento, el script falló al inspeccionar el puerto del contenedor detenido; se verificaron su etiqueta, imagen y puerto limitado a loopback y se inició con `docker start g6-pg17-local`.
 2. `docker exec g6-pg17-local pg_isready -U postgres -d g6_local`: PostgreSQL aceptó conexiones. La consulta de comprobación de `catalog.products` devolvió 16 productos ficticios.
 3. `pwsh -NoProfile -File ops/local-service-bus/scripts/Iniciar-G6Bus.ps1`: PASS; health HTTP 200.
 4. `pwsh -NoProfile -File ops/local-service-bus/scripts/Probar-G6Bus.ps1 -TodasLasColas`: PASS, 19/19 colas con envío, recepción y confirmación usando el SDK local.
-5. `node ops/local-service-bus/backend/pricing-audit-piloto-local.mjs`: PASS, código de salida 0 y duración total medida de 3.646 ms. Se suministraron las variables locales requeridas en memoria, sin publicar credenciales.
+5. `node ops/local-service-bus/backend/pricing-audit-piloto-local.mjs`: PASS, código de salida 0 y duración total medida de 3646 ms (3,646 segundos), mediante cronómetro externo de PowerShell; el harness no imprime duración. Se suministraron las variables locales requeridas en memoria, sin publicar credenciales.
 
 ## Resultado observado
 

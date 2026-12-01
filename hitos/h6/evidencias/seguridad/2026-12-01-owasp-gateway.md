@@ -45,3 +45,17 @@ Código: [`gateway-identity.ts:169`](https://github.com/Taller-SW-Web/G6-Product
 El JSON ZAP de la ejecución anterior identifica `X-Powered-By: Express` en cuatro solicitudes GET locales: `/api`, `/api/v1`, `/api/v1/productos` y `/api/v1/productos/administracion`. Son rutas observadas por el spider local; la relevancia para el entorno desplegado requiere validación. Hallazgo listo para revisión en #332; no se modificó código.
 
 El control positivo autorizado de AUTH-01 sigue bloqueado por identidad/issuer válidos; ZAP conserva advertencias y SQLi permanece NO EJECUTADO.
+
+## Ensayo reproducible — 2026-12-01
+
+Desde Docs, con el Backend en el SHA indicado y Gateway compilado (`npm run build:api-gateway`), ejecutar:
+
+```powershell
+pwsh -NoProfile -File ./hitos/h6/evidencias/seguridad/ensayo-owasp-gateway.ps1 -BackendPath <ruta-del-checkout-backend>
+```
+
+El script usa `G6_SECURITY_MODE=G7_AUTHENTICATED`, issuer/JWKS sintéticos locales, upstreams locales inactivos y detiene el Gateway en `finally`. Si Docker responde ejecuta ZAP por digest; si no, inspecciona cabeceras HTTP. No modifica seguridad ni demuestra G7 real.
+
+Resultado del ensayo limpio: health 200; sin token, bearer malformado e identidad falsificada: **401 / 401 / 401**; origen ajeno: HTTP 404 sin `Access-Control-Allow-Origin` (cuatro aserciones PASS). Las cuatro rutas inspeccionadas mostraron `X-Powered-By: Express`; `Cache-Control` y `X-Content-Type-Options` no estaban presentes en esas respuestas. ZAP: exit 2, 8 URL, 0 FAIL, 2 WARN, 66 reglas PASS; avisos `X-Powered-By` y `Non-Storable Content`. El proceso Gateway se detuvo al terminar.
+
+El ensayo demuestra A05 y los casos negativos A07 solo en esta configuración local. El control positivo HTTP 200 y el 403 con permisos insuficientes requieren identidades QA autorizadas y permanecen pendientes. Las alertas ZAP requieren revisión; no se declara un PASS limpio ni se cierra H6-03 automáticamente.
