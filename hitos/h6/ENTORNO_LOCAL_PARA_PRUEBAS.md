@@ -19,7 +19,7 @@ Detén el contenedor solo si la etiqueta corresponde a `db-local-h5`. Para recon
 
 ## Emulador Service Bus local
 
-Guía del paquete fusionado en Backend: [Backend `ops/local-service-bus/README.md`](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/master/ops/local-service-bus/README.md). Topología y límites: [operación Service Bus Basic](../../arquitectura/operacion-service-bus-basic-h5.md). Ejecuta desde la carpeta del kit en PowerShell:
+Guía del paquete fusionado en Backend: [Backend `ops/local-service-bus/README.md`](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/master/ops/local-service-bus/README.md). Topología, límites y procedimiento: [operación Service Bus Emulator](../../arquitectura/operacion-service-bus-local.md). Ejecuta desde la carpeta del kit en PowerShell:
 
 ```powershell
 # Primera vez: inicializa configuración y acepta licencias personalmente

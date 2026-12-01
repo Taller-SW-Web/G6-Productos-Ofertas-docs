@@ -17,8 +17,8 @@
 1. Registrar el commit SHA de cada repositorio que participe en la prueba, la fecha, el entorno, el flujo/escenario y el procedimiento. Añadir versiones de herramientas solo cuando sean pertinentes para reproducirla. Nunca guardar tokens, connection strings ni secretos en evidencia.
 2. Usar un entorno local aislado y datos de prueba. Puede utilizarse la base `g6_local` creada por el [kit PostgreSQL local oficial](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/master/ops/local-db/README.md) y `ops/local-db/instalar-local.ps1`, siempre que el contenedor sea local, verificablemente descartable y se destine exclusivamente a pruebas. No exigir el sufijo `*_h6_security_test`: el kit crea `g6_local` y sus restricciones no se modifican. Tomar conteos/snapshot únicamente cuando el escenario necesite comprobar integridad o ausencia de mutaciones.
 3. Levantar únicamente el servicio/API Gateway que requiera el caso siguiendo el README del Backend; comprobar `/health/live` y `/health/ready` según existan en el SHA probado. El modo directo Gateway no elimina validaciones de autenticación propias del servicio.
-4. Sembrar SKU, productos, usuario/claims y valores con prefijo artificial `H6SEC-<run-id>`; registrar fixture y comando de limpieza de la BD descartable. No usar payload destructivo.
-5. Obtener tres credenciales distintas a través del proveedor local de pruebas configurado: sin token, token inválido/expirado y token válido con rol autorizado. Para autorización, token válido de usuario de prueba autenticado pero sin `GESTOR_COMERCIAL`. No firmar JWT artesanalmente ni alterar scopes de G7.
+4. Preparar datos artificiales solo cuando el escenario lo necesite, con prefijo `H6SEC-<run-id>` y limpieza dentro de la base descartable. No usar payload destructivo.
+5. Preparar identidad de prueba solo para escenarios de autenticación/autorización, usando el issuer permitido. No firmar JWT artesanalmente ni alterar scopes de G7.
 6. Preparar el cliente necesario para el caso y evitar targets remotos. Registrar resultado y evidencia suficiente, redactando secretos.
 7. Al finalizar, comprobar ausencia de mutaciones si forma parte del criterio de seguridad. Eliminar el entorno descartable conforme a su procedimiento; no se requieren snapshots antes/después para escenarios que no evalúan integridad.
 
@@ -50,11 +50,11 @@
 | Servicio y endpoint | `api-gateway` → `catalog-svc`; `GET /api/v1/productos/administracion?q=H6SEC-${RUN_ID}`. OpenAPI requiere bearer humano y rol `GESTOR_COMERCIAL`. |
 | Identidad/permisos | Token vigente del issuer de prueba para usuario autenticado de rol distinto/sin rol `GESTOR_COMERCIAL`; control positivo usa actor autorizado. No inventar roles/scopes; identificar claim conforme al middleware real de ese SHA. |
 | Preparación | Datos artificiales del caso AUTH-01; verificar desde issuer que el principal de control carece de rol. |
-| Pasos | Llamar al endpoint directo (no desde UI) con el bearer insuficiente; repetir con principal autorizado; revisar cuerpo, logs y estado de BD. |
+| Pasos | Llamar al endpoint directo (no desde UI) con el bearer insuficiente; repetir con principal autorizado; revisar cuerpo y logs. No se requiere comparar BD para esta consulta de lectura. |
 | Esperado | Sin permiso: `403` conforme al contrato; no devolver la página/lista ni permitir inferir sus datos. Control positivo `200`. Una denegación por 401 se registra como discrepancia de autenticación/configuración y se resuelve antes de aceptar, no se maquilla como éxito. |
 | Seguro | Autorización server-side sobre cada solicitud y denegación por defecto; no mutación; respuesta Problem sin datos restringidos. |
 | Aceptación / rechazo | Aceptar con 403 limpio, sin datos y control positivo autorizado. Rechazar con 2xx, datos, llamadas directas que eludan el borde de autorización o logs con datos sensibles. |
-| Evidencia / demo | SHA, claims no sensibles/roles (redactar subject), request/response, prueba de API y comparación; en vivo ejecutar actor insuficiente y autorizado. |
+| Evidencia / demo | SHA, rol no sensible (redactar subject), requests/respuestas y resultado; ejecutar actor insuficiente y autorizado. |
 | Estado | PENDIENTE DE EJECUCIÓN. Owner: Leonardo López; auditoría: Marco Castilla. |
 
 ### OWASP-H6-INJ-03 — SQL Injection en filtro de consulta
@@ -163,10 +163,10 @@ Con `$ZapImage` fijada por digest según el paso anterior, `$ZapBaseUrl` comprob
 docker run --rm -t --mount "type=bind,source=$($PWD.Path),target=/zap/wrk" $ZapImage zap-api-scan.py `
   -t /zap/wrk/openapi-h6-readonly.yaml -f openapi `
   -n /zap/wrk/zap-h6-readonly.context -c /zap/wrk/zap-api-readonly.conf `
-  -J /zap/wrk/zap-api.json -r /zap/wrk/zap-api.html
+  -r /zap/wrk/zap-api.html
 ```
 
-Añadir `--network $TestNetwork` solo para la red de prueba dedicada. El API Scan importa OpenAPI y luego hace active scan; inspeccionar la allowlist/contexto y configurar el perfil de reglas antes. Registrar imagen/digest, versión/policy, URLs y métodos de scope, recuento de requests y falsos positivos. Para referencias de uso de imagen/mount, parámetros (`-n`, `-c`, `-J`) y modo seguro, consultar [ZAP API Scan](https://www.zaproxy.org/docs/docker/api-scan/); el modo `-S` de esa herramienta es baseline, no active scan.
+Añadir `--network $TestNetwork` solo para la red de prueba dedicada. El API Scan importa OpenAPI y luego hace active scan; inspeccionar la allowlist/contexto y configurar el perfil de reglas antes. Registrar imagen/digest cuando sea pertinente, URLs y métodos en alcance, cantidad de requests y falsos positivos. Para parámetros (`-n`, `-c`, `-r`) y modo seguro, consultar [ZAP API Scan](https://www.zaproxy.org/docs/docker/api-scan/); el modo `-S` de esa herramienta es baseline, no active scan.
 
 **Resultado seguro esperado:** baseline genera el reporte seleccionado en el directorio montado y no altera estado; las respuestas 401 se registran, no se califican como prueba de auth aprobada. No se exige producir HTML y JSON simultáneamente. Un active scan solo puede tocar recursos de lectura de prueba dentro de allowlist. Clasificar hallazgos por validez/impacto; no ocultarlos por threshold. Asociar el resultado a SHA, scope, entorno y evidencia suficiente. Registrar imagen/digest cuando sea un control pertinente para reproducibilidad. ZAP `PASS` no equivale a ausencia de vulnerabilidades.
 
