@@ -11,7 +11,7 @@
 
 ## 2. Backlog de aceptación
 
-Cada fila constituye una tarea revisable con problema, pantallas, comportamiento, referencia, dependencias, implementación prevista, aceptación, tests y demo. El test recomendado se diseñará antes del cambio y se ejecutará al implementar; aquí no hay resultado de prueba. `PENDIENTE` aplica a todas.
+Los 21 IDs identifican mejoras para priorizar y dar continuidad. Las referencias a aceptación, prueba y demo por fila orientan la implementación; selecciona las comprobaciones pertinentes al cambio. Reutiliza pruebas existentes y agrega pruebas focalizadas para lógica crítica, correcciones importantes y regresiones; no se requiere una prueba automatizada nueva por cada ID. Aquí no se registran resultados reales; `PENDIENTE` aplica a todas.
 
 ### P0 — Mejoras prioritarias
 

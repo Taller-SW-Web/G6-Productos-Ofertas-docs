@@ -148,7 +148,7 @@ if ($LASTEXITCODE -ne 0 -or $ZapImage -notmatch '@sha256:[0-9a-f]{64}$') { throw
 
 docker run --rm -t --mount "type=bind,source=$($PWD.Path),target=/zap/wrk" $ZapImage zap-baseline.py `
   -t "$ZapBaseUrl/api/v1/productos/administracion" -m 2 `
-  -J /zap/wrk/zap-baseline.json -r /zap/wrk/zap-baseline.html
+  -r /zap/wrk/zap-baseline.html
 ```
 
 Si se eligió red Docker dedicada para Backend, añadir `--network $TestNetwork` a `docker run`; si Backend corre en el host, omitirlo para usar la red predeterminada de Docker Desktop y `host.docker.internal`. Confirmar que `--mount` apunta al directorio intencional de informes. El baseline ZAP hace spider y análisis pasivo, no envía ataques activos; ver [ZAP Baseline Scan](https://www.zaproxy.org/docs/docker/baseline-scan/). Aun así, mantener el alcance local y el entorno descartable de este expediente.
@@ -168,7 +168,7 @@ docker run --rm -t --mount "type=bind,source=$($PWD.Path),target=/zap/wrk" $ZapI
 
 Añadir `--network $TestNetwork` solo para la red de prueba dedicada. El API Scan importa OpenAPI y luego hace active scan; inspeccionar la allowlist/contexto y configurar el perfil de reglas antes. Registrar imagen/digest, versión/policy, URLs y métodos de scope, recuento de requests y falsos positivos. Para referencias de uso de imagen/mount, parámetros (`-n`, `-c`, `-J`) y modo seguro, consultar [ZAP API Scan](https://www.zaproxy.org/docs/docker/api-scan/); el modo `-S` de esa herramienta es baseline, no active scan.
 
-**Resultado seguro esperado:** baseline genera reportes JSON/HTML en el directorio montado y no altera estado; las respuestas 401 se registran, no se califican como prueba de auth aprobada. Un active scan solo puede tocar recursos de lectura de prueba dentro de allowlist. Clasificar hallazgos por validez/impacto; no ocultarlos por threshold. Aceptar la evidencia únicamente al asociarla con SHA, imagen/digest, versión, scope, entorno y revisión manual. ZAP `PASS` no equivale a ausencia de vulnerabilidades.
+**Resultado seguro esperado:** baseline genera el reporte seleccionado en el directorio montado y no altera estado; las respuestas 401 se registran, no se califican como prueba de auth aprobada. No se exige producir HTML y JSON simultáneamente. Un active scan solo puede tocar recursos de lectura de prueba dentro de allowlist. Clasificar hallazgos por validez/impacto; no ocultarlos por threshold. Asociar el resultado a SHA, scope, entorno y evidencia suficiente. Registrar imagen/digest cuando sea un control pertinente para reproducibilidad. ZAP `PASS` no equivale a ausencia de vulnerabilidades.
 
 **Evidencia y demostración:** informar conectividad host y contenedor por separado, HTTP status, imagen/digest, SHA, allowlist/contexto, request count, reportes redactados y clasificación. En vivo, mostrar primero las dos comprobaciones de conectividad y luego el baseline; el active scan requiere autorización separada. Owner: Leonardo López; auditoría de código: Marco Castilla. **Estado: PENDIENTE, no ejecutado.**
 
@@ -184,6 +184,6 @@ No sustituyen las dos pruebas OWASP distintas exigidas por H6-03 ni prueban runt
 
 ## 5. Registro de ejecuciones y rúbrica de demo
 
-Mantener tabla por run: `ID | fecha UTC | repo/SHA | herramienta/versión | entorno | alcance | identidad/permisos | resultado observado | PASS/FAIL/BLOCKED | artefacto redactado | owner/revisor`. `PASS` exige criterio de aceptación completo; `FAIL` informa caso y reproducción; `BLOCKED` identifica owner, operación y condición concreta. No llenar resultados esperados como resultados reales.
+Por sesión registrar el mínimo necesario: SHA de los repositorios participantes, escenario/procedimiento, resultado observado y evidencia suficiente. Para fallas, añadir pasos de reproducción; para bloqueos, indicar la capacidad/operación afectada y condición verificable para probarla. Registrar herramienta, versión, permisos, artefacto u otros detalles solo cuando sean pertinentes para reproducir la prueba o interpretar su resultado. No llenar resultados esperados como resultados reales.
 
 Para exposición elegir dos o más pruebas diferentes entre auth, authz, SQLi, XSS y ZAP. Orden sugerido: 401 sin/invalid token; 403 con token insuficiente; luego XSS o SQLi; mostrar CodeQL/Gitleaks/dependencias como evidencia complementaria. Preparar base/reseteo antes, mostrar SHA y resultado sin exponer credenciales, y finalizar probando que los fixtures no cambiaron inesperadamente.

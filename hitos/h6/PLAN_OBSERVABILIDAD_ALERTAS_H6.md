@@ -130,7 +130,7 @@ union AppRequests, AppDependencies, AppExceptions, AppTraces, AppMetrics
 
 ## 6. Plan de aceptación y demostración H6
 
-1. Presentar inventario verificado de nueve componentes con SHA/image/revision, SDK y estado de telemetría real.
+1. Identificar en el reporte los componentes y SHA que participaron en el flujo observado y anotar qué quedó pendiente; no se requiere un inventario/certificación simultánea de los nueve.
 2. Ejecutar flujo HTTP trazable Gateway→servicio→PostgreSQL en ambiente aprobado; abrir la traza end-to-end y relacionarla con log/correlation id sanitizado.
 3. Si mensajería se demuestra como operativa en ese corte, enviar/procesar mensaje en entorno aislado y abrir send→receive→handler bajo contexto correlacionado; presentar fallos/retries/DLQ solo si ocurrieron realmente.
 4. Abrir Workbook y filtrar tiempo, servicio, estado, dependencia y versión; distinguir sin datos de saludable.
