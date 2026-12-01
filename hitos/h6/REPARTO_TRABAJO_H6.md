@@ -5,13 +5,13 @@
 | Integrante | Responsabilidad principal H6 | Responsabilidad adicional |
 |---|---|---|
 | Marco Castilla | Auditoría de código y revisión de correcciones | Observabilidad y alertas Azure |
-| Gabriel Poma | Corrección compartida del código de los nueve microservicios | Integraciones con otros grupos |
-| Leonardo Vera | Corrección compartida del código de los nueve microservicios | Arquitectura de despliegue |
-| Axel Cueva | Corrección compartida del código de los nueve microservicios | Puede ejecutar despliegues autorizados |
-| Miguel Taco | Auditoría funcional mediante pruebas locales y en despliegues | UI/UX P0, P1 y P2 |
-| Leonardo López | Auditoría funcional mediante pruebas locales y en despliegues | Seguridad OWASP |
+| Gabriel Poma | Responsable principal de las correcciones funcionales en cualquiera de los nueve componentes | Integraciones con otros grupos |
+| Leonardo Vera | Responsable principal de las correcciones funcionales en cualquiera de los nueve componentes | Arquitectura de despliegue |
+| Axel Cueva | Responsable principal de las correcciones funcionales en cualquiera de los nueve componentes | Puede ejecutar despliegues autorizados |
+| Miguel Taco | Auditoría funcional mediante pruebas locales y en despliegues; desarrollador de respaldo si ninguno de los responsables principales puede asumir el defecto | Implementación UI/UX P0, P1 y P2 |
+| Leonardo López | Auditoría funcional mediante pruebas locales y en despliegues; desarrollador de respaldo si ninguno de los responsables principales puede asumir el defecto | Seguridad OWASP |
 
-Poma, Vera y Axel tienen el mismo rol de desarrollo y pueden corregir cualquiera de los nueve servicios. No hay propiedad exclusiva H6 de microservicios para esos tres integrantes. Taco y López reproducen defectos funcionales mediante pruebas; Marco audita código y verifica correcciones; los desarrolladores corrigen defectos. Axel puede ejecutar despliegues autorizados.
+Poma, Vera y Axel conservan la responsabilidad principal, con igual capacidad para corregir cualquiera de los nueve componentes (API Gateway y los ocho microservicios). No hay propiedad exclusiva H6 por componente. López y Taco pueden corregir código como respaldo únicamente cuando ninguno de Poma, Vera o Axel pueda asumir el defecto. La persona que solicite esa intervención debe justificar en el Issue correspondiente por qué los tres responsables principales no pueden encargarse; registrar allí el alcance del respaldo y su revisión. Si no existe Issue, crear primero el Issue de trabajo con esa justificación, sin duplicar otro existente. La excepción no desplaza la responsabilidad de Taco sobre la implementación UI/UX P0, P1 y P2. Marco mantiene la auditoría de código y la revisión de las correcciones, incluidas las de respaldo. Axel puede ejecutar despliegues autorizados.
 
 La demo, el resumen funcional y la recopilación de evidencias no se asignan como trabajos de desarrollo independientes.
 
