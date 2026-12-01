@@ -1,6 +1,6 @@
 # Entorno local para pruebas H6
 
-Guía operativa para levantar solo los componentes que necesita cada prueba. La prueba local de Pricing → Service Bus Emulator → Price Audit se ejecutó con el SHA indicado en el PR [Backend #340](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/pull/340); la [evidencia sanitizada](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/trabajo/marco/h6-local-integrado-backend/ops/local-service-bus/backend/evidencia-piloto-h6-2026-12-01.md) detalla su alcance. El modo Frontend `mock` es independiente del Backend. API local autenticada con G7 no está acreditada.
+Guía operativa para levantar solo los componentes que necesita cada prueba. La prueba local de Pricing → Service Bus Emulator → Price Audit se ejecutó con el commit validado [`7c82f55`](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/commit/7c82f55dd2332fe6b277b5cabe488b1660f5f72e); la [evidencia sanitizada](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/7c82f55dd2332fe6b277b5cabe488b1660f5f72e/ops/local-service-bus/backend/evidencia-piloto-h6-2026-12-01.md) detalla el recorrido. El modo Frontend `mock` es independiente del Backend. API local autenticada con G7 no está acreditada.
 
 ## 1. Requisitos y carpetas
 
@@ -102,9 +102,9 @@ Los `start:dev` observan cambios y mantienen consumidores activos; para el recor
 
 ```powershell
 npm ci
-# El harness está en la rama del PR Backend #340, no en master aún:
+# Obtén el código del PR #340 y fija la revisión que se validó:
 git fetch origin pull/340/head:pr-340-local-pilot
-git switch pr-340-local-pilot
+git switch --detach 7c82f55dd2332fe6b277b5cabe488b1660f5f72e
 npm run build:pricing-svc
 npm run build:price-audit-svc
 # El archivo privado contiene un password local y el rol se cambia por servicio.
@@ -118,7 +118,7 @@ $env:G6_SERVICE_BUS_PRODUCTION_ENABLED='false'; $env:G6_SERVICE_BUS_PILOT_ENABLE
 node .\ops\local-service-bus\backend\pricing-audit-piloto-local.mjs
 ```
 
-El archivo privado exporta `PGHOST`, `PGPORT`, `PGDATABASE`, `PGSSLMODE`, `PGPASSWORD` y `PGUSER`; para el harness el password se codifica localmente y se construyen ambas URLs en memoria. No escribas ni muestres esas URLs. El harness valida loopback/base/rol exactos, requiere que la cola esté vacía, invoca clases compiladas reales, relay y consumidor, y comprueba Inbox/Audit tras replay duplicado. Este es un harness de integración local, no E2E HTTP/G7. Los health endpoints (con el server iniciado) son `http://127.0.0.1:3003/health/ready` y `http://127.0.0.1:3002/health/ready`.
+El [harness en el commit validado](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/7c82f55dd2332fe6b277b5cabe488b1660f5f72e/ops/local-service-bus/backend/pricing-audit-piloto-local.mjs) requiere tener también las dependencias instaladas. El archivo privado exporta `PGHOST`, `PGPORT`, `PGDATABASE`, `PGSSLMODE`, `PGPASSWORD` y `PGUSER`; para el harness el password se codifica localmente y se construyen ambas URLs en memoria. No escribas ni muestres esas URLs. El harness valida loopback/base/rol exactos, requiere que la cola esté vacía, invoca clases compiladas reales, relay y consumidor, y comprueba Inbox/Audit tras replay duplicado. Este es un harness de integración local, no E2E HTTP/G7. Los health endpoints (con el server iniciado) son `http://127.0.0.1:3003/health/ready` y `http://127.0.0.1:3002/health/ready`.
 
 Scripts reales disponibles para iniciar componentes, cada uno en su terminal y raíz Backend:
 
