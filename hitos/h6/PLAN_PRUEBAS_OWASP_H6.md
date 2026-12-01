@@ -8,18 +8,19 @@
 - Taxonomía: [OWASP Top 10:2021](https://owasp.org/Top10/2021/); la categoría etiqueta el riesgo cubierto por cada caso y no equivale a una certificación OWASP.
 - Contrato vigente consultado: [`contratos/http/openapi.yaml`](../../contratos/http/openapi.yaml), OpenAPI `0.7.0-rc.3`, base `/api/v1`. La versión de contrato no acredita implementación, grant ni despliegue. Operación administrativa real del contrato: `GET /productos/administracion`, protegida con `userBearer` y rol `GESTOR_COMERCIAL`, admite `q` (máx. 200 caracteres). El backend objetivo es `catalog-svc` detrás de `api-gateway` cuando se prueba el borde HTTP.
 - Arquitectura y permisos dependen del estado publicado por SHA. Resolver cualquier discrepancia entre contrato y runtime antes de ejecutar; no inventar claims, usuarios, rutas, respuestas ni permisos.
-- Solo entorno local/desarrollo aislado, base descartable poblada con registros artificiales y credenciales de prueba emitidas por el issuer de pruebas autorizado. Preparación práctica del entorno: [Guía local H6](GUIA_ENTORNO_LOCAL_INTEGRADO_H6.md). No usar producción, Azure compartido, cuentas reales, grants ajenos ni datos personales. No ejecutar escaneo activo de ZAP en Azure ni contra servicios compartidos.
+- Obligatorio: al menos dos pruebas OWASP distintas, reales y reproducibles, en entorno local aislado con datos de prueba. Registrar SHA, procedimiento, resultado y evidencia suficiente. No usar producción, Azure compartido, cuentas reales, grants ajenos ni datos personales. No ejecutar pruebas activas contra Azure o sistemas compartidos.
+- Los casos AUTH, AUTHZ, SQLi, XSS y ZAP de este plan son candidatos adicionales según disponibilidad y pertinencia; no son cinco requisitos adicionales para cerrar H6-03 una vez acreditado el mínimo. Mantener las restricciones de cada escenario elegido.
 - Consultar primero `README.md` y `AGENTS.md` del Backend; generar `BASE_URL` desde la configuración del entorno local. Nunca guardar tokens, connection strings ni secretos en evidencia.
 
 ## 2. Preparación reproducible común
 
-1. Registrar commit SHA de Docs, Backend y Frontend; versión de OpenAPI, fecha UTC, sistema operativo, versiones de Node, Docker y ZAP, comandos, owner del entorno y alcance.
-2. Usar una copia local desechable de PostgreSQL del procedimiento oficial de pruebas de Backend. Confirmar que el hostname/puerto es local, el nombre de BD termina en sufijo inequívoco `*_h6_security_test` y no contiene datos compartidos. Tomar conteos/snapshot inicial de las tablas tocadas por el caso.
+1. Registrar el commit SHA de cada repositorio que participe en la prueba, la fecha, el entorno, el flujo/escenario y el procedimiento. Añadir versiones de herramientas solo cuando sean pertinentes para reproducirla. Nunca guardar tokens, connection strings ni secretos en evidencia.
+2. Usar un entorno local aislado y datos de prueba. Puede utilizarse la base `g6_local` creada por el [kit PostgreSQL local oficial](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/master/ops/local-db/README.md) y `ops/local-db/instalar-local.ps1`, siempre que el contenedor sea local, verificablemente descartable y se destine exclusivamente a pruebas. No exigir el sufijo `*_h6_security_test`: el kit crea `g6_local` y sus restricciones no se modifican. Tomar conteos/snapshot únicamente cuando el escenario necesite comprobar integridad o ausencia de mutaciones.
 3. Levantar únicamente el servicio/API Gateway que requiera el caso siguiendo el README del Backend; comprobar `/health/live` y `/health/ready` según existan en el SHA probado. El modo directo Gateway no elimina validaciones de autenticación propias del servicio.
 4. Sembrar SKU, productos, usuario/claims y valores con prefijo artificial `H6SEC-<run-id>`; registrar fixture y comando de limpieza de la BD descartable. No usar payload destructivo.
 5. Obtener tres credenciales distintas a través del proveedor local de pruebas configurado: sin token, token inválido/expirado y token válido con rol autorizado. Para autorización, token válido de usuario de prueba autenticado pero sin `GESTOR_COMERCIAL`. No firmar JWT artesanalmente ni alterar scopes de G7.
-6. Preparar cliente HTTP (curl/Postman/Newman) y navegador Playwright con consola abierta. Desactivar reintentos automáticos y cualquier target remoto. Guardar HAR redactado, logs sanitizados y resultados, no credenciales.
-7. Al finalizar, capturar conteos/snapshot final; comprobar que payloads negativos no mutaron datos ni produjeron efectos secundarios; eliminar BD/containers locales conforme al procedimiento de test.
+6. Preparar el cliente necesario para el caso y evitar targets remotos. Registrar resultado y evidencia suficiente, redactando secretos.
+7. Al finalizar, comprobar ausencia de mutaciones si forma parte del criterio de seguridad. Eliminar el entorno descartable conforme a su procedimiento; no se requieren snapshots antes/después para escenarios que no evalúan integridad.
 
 ## 3. Casos negativos reproducibles
 
@@ -36,7 +37,7 @@
 | Esperado | Sin token y token inválido: HTTP `401` Problem JSON de error de autenticación (no datos del producto). Token válido con rol: HTTP `200`; puede devolver cero elementos si fixture no está visible según estado real. No se impone código de error no definido en el contrato. |
 | Comportamiento seguro | Rechazo antes de ejecutar consulta/efecto, sin stack trace, claims, secretos, tokens ni diferencias que permitan enumerar datos protegidos; registrar fallo sin registrar credencial. |
 | Aceptación / rechazo | Aceptar si ambas variantes negativas dan 401 y no filtran fixture, y el control positivo con identidad permitida alcanza el resultado contractual. Rechazar si respuesta 2xx, datos aparecen, servicio falla con 5xx por validación ausente o los logs capturan bearer. |
-| Evidencia mínima | SHA, URL local sin secretos, request/response redactados de las tres variantes, salida de aserciones automatizadas, log sanitizado y comparación de BD. |
+| Evidencia mínima | SHA, procedimiento, requests/respuestas necesarias redactados y resultado; comprobar estado de datos si la prueba evalúa mutaciones. |
 | Demostración en vivo | Ejecutar consecutivamente no-token → inválido → autorizado y mostrar 401/401/resultado controlado; enseñar que el token no se imprime ni conserva. |
 | Estado | PENDIENTE DE EJECUCIÓN. Owner: Leonardo López; revisión de código: Marco Castilla. |
 
@@ -69,7 +70,7 @@
 | Esperado | `200` filtrado como dato literal, o `400` de validación de entrada si la implementación lo define; nunca ampliar resultados a todos los registros por sintaxis inyectada. Sin error SQL en respuesta, sin alteraciones de BD, sin retrasos intencionales. |
 | Seguro | Consulta parametrizada/ORM, límite de paginación contractual, autorización intacta, datos sin mutación. |
 | Aceptación / rechazo | Aceptar si payload queda como dato, no produce expansión de resultados ni efecto, BD conserva snapshot y no se revela SQL. Rechazar ante bypass, lectura ajena, mutación, SQL error/stack trace o variación de acceso no justificada. |
-| Evidencia / demo | Payloads inocuos, URL codificada, resultados baseline/negativos, fingerprint/snapshot antes/después, log SQL redactado y SHA. Live: comparar conteo restringido con control, no mostrar herramientas de explotación destructiva. |
+| Evidencia / demo | SHA, payload inocuo, pasos y resultados redactados. Comparar datos antes/después solo si se comprueba integridad; no mostrar herramientas de explotación destructiva. |
 | Estado | PENDIENTE DE EJECUCIÓN. Owner: Leonardo López; revisión: Marco Castilla. |
 
 ### OWASP-H6-XSS-04 — XSS reflejado/almacenado en interfaz de catálogo
@@ -136,7 +137,7 @@ Sustituir alias/puerto por los del Compose efectivamente probado; comprobar que 
 
 ### Baseline pasivo desde PowerShell
 
-Una vez que **la comprobación de conectividad dentro de Docker terminó con HTTP 200**, ejecutar desde el directorio de trabajo donde se guardarán los informes. Reemplazar `:stable` por el digest SHA-256 que se resolvió y registró para esa ejecución, conservando la imagen fijada:
+Una vez que **la comprobación de conectividad dentro de Docker terminó con HTTP 200**, ejecutar desde el directorio de trabajo donde se guardarán los informes. Fijar el digest de imagen cuando sea un control técnico pertinente para reproducir/atribuir el resultado; no es requisito genérico de cada prueba H6:
 
 ```powershell
 $ZapImage = 'ghcr.io/zaproxy/zaproxy:stable'

@@ -6,13 +6,13 @@ Referencias oficiales de diseño: [Microsoft OpenTelemetry Distro para JavaScrip
 
 ## 1. Corte y decisiones de diseño
 
-H6 requiere traza distribuida de nueve componentes, dashboard operativo, dos alertas notificadas y recuperación demostrable. Preferir Microsoft OpenTelemetry Distro compatible con Azure Monitor, Application Insights workspace-based, Log Analytics, Azure Monitor Workbooks y Action Groups. Evitar instrumentar dos veces un mismo proceso con SDKs distintos.
+El objetivo demostrable de H6 es seguir una solicitud real y su correlación entre componentes, consultar logs/trazas/métricas útiles, mostrar un dashboard operativo sencillo y configurar/demostrar en un entorno autorizado las dos alertas internas acordadas. Las dos alertas son objetivo interno H6; no se afirma que la rúbrica académica indique literalmente ese número. Preferir Microsoft OpenTelemetry Distro compatible con Azure Monitor, Application Insights workspace-based, Log Analytics, Azure Monitor Workbooks y Action Groups. Evitar instrumentar dos veces un mismo proceso con SDKs distintos.
 
 La arquitectura de decisión no implica recursos activos. El cierre operativo Chile del 29/11/2026 documenta que las nueve Container Apps estaban scale-to-zero, Service Bus Basic principal Active con 19 colas, `law-g6-apim-chile` conservado con retención documentada de 30 días y App Insights workspace-based ligado al workspace. APIM fue retirado; el Gateway HTTPS directo es temporal. La disponibilidad de cada recurso, vínculo/diagnostic setting, permisos, retención actual, cuota, ingestion y destino de telemetría se revalidan por resource ID antes de diseñar despliegue. No declarar el workspace como backend confirmado para los nueve servicios ni APIM restaurado. Contrastar [`auditoría operativa Chile`](../../docs/AUDITORIA_AZURE_H5_CHILE_CIERRE_2026-11-29.md), [`retiro APIM`](../../docs/RETIRADA_APIM_CHILE_2026-11-29.md) y [`Arquitectura §24`](../../arquitectura/Arquitectura.md).
 
-## 2. Instrumentación de nueve componentes
+## 2. Instrumentación según el flujo demostrado
 
-Componentes: `api-gateway`, `catalog-svc`, `taxonomy-svc`, `pricing-svc`, `price-audit-svc`, `promotions-svc`, `inventory-svc`, `combos-svc`, `bulk-svc`.
+El universo posible comprende `api-gateway`, `catalog-svc`, `taxonomy-svc`, `pricing-svc`, `price-audit-svc`, `promotions-svc`, `inventory-svc`, `combos-svc` y `bulk-svc`. Priorizar la instrumentación útil para un flujo real disponible; no es requisito de este plan instrumentar absolutamente todas las operaciones o certificar los nueve componentes a la vez. Registrar el SHA, los componentes y señales observados y qué quedó pendiente.
 
 ### Enfoque y registro
 
@@ -44,16 +44,9 @@ Instrumentar cada operación solo si su estado existe realmente en implementaci�
 
 Primero verificar recursos, permisos, esquema workspace-based, tablas/columnas y flujo de ingestión. Las consultas siguientes son plantillas KQL condicionadas a encontrar tablas Application Insights compatibles (`AppRequests`, `AppDependencies`, `AppTraces`, `AppExceptions`, `AppMetrics`); adaptar esquema/dimensiones después de comprobar metadata y devolver evidencia de query test. No se afirma que las tablas estén pobladas para cada servicio.
 
-### Paneles propuestos en Azure Monitor Workbook
+### Dashboard operativo sencillo
 
-1. **Salud:** nueve servicios, heartbeat/última solicitud, readiness/liveness si se emiten sin provocar fan-out, versión/SHA y ambiente; ausente ≠ saludable.
-2. **Tráfico:** solicitudes por componente, ruta normalizada y periodo, volumen y tendencias.
-3. **Latencia:** p50/p95/p99 por componente/operación solo con muestra suficiente; comparar con línea base temporal del mismo servicio.
-4. **Errores HTTP:** tasas/clases 4xx/5xx, códigos permitidos, distribución por servicio, dependencia y versión; separar 4xx esperables/negocio de 5xx.
-5. **Mapa de dependencias:** spans HTTP/DB/Service Bus por trace id, dependencias con mayor latencia/fallo y rutas entre componentes.
-6. **Mensajería:** operaciones Service Bus send/receive/process, errores/throttling, mensajes activos/abandonados/deadletter cuando métricas de Azure de entidad estén disponibles, backlog/duración y señales outbox/inbox solo si implementación las expone.
-7. **Infraestructura:** estado/replicas/revision de ACA, CPU/memoria, restart/scale, Service Bus availability/requests y actividad operativa relevante; cada panel indica resource ID, hora de consulta y fuente. No mezclar snapshot con tiempo real.
-8. **Costos/telemetría:** ingestión por tabla/resource/service y tendencia de bytes; sólo si el workspace provee los campos de facturación adecuados.
+Un Workbook o dashboard puede mostrar solicitud/traza/correlación, errores o latencia útil y el estado de señales disponibles, con rango de tiempo y servicio cuando aplique. Cada consulta debe usar señales reales del runtime, mostrar su período/fuente y distinguir falta de datos de salud. No se requieren ocho dashboards/paneles ni catálogo de métricas completo. Las mediciones p50/p95/p99, ingestión, sampling y costos quedan como referencias técnicas opcionales cuando aporten a una decisión.
 
 Ejemplos de forma, **no ejecutados ni validados contra workspace**:
 
@@ -141,7 +134,7 @@ union AppRequests, AppDependencies, AppExceptions, AppTraces, AppMetrics
 2. Ejecutar flujo HTTP trazable Gateway→servicio→PostgreSQL en ambiente aprobado; abrir la traza end-to-end y relacionarla con log/correlation id sanitizado.
 3. Si mensajería se demuestra como operativa en ese corte, enviar/procesar mensaje en entorno aislado y abrir send→receive→handler bajo contexto correlacionado; presentar fallos/retries/DLQ solo si ocurrieron realmente.
 4. Abrir Workbook y filtrar tiempo, servicio, estado, dependencia y versión; distinguir sin datos de saludable.
-5. Disparar y recuperar ALT-H6-01 y ALT-H6-02 en entorno y resources autorizados, verificando notificación y estado resuelto. Ambas deben ser alert rules reales con receptor verificado para acreditar rúbrica; consultas, simulaciones o screenshots no bastan.
-6. Adjuntar por escenario `SHA | entorno/resource ID | configuración versionada | timestamps | query/alert ID | notificación redactada | resultado | recovery | costos/baseline | responsable`.
+5. Configurar y demostrar ALT-H6-01 y ALT-H6-02 en entorno y recursos autorizados, verificando notificación y recuperación real. Si alguna capacidad necesaria no está disponible, registrar el límite observado sin presentar una señal simulada como real; conservar separada la autorización para operar Azure.
+6. Registrar SHA, flujo/señal, entorno, resultado y evidencia suficiente. Para alertas, incluir configuración/recurso, notificación y recuperación observadas; costos/baseline solo cuando sean pertinentes.
 
 Estados de recurso, configuración, ejecución, alert evaluation, entrega de notificación, recuperación y aceptación académica se registran por separado. Ninguna parte de esta planificación es evidencia de ejecución.
