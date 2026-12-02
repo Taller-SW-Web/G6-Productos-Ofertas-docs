@@ -2,6 +2,18 @@
 
 Este manual sirve para guardar la configuración local de cada microservicio y comprobar su conexión con `psql`. El acceso se aprovisionó en el proyecto Supabase `slzglmtiyrzygpkiuthf`, usando el **Session Pooler**. No habilita por sí solo la conexión de una aplicación NestJS.
 
+> **Para reconstruir PostgreSQL de desarrollo en tu equipo, no sigas los parámetros Supabase de este manual.** Usa el [kit local del repositorio Backend](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/tree/master/ops/local-db). Requiere Windows, Docker Desktop iniciado, Git, Python 3.10+ y PowerShell 7. Desde la raíz del checkout Backend ejecuta:
+>
+> ```powershell
+> pwsh -NoProfile -File .\ops\local-db\instalar-local.ps1
+> ```
+>
+> El comando genera el esquema a partir de migraciones versionadas, levanta PostgreSQL 17 en Docker solo en `127.0.0.1:54329`, carga `seed_demo.sql` y ejecuta su validador. Para crear el esquema sin datos usa `-SinSeed`; para reiniciar el entorno local gestionado por el kit usa `-Recrear`. Una ejecución posterior compara las 44 rutas y SHA-256 del ledger con el manifiesto, valida la base existente y no duplica el seed; ante una discrepancia, aborta antes de escribir en la base. El README del kit documenta conteos, conexión, pruebas y limitaciones.
+>
+> Para cargar la conexión local generada en una sesión PowerShell, desde la raíz Backend ejecuta `. .\ops\local-db\salida\conexion_local_privada.ps1` y cambia `$env:PGUSER` al login del servicio. Ese archivo contiene la contraseña aleatoria local, está excluido de Git y no se comparte. Cada servicio solo usará estas variables si su implementación configura efectivamente un cliente PostgreSQL; cargar variables no activa un adaptador ni prueba una integración HTTP.
+>
+> Esta base contiene únicamente los ocho schemas SQL de negocio y datos ficticios. No replica Supabase Auth, Storage, Realtime, usuarios gestionados, buckets ni archivos; tampoco se conecta a Supabase o Azure Service Bus. No combines la conexión Docker local con el host, usuario, contraseña, certificado o modo SSL de Supabase descritos más abajo.
+
 ## 1. Guarda una configuración por microservicio
 
 En el clon local del repositorio Backend, coloca el archivo del servicio en:

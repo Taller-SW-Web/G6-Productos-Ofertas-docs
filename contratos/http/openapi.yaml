@@ -18789,6 +18789,25 @@ paths:
                   required:
                   - status
                   - code
+        '409':
+          description: Conflicto de idempotencia por formato distinto para la misma correlación
+          content:
+            application/problem+json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Problem'
+                - type: object
+                  properties:
+                    status:
+                      type: integer
+                      const: 409
+                    code:
+                      type: string
+                      enum:
+                      - IDEMPOTENCY_CONFLICT
+                  required:
+                  - status
+                  - code
       requestBody:
         required: true
         content:
@@ -18801,6 +18820,144 @@ paths:
         '500': *id625
         '503': *id626
         '400': *id627
+        '409':
+        - IDEMPOTENCY_CONFLICT
+  /carga-masiva/productos/exportaciones/por-correlacion/{correlationId}:
+    get:
+      tags:
+      - Carga masiva
+      operationId: conciliarExportacionGeneralPorCorrelacion
+      x-contract-status: APPROVED_G6
+      x-g6-approval-status: APPROVED_G6
+      summary: Conciliar una exportación por propietario y correlación
+      description: Solo lectura; el propietario procede del JWT humano validado. La respuesta no se almacena en caché.
+      x-status: approved-g6
+      x-source-spec:
+      - SPEC-001
+      x-route-basis: derived-from-capability
+      security:
+      - userBearer: []
+      parameters:
+      - name: correlationId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Exportación durable recuperada
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                const: private, no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrabajoExportacion'
+        '400':
+          description: UUID inválido
+          content:
+            application/problem+json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Problem'
+                - type: object
+                  properties:
+                    status:
+                      type: integer
+                      const: 400
+                    code:
+                      type: string
+                      enum:
+                      - VALIDACION
+                  required:
+                  - status
+                  - code
+        '401':
+          description: Token humano inválido
+          content:
+            application/problem+json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Problem'
+                - type: object
+                  properties:
+                    status:
+                      type: integer
+                      const: 401
+                    code:
+                      type: string
+                      enum:
+                      - TOKEN_INVALIDO
+                  required:
+                  - status
+                  - code
+        '403':
+          description: Rol o scope insuficiente
+          content:
+            application/problem+json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Problem'
+                - type: object
+                  properties:
+                    status:
+                      type: integer
+                      const: 403
+                    code:
+                      type: string
+                      enum:
+                      - SCOPE_INSUFICIENTE
+                  required:
+                  - status
+                  - code
+        '404':
+          description: No existe una exportación propia con esa correlación
+          content:
+            application/problem+json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Problem'
+                - type: object
+                  properties:
+                    status:
+                      type: integer
+                      const: 404
+                    code:
+                      type: string
+                      enum:
+                      - LOTE_NO_ENCONTRADO
+                  required:
+                  - status
+                  - code
+        '503':
+          description: Persistencia no disponible
+          content:
+            application/problem+json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Problem'
+                - type: object
+                  properties:
+                    status:
+                      type: integer
+                      const: 503
+                    code:
+                      type: string
+                      enum:
+                      - SERVICIO_NO_DISPONIBLE
+                  required:
+                  - status
+                  - code
+      x-error-codes:
+        '400': [VALIDACION]
+        '401': [TOKEN_INVALIDO]
+        '403': [SCOPE_INSUFICIENTE]
+        '404': [LOTE_NO_ENCONTRADO]
+        '503': [SERVICIO_NO_DISPONIBLE]
   /carga-masiva/productos/exportaciones/{exportId}:
     get:
       tags:

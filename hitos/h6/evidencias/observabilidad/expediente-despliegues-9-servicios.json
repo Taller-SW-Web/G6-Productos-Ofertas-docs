@@ -1,0 +1,110 @@
+﻿[
+    {
+        "service":  "api-gateway",
+        "run_id":  "46793195849",
+        "previous_revision":  "api-gateway--0000007",
+        "served_revision":  "api-gateway--0000008",
+        "served_health":  "Healthy",
+        "traffic_weight":  100,
+        "digest":  "sha256:0498d3ef5cde03dc8dd9718bb6abdbefbe035b9ceecc1015b3c3a881e3570125",
+        "otel_enabled":  true,
+        "route_profile":  "standard",
+        "config_sha256":  "024ab92a9e10910cb109b558ab3468ddd88d865bce6e29fd79fafcbc596f58b0"
+    },
+    {
+        "service":  "bulk-svc",
+        "run_id":  "46791595825",
+        "previous_revision":  "bulk-svc--0000005",
+        "served_revision":  "bulk-svc--0000006",
+        "served_health":  "Healthy",
+        "traffic_weight":  100,
+        "digest":  "sha256:914d03709505d2b98f7715e26f182c5753f2b1bb1e38d528342f1503e89d2302",
+        "otel_enabled":  true,
+        "route_profile":  "standard",
+        "config_sha256":  "a3cda32912901ae669fb7250cdd0b3564c1f71093faf3c49d00d77af2630fc64"
+    },
+    {
+        "service":  "catalog-svc",
+        "run_id":  "46775538982",
+        "previous_revision":  "catalog-svc--0000007",
+        "served_revision":  "catalog-svc--0000008",
+        "served_health":  "Healthy",
+        "traffic_weight":  100,
+        "digest":  "sha256:7b90db0f9cfb95247264ad6201339002de89685e9d186eac0d6b25e68d4c0bb8",
+        "otel_enabled":  true,
+        "route_profile":  "standard",
+        "config_sha256":  "eae18261b0509cc90c18e22e37336e1e95caba030e5265cbd7721d025f7d6514"
+    },
+    {
+        "service":  "combos-svc",
+        "run_id":  "46790488426",
+        "previous_revision":  "combos-svc--0000006",
+        "served_revision":  "combos-svc--0000007",
+        "served_health":  "Healthy",
+        "traffic_weight":  100,
+        "digest":  "sha256:049f6ee0a51f59cb6690b4bca8678341236ef120155363da336d0956573ed9a0",
+        "otel_enabled":  true,
+        "route_profile":  "standard",
+        "config_sha256":  "b7d734d4506a0067df8e13d20886b2d5b6312afd5265a2b3d881f073a1af7005"
+    },
+    {
+        "service":  "inventory-svc",
+        "run_id":  "46788227270",
+        "previous_revision":  "inventory-svc--0000005",
+        "served_revision":  "inventory-svc--0000006",
+        "served_health":  "Healthy",
+        "traffic_weight":  100,
+        "digest":  "sha256:7fc54119ffee4a8d2359c4330be219cf1ecdfcae25e234487757f76610b461bd",
+        "otel_enabled":  true,
+        "route_profile":  "standard",
+        "config_sha256":  "d5094ad1d4d0b485df0b77282a54f9a3583f030b1cfa4d03cebc7f5f9d9a628e"
+    },
+    {
+        "service":  "price-audit-svc",
+        "run_id":  "46786526173",
+        "previous_revision":  "price-audit-svc--0000004",
+        "served_revision":  "price-audit-svc--0000005",
+        "served_health":  "Healthy",
+        "traffic_weight":  100,
+        "digest":  "sha256:45372cc91f12ff16d5ac0695d00e837c5567d765e853770d6bcf823e0834c6fc",
+        "otel_enabled":  true,
+        "route_profile":  "standard",
+        "config_sha256":  "a681adb2a64ddba726e75a26b9d024c1b54e7121a1a0b95db40422d2897ffbad"
+    },
+    {
+        "service":  "pricing-svc",
+        "run_id":  "46783797746",
+        "previous_revision":  "pricing-svc--0000010",
+        "served_revision":  "pricing-svc--0000011",
+        "served_health":  "Healthy",
+        "traffic_weight":  100,
+        "digest":  "sha256:44863391e2e99f33ead07fc1d79d47a5fe24931161ba4b4a227891b4cb07ae71",
+        "otel_enabled":  true,
+        "route_profile":  "standard",
+        "config_sha256":  "0ce80769b1cf23c7835e27af9c9876c34ee1a0e93548f63c2eb480b5cc162650"
+    },
+    {
+        "service":  "promotions-svc",
+        "run_id":  "46789433149",
+        "previous_revision":  "promotions-svc--0000012",
+        "served_revision":  "promotions-svc--0000013",
+        "served_health":  "Healthy",
+        "traffic_weight":  100,
+        "digest":  "sha256:c9a6ed70d902f505f93c15f145a969364e991c6207f88f9a3b0beabf9af7d540",
+        "otel_enabled":  true,
+        "route_profile":  "standard",
+        "config_sha256":  "544c692ba062c19815ba92536d2b55542b74263f895c62e63bd842c08974529b"
+    },
+    {
+        "service":  "taxonomy-svc",
+        "run_id":  "46782498887",
+        "previous_revision":  "taxonomy-svc--0000008",
+        "served_revision":  "taxonomy-svc--0000009",
+        "served_health":  "Healthy",
+        "traffic_weight":  100,
+        "digest":  "sha256:11d0bb01206d3b817d32dceb7f957013f2976ed0d75945e0b08c88c1eb0cb07c",
+        "otel_enabled":  true,
+        "route_profile":  "standard",
+        "config_sha256":  "c381a73982ae88a027f14a0645d8e497f2a0da55c6667853ec01d6d9e0962322"
+    }
+]

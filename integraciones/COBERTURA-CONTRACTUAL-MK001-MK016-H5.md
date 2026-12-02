@@ -59,7 +59,8 @@ Cada entrada deriva de OpenAPI `0.7.0-rc.3`; las rutas son relativas a `/api/v1`
 | GET `/carga-masiva/productos/importaciones/por-correlacion/{correlationId}` | `conciliarImportacionGeneralPorCorrelacion` | — | ImportacionGeneralConciliada | 200,400,401,403,404,503 | propuesta no aprobada; solo lectura `(owner_sub, correlation_id)` |
 | GET `/carga-masiva/productos/importaciones/{batchId}/reporte` | `descargarReporteImportacionGeneral` | — | — | 200,401,403,404,500,503 | provisional-internal |
 | POST `/carga-masiva/productos/importaciones/{batchId}/reanudar` | `reanudarImportacionGeneral` | — | ReanudarImportacionRequest | 202,401,403,404,409,500,503 | provisional-internal |
-| POST `/carga-masiva/productos/exportaciones` | `crearExportacionGeneralProductos` | — | CrearExportacionProductosRequest | 202,400,401,403,500,503 | provisional-internal |
+| POST `/carga-masiva/productos/exportaciones` | `crearExportacionGeneralProductos` | — | CrearExportacionProductosRequest | 202,400,401,403,409,500,503 | provisional-internal (`409 IDEMPOTENCY_CONFLICT` por correlación con formato distinto) |
+| GET `/carga-masiva/productos/exportaciones/por-correlacion/{correlationId}` | `conciliarExportacionGeneralPorCorrelacion` | — | TrabajoExportacion | 200,400,401,403,404,503 | approved-g6; solo lectura `(owner_sub, correlation_id)`, `Cache-Control: private, no-store` |
 | GET `/carga-masiva/productos/exportaciones/{exportId}` | `obtenerExportacionGeneralProductos` | — | TrabajoExportacion | 200,401,403,404,500,503 | provisional-internal |
 | GET `/carga-masiva/productos/exportaciones/{exportId}/archivo` | `descargarExportacionGeneralProductos` | — | — | 200,401,403,404,500,503 | provisional-internal |
 

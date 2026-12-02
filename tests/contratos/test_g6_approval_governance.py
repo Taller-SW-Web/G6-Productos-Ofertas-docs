@@ -36,6 +36,9 @@ class G6ApprovalGovernanceTests(unittest.TestCase):
         reconciliation = self.openapi["paths"]["/carga-masiva/productos/importaciones/por-correlacion/{correlationId}"]["get"]
         self.assertEqual(reconciliation["x-contract-status"], "APPROVED_G6")
         self.assertEqual(reconciliation["x-g6-approval-status"], "APPROVED_G6")
+        export_reconciliation = self.openapi["paths"]["/carga-masiva/productos/exportaciones/por-correlacion/{correlationId}"]["get"]
+        self.assertEqual(export_reconciliation["x-contract-status"], "APPROVED_G6")
+        self.assertEqual(export_reconciliation["x-g6-approval-status"], "APPROVED_G6")
         for message_name in ("CatalogBulkUpsertRequestedV4", "CatalogBulkUpsertCompletedV2", "CatalogBulkUpsertRejectedV2"):
             message = self.asyncapi["components"]["messages"][message_name]
             self.assertEqual(message["x-contract-status"], "APPROVED_G6")
