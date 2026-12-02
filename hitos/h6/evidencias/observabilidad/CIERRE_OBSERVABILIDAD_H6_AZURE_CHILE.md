@@ -5,7 +5,7 @@
 **SHA desplegado en `master`:** `95cb5fcaf90ea0c46a77109d6a1292d069508a66` (PR #354)  
 **Resource Group:** `rg-g6-aca-chile` (`chilecentral`)  
 **ACA Environment:** `env-g6-phase1-chile`  
-**Estado H6-07:** `PARTIAL` (telemetría 9/9, Workbook y alertas desplegadas/habilitadas; pendiente verificación humana de recepción de correo y prueba con tráfico autenticado/Service Bus si se requiere traza E2E completa antes del 12/12/2026)
+**Estado H6-07:** `PARTIAL` (9/9 despliegues, telemetría 9/9, Workbook y alertas desplegadas/habilitadas, destinatarios verificados 2/2; pendiente recalibración/autorización de puntos ciegos en `ALT-H6-01`/`ALT-H6-02`, recepción de una alerta real y capturas del Workbook / traza E2E autenticada antes del 12/12/2026)
 
 ---
 
@@ -33,10 +33,10 @@ law-g6-apim-chile ◄────────────┘
      │
      ├──► Workbook: h6-workbook-chile ("G6 H6 Observabilidad")
      ├──► Alerta ALT-H6-01 (scheduledQueryRules: HTTP 5xx > 5%)
-     └──► Alerta ALT-H6-02 (metricAlerts: DLQ > 0 en 16 colas limpias)
+     └──► Alerta ALT-H6-02 (metricAlerts: DLQ > 0 en 16/19 colas)
                │
                ▼
-     ag-g6-h6-observabilidad (2 correos aprobados, redactados aquí)
+     ag-g6-h6-observabilidad (2/2 destinatarios verificados, redactados aquí)
 ```
 
 ### Recursos Azure Monitor / Observabilidad en `rg-g6-aca-chile`
@@ -52,9 +52,11 @@ law-g6-apim-chile ◄────────────┘
 
 ---
 
-## 2. Tabla 9/9 de Despliegues Oficiales (SHA `95cb5fcaf90ea0c46a77109d6a1292d069508a66`)
+## 2. Tabla 9/9 de Despliegues Oficiales y Artefactos Originales (SHA `95cb5fcaf90ea0c46a77109d6a1292d069508a66`)
 
-Todos los despliegues se ejecutaron con `otel_enabled=true`, `otel_sampling_ratio=0.1`, `gateway_route_profile=standard`, `pilot_self_review=false` y runner JIT efímero (`CLEANUP_VERIFIED`). Los artefactos `azure-receipt-*` y `azure-image-*` fueron descargados y consolidados en [`expediente-despliegues-9-servicios.json`](expediente-despliegues-9-servicios.json). La variable `AZURE_CHILE_DEPLOY_ENABLED` permanece en `false`.
+Todos los despliegues se ejecutaron con `otel_enabled=true`, `otel_sampling_ratio=0.1`, `gateway_route_profile=standard`, `pilot_self_review=false` y runner JIT efímero (`CLEANUP_VERIFIED`). La variable `AZURE_CHILE_DEPLOY_ENABLED` permanece en `false`.
+
+### 2.1 Resumen de despliegues y smokes
 
 | # | Servicio | Run ID | Smoke Job | Revisión Previa | Revisión Activa (100 %) | Digest (`sha256:...`) | Estado ACA |
 |---:|---|---|---|---|---|---|---|
@@ -69,6 +71,33 @@ Todos los despliegues se ejecutaron con `otel_enabled=true`, `otel_sampling_rati
 | 9 | `api-gateway` | `46793195849` | `143162583864` | `api-gateway--0000007` | `api-gateway--0000008` | `0498d3ef5cde03dc8dd9718bb6abdbefbe035b9ceecc1015b3c3a881e3570125` | `Healthy` / `Running` |
 
 *Nota operativa R16:* Antes del despliegue `46786526173`, se desactivó de forma controlada la revisión duplicada `price-audit-svc--0000002` (0 % tráfico), quedando `price-audit-svc--0000005` como única revisión activa y consumidora R16 tras el CD. En `api-gateway` se preservó el label `g5-h5` (`api-gateway--0000002`, peso `0`).
+
+### 2.2 Integridad y distinción de artefactos originales vs. resumen público
+
+- **ZIP originales (`azure-receipt-*` / `azure-image-*`):** `gh run download` extrae automáticamente los archivos del contenedor ZIP al descargarlos y no conserva los `.zip` crudos en disco; por tanto, **no existen archivos `.zip` crudos en disco local**.
+- **Archivos originales extraídos en custodia local (`scratch/h6-artifacts/<servicio>-<runId>/`):** Los **18 archivos originales extraídos** (9 `*.receipt` + 9 `image-*.txt`) existen íntegros en disco local con los siguientes tamaños y hashes SHA-256 verificados:
+- **Resumen sanitizado público:** [`expediente-despliegues-9-servicios.json`](expediente-despliegues-9-servicios.json) consolida únicamente los metadatos públicos no sensibles de los 9 recibos.
+
+| Run ID | Archivo extraído | Bytes | SHA-256 |
+|---|---|---:|---|
+| `46775538982` | `image-catalog-svc.txt` | 135 | `8eb6b1d36f258b07caf5fc535452cdbcb62fe1c9b8a332c73003b8a7f4bcf852` |
+| `46775538982` | `catalog-svc.receipt` | 2076 | `03fd100ed612f714f09910b74aca20d7c2d5713bca352fbe2f1e579860deccf8` |
+| `46782498887` | `image-taxonomy-svc.txt` | 136 | `3d47a5fb36d5060d7c7c5f05ab48012d1ef8e4e756737a8f44ef9b5b1d6c0f6f` |
+| `46782498887` | `taxonomy-svc.receipt` | 2084 | `4be89efe301c3a935c00fb56f8925f5f6573f8d5e9ca6d00d153a0fce7c7df57` |
+| `46783797746` | `image-pricing-svc.txt` | 135 | `79a5278d1e42359d4ae7494d454a7c265a34be41b9a5941eda4e22c4f2ec15bf` |
+| `46783797746` | `pricing-svc.receipt` | 2076 | `f4f11f11284170ba7ac4953aa3e8c3453dae72df8f6fe350c0ca37158c428d47` |
+| `46786526173` | `image-price-audit-svc.txt` | 139 | `553f5df2a6f3a27970cd88d3ea05c7156ffd64ee5ee5beb50df8339c84a8ed96` |
+| `46786526173` | `price-audit-svc.receipt` | 2163 | `998b76c2f8fc29f983bda2558a30be742c0f9a2d6996dbe5b639c3f253b013a7` |
+| `46788227270` | `image-inventory-svc.txt` | 137 | `57e6792f99ba751db41289201fb31b27c2bc8a348917eb0e369c16bcf3fe2dd2` |
+| `46788227270` | `inventory-svc.receipt` | 2092 | `af6b8e629d581fbe4dff51548f1b80d605f929a85ea33a49cf03c46e031ade2f` |
+| `46789433149` | `image-promotions-svc.txt` | 138 | `0733a9d3c0252e0f33c7620632c0171629ec47ed998a338dd480eca7bfe6d245` |
+| `46789433149` | `promotions-svc.receipt` | 2100 | `09e8e177b4a8db4f7983762aa9d125c4e211ec9f92f55428ca76da2121ba3fb0` |
+| `46790488426` | `image-combos-svc.txt` | 134 | `aab4cbf5c13b7d37546582f3d181b6d2903261adacf5025c529b6b400b41d4c3` |
+| `46790488426` | `combos-svc.receipt` | 2068 | `87d03ebc3146d1bbbccd5281e639458ebd0e70c69630ce1a5b6e1e265bbf87ce` |
+| `46791595825` | `image-bulk-svc.txt` | 132 | `5949d2e37fcaec1dde4762fc2d979123dbb3fe3049bd9791afa409762f3810b3` |
+| `46791595825` | `bulk-svc.receipt` | 2052 | `ff8fa0d7b096e59b5c70b1702484b01c835af2fbf3c9561b16765845eb7be803` |
+| `46793195849` | `image-api-gateway.txt` | 135 | `23daa425056b80e18809db8a7a68cd0c729c584c9151f4edef698e174a91f443` |
+| `46793195849` | `api-gateway.receipt` | 2170 | `9a0d986607e8915abb6f547601fdf9e153d51690fab6d42b6c1a0955cc668c23` |
 
 ---
 
@@ -114,7 +143,7 @@ union AppTraces, AppRequests, AppDependencies
 ### 3.3 Alcance real y límites de correlación observados
 
 - **Correlación verificada:** Se registraron `OperationId` válidos en `AppRequests` (ej. `daf6a6f2ebd0aef72c7c3ccd0b793d99` en `api-gateway GET /health`) y registros `G6_OPERATION` en `AppTraces` con `service`, `version` (`95cb5fc...`) y `environment: azure-chile`.
-- **Límite declarado (sin exageración):** Con tráfico de smoke sin JWT de usuario G7 (`GET /health` `200`, `GET /api/v1/productos/administracion` `400 VALIDACION` / `401`) y sampling `0.1`, **no se observó** un `OperationId` compartido extremo a extremo `api-gateway -> microservicio -> postgresql` ni trazas de `ServiceBus` en `AppDependencies`. El chequeo de secretos cubrió `InstrumentationKey=` y `Bearer eyJ` en `AppTraces`, `AppRequests` y `AppDependencies` durante las últimas 4 horas (`Count = 0`).
+- **Límite declarado:** Con tráfico de smoke sin JWT de usuario G7 (`GET /health` `200`, `GET /api/v1/productos/administracion` `400 VALIDACION` / `401`) y sampling `0.1`, **no se observó** un `OperationId` compartido extremo a extremo `api-gateway -> microservicio -> postgresql` ni trazas de `ServiceBus` en `AppDependencies`. El chequeo de secretos cubrió `InstrumentationKey=` y `Bearer eyJ` en `AppTraces`, `AppRequests` y `AppDependencies` durante las últimas 4 horas (`Count = 0`).
 
 ---
 
@@ -123,59 +152,79 @@ union AppTraces, AppRequests, AppDependencies
 - Desplegado mediante `ops/observability/workbook.bicep` (`provisioningState: Succeeded`).
 - Resource ID: `/subscriptions/fef42188-accd-4470-ae88-78f583eb4906/resourceGroups/rg-g6-aca-chile/providers/Microsoft.Insights/workbooks/3249dd56-6c4d-5278-b40a-b8806142c7c1`.
 - Propiedades verificadas por ARM: `displayName: "G6 H6 Observabilidad"`, `kind: "shared"`, `location: "chilecentral"`.
-- Las capturas visuales del Portal Azure para la presentación del 12/12/2026 pueden tomarse directamente abriendo este Workbook en `appi-g6-apim-chile` / `law-g6-apim-chile`.
+- Las capturas visuales del Portal Azure para la presentación del 12/12/2026 se obtienen directamente desde este Workbook en `appi-g6-apim-chile` / `law-g6-apim-chile`.
 
 ---
 
-## 5. Action Group y Alertas Reales (`ALT-H6-01` y `ALT-H6-02`)
+## 5. Action Group y Estado Real de Notificaciones
 
-### 5.1 Action Group `ag-g6-h6-observabilidad`
-
-- **Estado:** `enabled: true`, `shortName: G6H6`.
-- **Destinatarios aprobados (redactados en repositorio público):**
-  - `axel`: `a***@gmail.com` (`status: Enabled`, `useCommonAlertSchema: true`)
-  - `marco`: `m***@unmsm.edu.pe` (`status: Enabled`, `useCommonAlertSchema: true`)
-- **Prueba oficial `az monitor action-group test-notifications create`:** Bloqueada por la suscripción Azure (`ERROR: (Conflict) Free subscription not supported`). No se ha confirmado aún recepción de correo en bandeja.
-
-### 5.2 Alerta `ALT-H6-01` (Errores HTTP 5xx)
-
-- **Fuente:** `law-g6-apim-chile` (`Microsoft.Insights/scheduledQueryRules@2023-12-01`).
-- **Condición:** `ErrorRate > 5` (5 %) por `AppRoleName`, evaluado cada `PT5M` en ventana `PT5M`, `2` de `2` períodos consecutivos, `severity: 2`, `autoMitigate: true`.
-- **Filtro de volumen:** `Requests >= 10` muestreados por ventana de 5 minutos.
-- **Justificación de baseline (provisional):** En el baseline real de 4 horas (`AppRequests`), el máximo por bin de 5 minutos fue de `6` requests (`api-gateway`, `0` errores 5xx, `0 %`). El umbral `>= 10` requests y `> 5 %` es **explícitamente provisional** para evitar falsas alarmas por bajo volumen de health/smoke; se recalibrará tras tráfico productivo sostenido.
-- **Estado:** `enabled: true`, `0` alertas disparadas en `Microsoft.AlertsManagement/alerts`.
-
-### 5.3 Alerta `ALT-H6-02` (Service Bus DLQ)
-
-- **Fuente:** `g6-sb-h5-chile-261127` (`Microsoft.Insights/metricAlerts@2018-03-01`, métrica `DeadletteredMessages`, agregación `Maximum`, `threshold > 0`, `PT1M` / `PT5M`, `severity: 2`, `autoMitigate: true`).
-- **Limitación técnica verificada:** Las métricas nativas de `Microsoft.ServiceBus/namespaces` exponen `DeadletteredMessages` como conteo acumulado (gauge), no como delta de mensajes nuevos.
-- **Preservación de los 4 DLQ históricos:** Actualmente existen 4 mensajes DLQ históricos preservados en 3 colas (`g6.combos.from.inventory`: `1`, `g6.promotions.from.inventory`: `2`, `g6.promotions.from.pricing`: `1`) y `0` en las otras 16 colas.
-- **Diseño aplicado:** `ALT-H6-02` filtra `EntityName` sobre las **16 colas limpias** (baseline `0`), evitando falsas alarmas repetitivas sobre los 4 DLQ históricos.
-- **Alternativa soportada más sencilla:** Una vez revisados/drenados los 4 mensajes históricos con autorización operativa, ampliar `EntityName` a `*` (todas las 19 colas) sin crear infraestructura adicional ni Diagnostic Settings de pago.
+- **Action Group:** `ag-g6-h6-observabilidad` (`enabled: true`, `shortName: G6H6`), vinculado a `ALT-H6-01` y `ALT-H6-02`.
+- **Destinatarios configurados (`status: Enabled`, `useCommonAlertSchema: true`, redactados en repositorio público):**
+  - `axel`: `a***@gmail.com`
+  - `marco`: `m***@unmsm.edu.pe`
+- **Estado diferenciado:**
+  - **VERIFICACIÓN DE DESTINATARIOS:** **COMPLETADA (2/2)** — Ambos propietarios aceptaron y completaron la verificación de sus direcciones (confirmado expresamente por el responsable G6; la API ARM de Azure no expone un campo separado de aceptación por correo más allá de `status: Enabled`, por lo que se registra la confirmación humana como evidencia diferenciada).
+  - **PRUEBA OFICIAL DE NOTIFICACIONES (`az monitor action-group test-notifications create`):** **BLOQUEADA POR SUSCRIPCIÓN** — Azure devolvió `ERROR: (Conflict) Free subscription not supported` (Azure for Students). Este bloqueo de la API de prueba sintética no invalida la verificación ya completada de ambos correos ni exige migrar a suscripción de pago para cerrar el expediente.
+  - **RECEPCIÓN DE UNA ALERTA REAL:** **NO CERTIFICADA** aún.
 
 ---
 
-## 6. Procedimiento de Respuesta ante Alertas
+## 6. Diagnóstico y Propuestas Técnicas para `ALT-H6-01` y `ALT-H6-02`
 
-- **Ante `ALT-H6-01` (HTTP 5xx > 5 %):**
-  1. Identificar `AppRoleName` afectado en `ag-g6-h6-observabilidad` / `h6-workbook-chile`.
-  2. Consultar `AppRequests` (`ResultCode >= 500`), `AppExceptions` y `AppDependencies` filtrando por `OperationId` en `law-g6-apim-chile`.
-  3. Verificar salud de revisiones en `rg-g6-aca-chile` (`az containerapp revision list`) y, si corresponde a un despliegue reciente, ejecutar el procedimiento de rollback con el recibo del artefacto correspondiente.
-- **Ante `ALT-H6-02` (Service Bus DLQ > 0):**
-  1. Identificar la cola (`EntityName`) afectada en `g6-sb-h5-chile-261127`.
-  2. Inspeccionar de forma no destructiva (`peek`) el `DeadLetterReason` y `DeadLetterErrorDescription` sin purgar ni alterar mensajes.
-  3. Verificar salud del consumidor ACA y corregir la causa raíz antes de reencolar/procesar manualmente.
+### 6.1 `ALT-H6-01` (Errores HTTP 5xx) — Sensibilidad ante tráfico bajo
+
+- **Configuración ARM real vigente:** `scheduledQueryRules@2023-12-01`, `enabled: true`, `severity: 2`, `evaluationFrequency: PT5M`, `windowSize: PT5M`, `2` de `2` períodos, `autoMitigate: true`. Query vigente:
+  ```kusto
+  AppRequests
+  | extend Is5xx = toint(ResultCode) between (500 .. 599)
+  | summarize Requests=sum(ItemCount), Errors5xx=sumif(ItemCount, Is5xx) by bin(TimeGenerated, 5m), AppRoleName
+  | where Requests >= 10
+  | extend ErrorRate = 100.0 * Errors5xx / Requests
+  | project TimeGenerated, AppRoleName, ErrorRate
+  ```
+- **Diagnóstico de punto ciego:** Con `G6_OTEL_SAMPLING_RATIO=0.1`, el filtro `Requests >= 10` requiere ~`100` solicitudes reales en 5 minutos para evaluar. En el baseline real de 4 horas, el máximo observado fue de `6` solicitudes muestreadas en 5 minutos (`api-gateway`, `0` 5xx), por lo que **errores 5xx sostenidos bajo tráfico bajo quedan sin detectar (falso negativo)**.
+- **Propuesta exacta (pendiente de autorización para aplicar en Azure):** Regla dual (`Requests >= 10` por porcentaje `> 5 %`; `1 <= Requests < 10` por errores absolutos `Errors5xx >= 2`), manteniendo `2` de `2` períodos de 5 minutos y `$0` de costo adicional:
+  ```kusto
+  AppRequests
+  | extend Is5xx = toint(ResultCode) between (500 .. 599)
+  | summarize Requests=sum(ItemCount), Errors5xx=sumif(ItemCount, Is5xx) by bin(TimeGenerated, 5m), AppRoleName
+  | extend RawRate = iff(Requests > 0, 100.0 * Errors5xx / Requests, 0.0)
+  | extend AlertScore = case(
+      Requests >= 10, RawRate,
+      Requests >= 1 and Errors5xx >= 2, 100.0,
+      0.0
+    )
+  | project TimeGenerated, AppRoleName, AlertScore
+  ```
+- **Validación sintética local ejecutada (5 escenarios):**
+  1. Cero tráfico (`0 req, 0 err` x2): **No alerta** (`False`).
+  2. Un error aislado en tráfico bajo (`3 req, 1 err`, luego `4 req, 0 err`): **No alerta** (`False`, evita ruido).
+  3. Varios errores en tráfico bajo (`4 req, 2 err` x2): Regla actual **No alerta** (falso negativo); regla propuesta **Sí alerta** (`True`).
+  4. Tráfico elevado sano (`100 req, 2 err` -> `2 %`): **No alerta** (`False`).
+  5. Tráfico elevado con 5xx consecutivos (`20 req, 3 err` -> `15 %` x2): **Sí alerta** (`True`).
+
+### 6.2 `ALT-H6-02` (Service Bus DLQ) — Cobertura actual `16/19` colas
+
+- **Configuración ARM real vigente:** `metricAlerts@2018-03-01`, `enabled: true`, `severity: 2`, `evaluationFrequency: PT1M`, `windowSize: PT5M`, `autoMitigate: true`, métrica `DeadletteredMessages > 0` (`Maximum`) sobre las **16 colas limpias** (baseline `0`).
+- **Baseline de las 19 colas (`g6-sb-h5-chile-261127`):** `16` colas con `dlq = 0` y `3` colas con `4` DLQ históricos preservados (`g6.combos.from.inventory`: `1`, `g6.promotions.from.inventory`: `2`, `g6.promotions.from.pricing`: `1`).
+- **Diagnóstico de cobertura:** La exclusión evita falsas alarmas sobre los 4 DLQ históricos, pero deja **cobertura efectiva `16/19`** (nuevos DLQ en esas 3 colas no dispararían `ALT-H6-02`).
+- **Propuestas técnicas (pendiente de autorización):**
+  - **Opción A (`$0` adicional, recomendada al autorizar limpieza):** Drenar/archivar los 4 DLQ históricos y ampliar `EntityName` a `*` -> cobertura `19/19` en 1 regla.
+  - **Opción B (cobertura `19/19` inmediata conservando los 4 DLQ):** Añadir 2 reglas `metricAlerts` con umbral ajustado al baseline (`ALT-H6-02B`: `> 1` para `g6.combos.from.inventory` y `g6.promotions.from.pricing`; `ALT-H6-02C`: `> 2` para `g6.promotions.from.inventory`), con costo incremental estimado de ~`US$ 0.30/mes` (`US$ 0.10/mes` por serie temporal), cubierto por créditos de Azure for Students.
 
 ---
 
-## 7. Costos Incrementales Estimados, Riesgos y Pendientes
+## 7. Procedimiento de Respuesta ante Alertas
 
-- **Costos incrementales:**
-  - `ag-g6-h6-observabilidad`: sin costo fijo relevante (notificaciones por correo dentro de cuota gratuita).
-  - `h6-workbook-chile`: sin costo adicional de recurso (consulta sobre `law-g6-apim-chile`).
-  - `ALT-H6-01` (`scheduledQueryRules` cada 5 min) y `ALT-H6-02` (`metricAlerts` 16 series de dimensión): costo mensual marginal estimado bajo (orden de pocos dólares/mes en Azure Monitor; sujeto a créditos de suscripción).
-  - `samplingRatio = 0.1` en los 9 servicios mantiene controlado el volumen de ingestión en `law-g6-apim-chile`.
-- **Pendientes reales:**
-  1. Confirmar recepción de correo cuando ocurra una evaluación real o al migrar de suscripción gratuita (debido a `Conflict: Free subscription not supported` en `test-notifications`).
-  2. Capturar pantallazos del Workbook `h6-workbook-chile` en Azure Portal para las diapositivas del 12/12/2026.
-  3. Ejecutar una prueba autenticada Gateway → microservicio → PostgreSQL/Service Bus con JWT G7 si se desea acreditar una traza distribuida multi-salto completa.
+- **Ante `ALT-H6-01` (HTTP 5xx):** Identificar `AppRoleName` en `ag-g6-h6-observabilidad`/`h6-workbook-chile`, consultar `AppRequests` (`ResultCode >= 500`), `AppExceptions` y `AppDependencies` por `OperationId`, revisar revisiones ACA (`az containerapp revision list`) y aplicar rollback con el recibo correspondiente si procede.
+- **Ante `ALT-H6-02` (Service Bus DLQ):** Identificar `EntityName` afectado, inspeccionar de forma no destructiva (`peek`) `DeadLetterReason` y `DeadLetterErrorDescription` sin purgar mensajes, verificar salud del consumidor ACA y corregir causa raíz antes de reencolar.
+
+---
+
+## 8. Costos, Riesgos, CI Docs y Pendientes Reales
+
+- **CI de Docs (por qué los checks aparecen `SKIPPED`):** El workflow `.github/workflows/swagger-docs.yml` condiciona su ejecución con `if: github.event_name != 'pull_request' || github.event.pull_request.draft == false`. Mientras el PR permanezca en **Draft**, GitHub Actions omite intencionalmente los checks pesados; `SKIPPED` no equivale a validación aprobada.
+- **Pendientes reales antes del 12/12/2026:**
+  1. Decidir si se autoriza aplicar en Azure la regla dual de `ALT-H6-01` y la Opción A o B de `ALT-H6-02` para cobertura `19/19`.
+  2. Acreditar recepción de correo ante una evaluación real de alerta (superando el límite de `test-notifications` en suscripción gratuita).
+  3. Tomar capturas visuales del Workbook `h6-workbook-chile` en Azure Portal y, si se requiere para la demo, ejecutar una traza autenticada con JWT G7 para evidenciar correlación multi-salto completa.
