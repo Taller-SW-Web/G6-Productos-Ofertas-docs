@@ -213,12 +213,20 @@ class H5SemifinalContractTests(unittest.TestCase):
                     current["responses"].pop("400", None)
                 del current["x-error-codes"]
                 self.assertEqual(current, historical_operation)
+            elif (path, method) == ("/carga-masiva/productos/exportaciones", "post"):
+                # La conciliación H6 de exportaciones añade únicamente 409 IDEMPOTENCY_CONFLICT sobre POST.
+                current = copy.deepcopy(self.openapi["paths"][path][method])
+                self.assertEqual(current["x-error-codes"].get("409"), ["IDEMPOTENCY_CONFLICT"])
+                self.assertIn("409", current["responses"])
+                current["responses"].pop("409", None)
+                current["x-error-codes"].pop("409", None)
+                self.assertEqual(current, historical_operation)
             else:
                 self.assertEqual(self.openapi["paths"][path][method], historical_operation, f"H4 operation changed: {method.upper()} {path}")
-        self.assertEqual(len(new_ops), 156)
-        self.assertEqual(len(set(ids)), 156)
+        self.assertEqual(len(new_ops), 157)
+        self.assertEqual(len(set(ids)), 157)
         added = [(p, m) for p, m, op in new_ops if op["operationId"] not in old_ids]
-        self.assertEqual(set(added), {("/carga-masiva/productos/importaciones/por-correlacion/{correlationId}", "get"), ("/cupones/consumos", "post"), ("/cupones/restauraciones", "post"), ("/cupones/operaciones/{operationId}", "get"), ("/inventario/reservas/{reservaId}/estado", "get"), ("/interno/carga-masiva/contenidos/{contentId}", "get"), ("/inventario/administracion/saldos", "get"), ("/inventario/alertas", "get"), ("/inventario/ubicaciones", "get"), ("/interno/productos/skus/filtrar", "post"), ("/interno/inventario/reservas/{reservaId}/evidencia-cupon", "get"), ("/precios/administracion/productos/{productoId}", "get"), ("/precios/administracion/skus/{sku}", "get")})
+        self.assertEqual(set(added), {("/carga-masiva/productos/importaciones/por-correlacion/{correlationId}", "get"), ("/carga-masiva/productos/exportaciones/por-correlacion/{correlationId}", "get"), ("/cupones/consumos", "post"), ("/cupones/restauraciones", "post"), ("/cupones/operaciones/{operationId}", "get"), ("/inventario/reservas/{reservaId}/estado", "get"), ("/interno/carga-masiva/contenidos/{contentId}", "get"), ("/inventario/administracion/saldos", "get"), ("/inventario/alertas", "get"), ("/inventario/ubicaciones", "get"), ("/interno/productos/skus/filtrar", "post"), ("/interno/inventario/reservas/{reservaId}/evidencia-cupon", "get"), ("/precios/administracion/productos/{productoId}", "get"), ("/precios/administracion/skus/{sku}", "get")})
         for path in ("/inventario/reservas", "/inventario/reservas/{reservaId}/confirmar", "/inventario/reservas/{reservaId}/liberar", "/inventario/operaciones/{operationId}", "/inventario/disponibilidad", "/inventario/reintegros", "/inventario/conciliaciones-offline", "/cupones/validar"):
             for method in ("get", "post", "put", "patch", "delete"):
                 if method in old["paths"].get(path, {}) and method in self.openapi["paths"].get(path, {}):
