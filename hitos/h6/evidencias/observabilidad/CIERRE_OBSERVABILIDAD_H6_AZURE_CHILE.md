@@ -5,7 +5,7 @@
 **SHA desplegado en `master`:** `95cb5fcaf90ea0c46a77109d6a1292d069508a66` (PR #354)  
 **Resource Group:** `rg-g6-aca-chile` (`chilecentral`)  
 **ACA Environment:** `env-g6-phase1-chile`  
-**Estado H6-07:** `PARTIAL` (9/9 despliegues, telemetría 9/9, Workbook y alertas desplegadas/habilitadas, destinatarios verificados 2/2; pendiente recalibración/autorización de puntos ciegos en `ALT-H6-01`/`ALT-H6-02`, recepción de una alerta real y capturas del Workbook / traza E2E autenticada antes del 12/12/2026)
+**Estado H6-07:** `PARTIAL` (9/9 despliegues, telemetría 9/9, Workbook H6, `ALT-H6-01` dual, cobertura DLQ `19/19` con `ALT-H6-02`/`02B`/`02C` y destinatarios verificados `2/2` completados; pendiente únicamente la recepción de una alerta real por bloqueo de `test-notifications` en suscripción gratuita, además de capturas del Workbook / traza autenticada G7 opcionales antes del 12/12/2026)
 
 ---
 
@@ -48,7 +48,9 @@ law-g6-apim-chile ◄────────────┘
 | Workbook H6 | `h6-workbook-chile` | `Microsoft.Insights/workbooks` | `/subscriptions/fef42188-accd-4470-ae88-78f583eb4906/resourceGroups/rg-g6-aca-chile/providers/Microsoft.Insights/workbooks/3249dd56-6c4d-5278-b40a-b8806142c7c1` (`Succeeded`) |
 | Action Group | `ag-g6-h6-observabilidad` | `Microsoft.Insights/actionGroups` | `/subscriptions/FEF42188-ACCD-4470-AE88-78F583EB4906/resourceGroups/rg-g6-aca-chile/providers/microsoft.insights/actionGroups/ag-g6-h6-observabilidad` (`enabled: true`) |
 | Alerta HTTP 5xx | `ALT-H6-01` | `Microsoft.Insights/scheduledQueryRules` | `/subscriptions/fef42188-accd-4470-ae88-78f583eb4906/resourceGroups/rg-g6-aca-chile/providers/Microsoft.Insights/scheduledQueryRules/ALT-H6-01` (`enabled: true`) |
-| Alerta Service Bus DLQ | `ALT-H6-02` | `Microsoft.Insights/metricAlerts` | `/subscriptions/fef42188-accd-4470-ae88-78f583eb4906/resourceGroups/rg-g6-aca-chile/providers/Microsoft.Insights/metricAlerts/ALT-H6-02` (`enabled: true`) |
+| Alerta Service Bus DLQ (16 limpias) | `ALT-H6-02` | `Microsoft.Insights/metricAlerts` | `/subscriptions/fef42188-accd-4470-ae88-78f583eb4906/resourceGroups/rg-g6-aca-chile/providers/Microsoft.Insights/metricAlerts/ALT-H6-02` (`enabled: true`) |
+| Alerta Service Bus DLQ (2 con DLQ=1) | `ALT-H6-02B` | `Microsoft.Insights/metricAlerts` | `/subscriptions/fef42188-accd-4470-ae88-78f583eb4906/resourceGroups/rg-g6-aca-chile/providers/Microsoft.Insights/metricAlerts/ALT-H6-02B` (`enabled: true`) |
+| Alerta Service Bus DLQ (1 con DLQ=2) | `ALT-H6-02C` | `Microsoft.Insights/metricAlerts` | `/subscriptions/fef42188-accd-4470-ae88-78f583eb4906/resourceGroups/rg-g6-aca-chile/providers/Microsoft.Insights/metricAlerts/ALT-H6-02C` (`enabled: true`) |
 
 ---
 
@@ -75,7 +77,7 @@ Todos los despliegues se ejecutaron con `otel_enabled=true`, `otel_sampling_rati
 ### 2.2 Integridad y distinción de artefactos originales vs. resumen público
 
 - **ZIP originales (`azure-receipt-*` / `azure-image-*`):** `gh run download` extrae automáticamente los archivos del contenedor ZIP al descargarlos y no conserva los `.zip` crudos en disco; por tanto, **no existen archivos `.zip` crudos en disco local**.
-- **Archivos originales extraídos en custodia persistente (`<appDataDir>\brain\<conversation-id>\scratch\h6-artifacts\<servicio>-<runId>\`):** Los **18 archivos originales extraídos** (9 `*.receipt` + 9 `image-*.txt`) se conservan íntegros en directorio `scratch/` persistente en AppData (no temporal tipo `/tmp`) y fuera del repositorio público, con los siguientes tamaños y hashes SHA-256 verificados:
+- **Archivos originales extraídos en custodia persistente y respaldada (fuera del repositorio público y fuera de `scratch/`):** Los **18 archivos originales extraídos** (9 `*.receipt` + 9 `image-*.txt`) fueron respaldados en `C:\Users\marec\G6-H6-Evidencias\h6-artifacts\` (además de la copia en `scratch/h6-artifacts/`) con sus tamaños y hashes SHA-256 verificados nuevamente:
 - **Resumen sanitizado público:** [`expediente-despliegues-9-servicios.json`](expediente-despliegues-9-servicios.json) consolida únicamente los metadatos públicos no sensibles de los 9 recibos.
 
 | Run ID | Archivo extraído | Bytes | SHA-256 |
@@ -173,11 +175,11 @@ union AppTraces, AppRequests, AppDependencies
 
 ### 6.1 `ALT-H6-01` (Errores HTTP 5xx) — Sensibilidad ante tráfico bajo e `ItemCount` real
 
-- **Configuración ARM real vigente:** `scheduledQueryRules@2023-12-01`, `enabled: true`, `severity: 2`, `evaluationFrequency: PT5M`, `windowSize: PT5M`, `2` de `2` períodos, `autoMitigate: true`, `metricMeasureColumn: "ErrorRate"`, `operator: "GreaterThan"`, `threshold: 5.0`, `timeAggregation: "Maximum"`, dimensión `AppRoleName = *`.
+- **Configuración ARM real aplicada:** `scheduledQueryRules@2023-12-01`, `enabled: true`, `severity: 2`, `evaluationFrequency: PT5M`, `windowSize: PT5M`, `2` de `2` períodos, `autoMitigate: true`, `metricMeasureColumn: "AlertScore"`, `operator: "GreaterThan"`, `threshold: 5.0`, `timeAggregation: "Maximum"`, dimensión `AppRoleName = *`, vinculada a `ag-g6-h6-observabilidad`.
 - **Verificación real de `ItemCount` en `law-g6-apim-chile` (`ago(4h)`):**
   - `TotalStoredRows = 148`, `TotalWeightedRequests = 148`, `TotalStored5xx = 0`, `TotalWeighted5xx = 0`, `GlobalMinItemCount = 1`, `GlobalMaxItemCount = 1`.
-  - En la instrumentación actual (`@azure/monitor-opentelemetry`, `G6_OTEL_SAMPLING_RATIO=0.1`), cada registro almacenado en `AppRequests` tiene **`ItemCount = 1`** (sin reescritura de peso a `10`). Por ello `sum(toint(ItemCount))` coincide exactamente con `count()` en el baseline observado (máximo de `6` registros/solicitudes ponderadas en 5 minutos en `api-gateway`), confirmando que **el filtro vigente `where Requests >= 10` sí deja un punto ciego real en tráfico bajo**.
-- **Propuesta definitiva (pendiente de autorización para aplicar en Azure):** Para proteger también frente a un eventual cambio futuro donde `ItemCount > 1`, la rama de tráfico bajo evalúa conteos almacenados (`StoredRows`, `Stored5xx >= 2`, evitando que un único registro ponderado dispare la regla) y la rama sostenida evalúa tasa ponderada (`WeightedRequests >= 10`, `RawRate > 5 %`). En ARM se actualiza `metricMeasureColumn` a `"AlertScore"` con `threshold: 5.0` y `timeAggregation: "Maximum"`:
+  - En la instrumentación actual (`@azure/monitor-opentelemetry`, `G6_OTEL_SAMPLING_RATIO=0.1`), cada registro almacenado en `AppRequests` tiene **`ItemCount = 1`** (sin reescritura de peso a `10`). Por ello `sum(toint(ItemCount))` coincide exactamente con `count()` en el baseline observado (máximo de `6` registros/solicitudes ponderadas en 5 minutos en `api-gateway`).
+- **Consulta KQL definitiva aplicada en Azure:** Evalúa conteos almacenados (`StoredRows`, `Stored5xx >= 2`) en tráfico bajo (`< 10` ponderadas) y tasa ponderada (`WeightedRequests >= 10`, `RawRate > 5 %`) en tráfico sostenido (evaluada en real con `AlertScore = 0` para los servicios activos):
   ```kusto
   AppRequests
   | extend Is5xx = toint(ResultCode) between (500 .. 599)
@@ -202,17 +204,16 @@ union AppTraces, AppRequests, AppDependencies
   4. Tráfico elevado sano (`100 req, 2 err` -> `2 %`): **No alerta** (`False`).
   5. Tráfico elevado con 5xx consecutivos (`20 req, 3 err` -> `15 %` x2): **Sí alerta** (`AlertScore = 15.0 > 5.0`, `True`).
 
-### 6.2 `ALT-H6-02` (Service Bus DLQ) — Cobertura `16/19` y diseño preparado Opción B (`19/19`)
+### 6.2 `ALT-H6-02`, `ALT-H6-02B` y `ALT-H6-02C` (Service Bus DLQ) — Cobertura `19/19` aplicada (Opción B)
 
-- **Configuración ARM real vigente:** `metricAlerts@2018-03-01`, `enabled: true`, `severity: 2`, `evaluationFrequency: PT1M`, `windowSize: PT5M`, `autoMitigate: true`, métrica `DeadletteredMessages > 0` (`Maximum`) sobre las **16 colas limpias** (baseline `0`).
 - **Baseline revalidado de las 19 colas (`g6-sb-h5-chile-261127`):** `16` colas con `dlq = 0` y `3` colas con `4` DLQ históricos preservados (`g6.combos.from.inventory`: `1`, `g6.promotions.from.inventory`: `2`, `g6.promotions.from.pricing`: `1`).
-- **Diseño preparado Opción B (pendiente de autorización para crear en Azure):**
-  - `ALT-H6-02` (intacta): continúa supervisando las `16` colas limpias (`> 0`).
-  - `ALT-H6-02B`: `EntityName Include ["g6.combos.from.inventory", "g6.promotions.from.pricing"]`, `DeadletteredMessages > 1`, `Maximum`, `PT1M` / `PT5M`, `autoMitigate: true`, `ag-g6-h6-observabilidad`.
-  - `ALT-H6-02C`: `EntityName Include ["g6.promotions.from.inventory"]`, `DeadletteredMessages > 2`, `Maximum`, `PT1M` / `PT5M`, `autoMitigate: true`, `ag-g6-h6-observabilidad`.
+- **Configuración ARM real aplicada (unión verificada `19/19` colas, `0` alertas disparadas):**
+  - `ALT-H6-02` (intacta): `enabled: true`, `16` colas limpias (`> 0`), `Maximum`, `PT1M` / `PT5M`, `autoMitigate: true`, `ag-g6-h6-observabilidad`.
+  - `ALT-H6-02B`: `enabled: true`, `EntityName Include ["g6.combos.from.inventory", "g6.promotions.from.pricing"]`, `DeadletteredMessages > 1`, `Maximum`, `PT1M` / `PT5M`, `autoMitigate: true`, `ag-g6-h6-observabilidad`.
+  - `ALT-H6-02C`: `enabled: true`, `EntityName Include ["g6.promotions.from.inventory"]`, `DeadletteredMessages > 2`, `Maximum`, `PT1M` / `PT5M`, `autoMitigate: true`, `ag-g6-h6-observabilidad`.
   - **Comportamiento stateful:** Detectan el cruce inicial del umbral (`1 -> 2` en B, `2 -> 3` en C), pero no garantizan avisos sucesivos mientras la alerta continúe en estado `Fired`.
-  - **Costos de catálogo y cuotas (Azure for Students):** Según la tarifa pública de Azure Monitor Metric Alerts, las primeras `10` series temporales/mes son gratuitas y cada serie adicional cuesta `US$ 0.10/mes`. Con `ALT-H6-02` (`16` series) ya existen `6` series sobre la cuota gratuita; añadir `ALT-H6-02B` (`2` series) y `ALT-H6-02C` (`1` serie) suma `3` series (`~US$ 0.30/mes` estimado según tarifa de catálogo, cubierto por créditos estudiantiles; no constituye factura emitida). En la suscripción actual hay `1` `metricAlerts` y `1` `scheduledQueryRules`.
-  - **Plan de reversión exacto:** `az monitor metrics alert delete -g rg-g6-aca-chile -n ALT-H6-02B` y `az monitor metrics alert delete -g rg-g6-aca-chile -n ALT-H6-02C` (sin afectar `ALT-H6-02` ni las colas).
+  - **Costos de catálogo y cuotas (Azure for Students):** Según la tarifa pública de Azure Monitor Metric Alerts, las primeras `10` series temporales/mes son gratuitas y cada serie adicional cuesta `US$ 0.10/mes`. Con `ALT-H6-02` (`16` series) ya existen `6` series sobre la cuota gratuita; añadir `ALT-H6-02B` (`2` series) y `ALT-H6-02C` (`1` serie) suma `3` series (`~US$ 0.30/mes` estimado según tarifa de catálogo, cubierto por créditos estudiantiles; no constituye factura emitida).
+  - **Plan de recuperación / reversión exacto:** Para revertir `ALT-H6-01`, restaurar desde la copia ARM previa (`alt-h6-01-backup.json`). Para revertir `ALT-H6-02B`/`C`, ejecutar `az monitor metrics alert delete -g rg-g6-aca-chile -n ALT-H6-02B` y `az monitor metrics alert delete -g rg-g6-aca-chile -n ALT-H6-02C` (sin afectar `ALT-H6-02` ni las colas).
 
 ---
 
@@ -227,6 +228,5 @@ union AppTraces, AppRequests, AppDependencies
 
 - **CI de Docs (por qué los checks aparecen `SKIPPED`):** El workflow `.github/workflows/swagger-docs.yml` condiciona su ejecución con `if: github.event_name != 'pull_request' || github.event.pull_request.draft == false`. Mientras el PR permanezca en **Draft**, GitHub Actions omite intencionalmente los checks pesados; `SKIPPED` no equivale a validación aprobada.
 - **Pendientes reales antes del 12/12/2026:**
-  1. Decidir si se autoriza aplicar en Azure la regla dual de `ALT-H6-01` y la Opción A o B de `ALT-H6-02` para cobertura `19/19`.
-  2. Acreditar recepción de correo ante una evaluación real de alerta (superando el límite de `test-notifications` en suscripción gratuita).
-  3. Tomar capturas visuales del Workbook `h6-workbook-chile` en Azure Portal y, si se requiere para la demo, ejecutar una traza autenticada con JWT G7 para evidenciar correlación multi-salto completa.
+  1. Acreditar recepción de correo ante una evaluación real de alerta (superando el límite de `test-notifications` en suscripción gratuita).
+  2. Tomar capturas visuales del Workbook `h6-workbook-chile` en Azure Portal y, si se requiere para la demo, ejecutar una traza autenticada con JWT G7 para evidenciar correlación multi-salto completa.
