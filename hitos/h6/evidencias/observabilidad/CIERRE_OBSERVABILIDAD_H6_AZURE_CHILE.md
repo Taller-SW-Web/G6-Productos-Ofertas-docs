@@ -75,7 +75,7 @@ Todos los despliegues se ejecutaron con `otel_enabled=true`, `otel_sampling_rati
 ### 2.2 Integridad y distinción de artefactos originales vs. resumen público
 
 - **ZIP originales (`azure-receipt-*` / `azure-image-*`):** `gh run download` extrae automáticamente los archivos del contenedor ZIP al descargarlos y no conserva los `.zip` crudos en disco; por tanto, **no existen archivos `.zip` crudos en disco local**.
-- **Archivos originales extraídos en custodia local (`scratch/h6-artifacts/<servicio>-<runId>/`):** Los **18 archivos originales extraídos** (9 `*.receipt` + 9 `image-*.txt`) existen íntegros en disco local con los siguientes tamaños y hashes SHA-256 verificados:
+- **Archivos originales extraídos en custodia persistente (`<appDataDir>\brain\<conversation-id>\scratch\h6-artifacts\<servicio>-<runId>\`):** Los **18 archivos originales extraídos** (9 `*.receipt` + 9 `image-*.txt`) se conservan íntegros en directorio `scratch/` persistente en AppData (no temporal tipo `/tmp`) y fuera del repositorio público, con los siguientes tamaños y hashes SHA-256 verificados:
 - **Resumen sanitizado público:** [`expediente-despliegues-9-servicios.json`](expediente-despliegues-9-servicios.json) consolida únicamente los metadatos públicos no sensibles de los 9 recibos.
 
 | Run ID | Archivo extraído | Bytes | SHA-256 |
@@ -171,46 +171,48 @@ union AppTraces, AppRequests, AppDependencies
 
 ## 6. Diagnóstico y Propuestas Técnicas para `ALT-H6-01` y `ALT-H6-02`
 
-### 6.1 `ALT-H6-01` (Errores HTTP 5xx) — Sensibilidad ante tráfico bajo
+### 6.1 `ALT-H6-01` (Errores HTTP 5xx) — Sensibilidad ante tráfico bajo e `ItemCount` real
 
-- **Configuración ARM real vigente:** `scheduledQueryRules@2023-12-01`, `enabled: true`, `severity: 2`, `evaluationFrequency: PT5M`, `windowSize: PT5M`, `2` de `2` períodos, `autoMitigate: true`. Query vigente:
+- **Configuración ARM real vigente:** `scheduledQueryRules@2023-12-01`, `enabled: true`, `severity: 2`, `evaluationFrequency: PT5M`, `windowSize: PT5M`, `2` de `2` períodos, `autoMitigate: true`, `metricMeasureColumn: "ErrorRate"`, `operator: "GreaterThan"`, `threshold: 5.0`, `timeAggregation: "Maximum"`, dimensión `AppRoleName = *`.
+- **Verificación real de `ItemCount` en `law-g6-apim-chile` (`ago(4h)`):**
+  - `TotalStoredRows = 148`, `TotalWeightedRequests = 148`, `TotalStored5xx = 0`, `TotalWeighted5xx = 0`, `GlobalMinItemCount = 1`, `GlobalMaxItemCount = 1`.
+  - En la instrumentación actual (`@azure/monitor-opentelemetry`, `G6_OTEL_SAMPLING_RATIO=0.1`), cada registro almacenado en `AppRequests` tiene **`ItemCount = 1`** (sin reescritura de peso a `10`). Por ello `sum(toint(ItemCount))` coincide exactamente con `count()` en el baseline observado (máximo de `6` registros/solicitudes ponderadas en 5 minutos en `api-gateway`), confirmando que **el filtro vigente `where Requests >= 10` sí deja un punto ciego real en tráfico bajo**.
+- **Propuesta definitiva (pendiente de autorización para aplicar en Azure):** Para proteger también frente a un eventual cambio futuro donde `ItemCount > 1`, la rama de tráfico bajo evalúa conteos almacenados (`StoredRows`, `Stored5xx >= 2`, evitando que un único registro ponderado dispare la regla) y la rama sostenida evalúa tasa ponderada (`WeightedRequests >= 10`, `RawRate > 5 %`). En ARM se actualiza `metricMeasureColumn` a `"AlertScore"` con `threshold: 5.0` y `timeAggregation: "Maximum"`:
   ```kusto
   AppRequests
   | extend Is5xx = toint(ResultCode) between (500 .. 599)
-  | summarize Requests=sum(ItemCount), Errors5xx=sumif(ItemCount, Is5xx) by bin(TimeGenerated, 5m), AppRoleName
-  | where Requests >= 10
-  | extend ErrorRate = 100.0 * Errors5xx / Requests
-  | project TimeGenerated, AppRoleName, ErrorRate
-  ```
-- **Diagnóstico de punto ciego:** Con `G6_OTEL_SAMPLING_RATIO=0.1`, el filtro `Requests >= 10` requiere ~`100` solicitudes reales en 5 minutos para evaluar. En el baseline real de 4 horas, el máximo observado fue de `6` solicitudes muestreadas en 5 minutos (`api-gateway`, `0` 5xx), por lo que **errores 5xx sostenidos bajo tráfico bajo quedan sin detectar (falso negativo)**.
-- **Propuesta exacta (pendiente de autorización para aplicar en Azure):** Regla dual (`Requests >= 10` por porcentaje `> 5 %`; `1 <= Requests < 10` por errores absolutos `Errors5xx >= 2`), manteniendo `2` de `2` períodos de 5 minutos y `$0` de costo adicional:
-  ```kusto
-  AppRequests
-  | extend Is5xx = toint(ResultCode) between (500 .. 599)
-  | summarize Requests=sum(ItemCount), Errors5xx=sumif(ItemCount, Is5xx) by bin(TimeGenerated, 5m), AppRoleName
-  | extend RawRate = iff(Requests > 0, 100.0 * Errors5xx / Requests, 0.0)
+  | summarize
+      StoredRows = count(),
+      Stored5xx = countif(Is5xx),
+      WeightedRequests = sum(toint(ItemCount)),
+      Weighted5xx = sumif(toint(ItemCount), Is5xx)
+    by bin(TimeGenerated, 5m), AppRoleName
+  | extend RawRate = iff(WeightedRequests > 0, 100.0 * Weighted5xx / WeightedRequests, 0.0)
   | extend AlertScore = case(
-      Requests >= 10, RawRate,
-      Requests >= 1 and Errors5xx >= 2, 100.0,
+      WeightedRequests >= 10, RawRate,
+      StoredRows >= 1 and Stored5xx >= 2, 100.0,
       0.0
     )
   | project TimeGenerated, AppRoleName, AlertScore
   ```
-- **Validación sintética local ejecutada (5 escenarios):**
+- **Validación sintética local (5 escenarios con `ItemCount = 1`):**
   1. Cero tráfico (`0 req, 0 err` x2): **No alerta** (`False`).
   2. Un error aislado en tráfico bajo (`3 req, 1 err`, luego `4 req, 0 err`): **No alerta** (`False`, evita ruido).
-  3. Varios errores en tráfico bajo (`4 req, 2 err` x2): Regla actual **No alerta** (falso negativo); regla propuesta **Sí alerta** (`True`).
+  3. Varios errores en tráfico bajo (`4 req, 2 err` x2): Regla actual **No alerta** (falso negativo); regla propuesta **Sí alerta** (`AlertScore = 100.0 > 5.0`, `True`).
   4. Tráfico elevado sano (`100 req, 2 err` -> `2 %`): **No alerta** (`False`).
-  5. Tráfico elevado con 5xx consecutivos (`20 req, 3 err` -> `15 %` x2): **Sí alerta** (`True`).
+  5. Tráfico elevado con 5xx consecutivos (`20 req, 3 err` -> `15 %` x2): **Sí alerta** (`AlertScore = 15.0 > 5.0`, `True`).
 
-### 6.2 `ALT-H6-02` (Service Bus DLQ) — Cobertura actual `16/19` colas
+### 6.2 `ALT-H6-02` (Service Bus DLQ) — Cobertura `16/19` y diseño preparado Opción B (`19/19`)
 
 - **Configuración ARM real vigente:** `metricAlerts@2018-03-01`, `enabled: true`, `severity: 2`, `evaluationFrequency: PT1M`, `windowSize: PT5M`, `autoMitigate: true`, métrica `DeadletteredMessages > 0` (`Maximum`) sobre las **16 colas limpias** (baseline `0`).
-- **Baseline de las 19 colas (`g6-sb-h5-chile-261127`):** `16` colas con `dlq = 0` y `3` colas con `4` DLQ históricos preservados (`g6.combos.from.inventory`: `1`, `g6.promotions.from.inventory`: `2`, `g6.promotions.from.pricing`: `1`).
-- **Diagnóstico de cobertura:** La exclusión evita falsas alarmas sobre los 4 DLQ históricos, pero deja **cobertura efectiva `16/19`** (nuevos DLQ en esas 3 colas no dispararían `ALT-H6-02`).
-- **Propuestas técnicas (pendiente de autorización):**
-  - **Opción A (`$0` adicional, recomendada al autorizar limpieza):** Drenar/archivar los 4 DLQ históricos y ampliar `EntityName` a `*` -> cobertura `19/19` en 1 regla.
-  - **Opción B (cobertura `19/19` inmediata conservando los 4 DLQ):** Añadir 2 reglas `metricAlerts` con umbral ajustado al baseline (`ALT-H6-02B`: `> 1` para `g6.combos.from.inventory` y `g6.promotions.from.pricing`; `ALT-H6-02C`: `> 2` para `g6.promotions.from.inventory`), con costo incremental estimado de ~`US$ 0.30/mes` (`US$ 0.10/mes` por serie temporal), cubierto por créditos de Azure for Students.
+- **Baseline revalidado de las 19 colas (`g6-sb-h5-chile-261127`):** `16` colas con `dlq = 0` y `3` colas con `4` DLQ históricos preservados (`g6.combos.from.inventory`: `1`, `g6.promotions.from.inventory`: `2`, `g6.promotions.from.pricing`: `1`).
+- **Diseño preparado Opción B (pendiente de autorización para crear en Azure):**
+  - `ALT-H6-02` (intacta): continúa supervisando las `16` colas limpias (`> 0`).
+  - `ALT-H6-02B`: `EntityName Include ["g6.combos.from.inventory", "g6.promotions.from.pricing"]`, `DeadletteredMessages > 1`, `Maximum`, `PT1M` / `PT5M`, `autoMitigate: true`, `ag-g6-h6-observabilidad`.
+  - `ALT-H6-02C`: `EntityName Include ["g6.promotions.from.inventory"]`, `DeadletteredMessages > 2`, `Maximum`, `PT1M` / `PT5M`, `autoMitigate: true`, `ag-g6-h6-observabilidad`.
+  - **Comportamiento stateful:** Detectan el cruce inicial del umbral (`1 -> 2` en B, `2 -> 3` en C), pero no garantizan avisos sucesivos mientras la alerta continúe en estado `Fired`.
+  - **Costos de catálogo y cuotas (Azure for Students):** Según la tarifa pública de Azure Monitor Metric Alerts, las primeras `10` series temporales/mes son gratuitas y cada serie adicional cuesta `US$ 0.10/mes`. Con `ALT-H6-02` (`16` series) ya existen `6` series sobre la cuota gratuita; añadir `ALT-H6-02B` (`2` series) y `ALT-H6-02C` (`1` serie) suma `3` series (`~US$ 0.30/mes` estimado según tarifa de catálogo, cubierto por créditos estudiantiles; no constituye factura emitida). En la suscripción actual hay `1` `metricAlerts` y `1` `scheduledQueryRules`.
+  - **Plan de reversión exacto:** `az monitor metrics alert delete -g rg-g6-aca-chile -n ALT-H6-02B` y `az monitor metrics alert delete -g rg-g6-aca-chile -n ALT-H6-02C` (sin afectar `ALT-H6-02` ni las colas).
 
 ---
 
