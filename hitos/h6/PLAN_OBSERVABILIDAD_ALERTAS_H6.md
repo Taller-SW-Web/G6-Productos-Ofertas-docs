@@ -107,4 +107,3 @@ La automatización, opciones Bicep, limitación de `ContainerAppHTTPLogs` por pr
 6. Registrar SHA, flujo/señal, entorno, resultado y evidencia suficiente. Para alertas, incluir configuración/recurso, notificación y recuperación observadas; costos/baseline solo cuando sean pertinentes.
 
 Estados de recurso, configuración, ejecución, alert evaluation, entrega de notificación, recuperación y aceptación académica se registran por separado. Ninguna parte de esta planificación es evidencia de ejecución.
-
