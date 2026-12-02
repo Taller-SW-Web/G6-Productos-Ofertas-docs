@@ -33,7 +33,10 @@ law-g6-apim-chile ◄────────────┘
      │
      ├──► Workbook: h6-workbook-chile ("G6 H6 Observabilidad")
      ├──► Alerta ALT-H6-01 (scheduledQueryRules: HTTP 5xx > 5%)
-     └──► Alerta ALT-H6-02 (metricAlerts: DLQ > 0 en 16/19 colas)
+     └──► Alertas DLQ (cobertura conjunta 19/19 colas):
+            ├─ ALT-H6-02  (> 0, 16 colas limpias)
+            ├─ ALT-H6-02B (> 1, 2 colas con 1 DLQ histórico)
+            └─ ALT-H6-02C (> 2, 1 cola con 2 DLQ históricos)
                │
                ▼
      ag-g6-h6-observabilidad (2/2 destinatarios verificados, redactados aquí)
@@ -77,7 +80,7 @@ Todos los despliegues se ejecutaron con `otel_enabled=true`, `otel_sampling_rati
 ### 2.2 Integridad y distinción de artefactos originales vs. resumen público
 
 - **ZIP originales (`azure-receipt-*` / `azure-image-*`):** `gh run download` extrae automáticamente los archivos del contenedor ZIP al descargarlos y no conserva los `.zip` crudos en disco; por tanto, **no existen archivos `.zip` crudos en disco local**.
-- **Archivos originales extraídos en custodia persistente y respaldada (fuera del repositorio público y fuera de `scratch/`):** Los **18 archivos originales extraídos** (9 `*.receipt` + 9 `image-*.txt`) fueron respaldados en `C:\Users\marec\G6-H6-Evidencias\h6-artifacts\` (además de la copia en `scratch/h6-artifacts/`) con sus tamaños y hashes SHA-256 verificados nuevamente:
+- **Archivos originales extraídos conservados en dos directorios locales (fuera del repositorio público):** Los **18 archivos originales extraídos** (9 `*.receipt` + 9 `image-*.txt`) se conservan localmente en `C:\Users\marec\G6-H6-Evidencias\h6-artifacts\` y en `scratch/h6-artifacts/` con sus tamaños y hashes SHA-256 verificados (no existe respaldo independiente adicional fuera del equipo local):
 - **Resumen sanitizado público:** [`expediente-despliegues-9-servicios.json`](expediente-despliegues-9-servicios.json) consolida únicamente los metadatos públicos no sensibles de los 9 recibos.
 
 | Run ID | Archivo extraído | Bytes | SHA-256 |
@@ -226,7 +229,7 @@ union AppTraces, AppRequests, AppDependencies
 
 ## 8. Costos, Riesgos, CI Docs y Pendientes Reales
 
-- **CI de Docs (por qué los checks aparecen `SKIPPED`):** El workflow `.github/workflows/swagger-docs.yml` condiciona su ejecución con `if: github.event_name != 'pull_request' || github.event.pull_request.draft == false`. Mientras el PR permanezca en **Draft**, GitHub Actions omite intencionalmente los checks pesados; `SKIPPED` no equivale a validación aprobada.
+- **CI oficial de Docs (`swagger-docs.yml`):** El PR `#168` se encuentra en **Ready for Review** y la ejecución oficial [`46798905819`](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-docs/actions/runs/46798905819) finalizó en **`SUCCESS`** (`Validar contrato y ambas alternativas Swagger`, `Verificar y empaquetar candidato Pages` y `validate-docs` en verde). *(Antecedente histórico: mientras el PR estuvo en Draft, la condición `if: github.event_name != 'pull_request' || github.event.pull_request.draft == false` omitió los checks como `SKIPPED` hasta pasarlo a Ready).*
 - **Pendientes reales antes del 12/12/2026:**
-  1. Acreditar recepción de correo ante una evaluación real de alerta (superando el límite de `test-notifications` en suscripción gratuita).
-  2. Tomar capturas visuales del Workbook `h6-workbook-chile` en Azure Portal y, si se requiere para la demo, ejecutar una traza autenticada con JWT G7 para evidenciar correlación multi-salto completa.
+  1. Recepción comprobada de una notificación real por correo (pendiente por bloqueo de `test-notifications` en suscripción gratuita).
+  2. Complementarios para la presentación: capturas visuales del Workbook `h6-workbook-chile` en Azure Portal y traza autenticada con JWT G7.
