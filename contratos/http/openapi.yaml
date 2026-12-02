@@ -19761,11 +19761,15 @@ paths:
       operationId: listarAlertasOperativasInventario
       tags: [Inventario]
       summary: Listar alertas operativas de stock
-      description: Lectura administrativa para navegador mediante Gateway/APIM y JWT humano validado; requiere rol GESTOR_COMERCIAL y capacidad autorizada. No es anónima ni M2M. Es lectura pura de snapshots; no envía notificaciones ni publica eventos. Excluye ubicaciones inactivas y SKU sin saldo observado. AGOTADO cuando available es cero; STOCK_BAJO cuando es positivo y menor o igual al umbral efectivo. No clasifica valores NULL como disponibles.
+      description: >-
+        Lectura administrativa para navegador mediante Gateway/APIM y JWT humano validado; requiere rol GESTOR_COMERCIAL y capacidad autorizada.
+        No es anónima ni M2M. Es lectura pura de snapshots; no envía notificaciones ni publica eventos.
+        Excluye ubicaciones inactivas y SKU sin saldo observado. AGOTADO cuando available es cero; STOCK_BAJO cuando es positivo y menor o igual al umbral efectivo.
+        No clasifica valores NULL como disponibles. Pendiente de verificación autenticada a través del Gateway directo de Chile.
       x-owner: inventory-svc
       x-source-spec: [SPEC-016]
       x-contract-status: SEMIFINAL_G6
-      x-runtime-status: PENDIENTE_ENDPOINT_HTTP
+      x-runtime-status: IMPLEMENTADO_BACKEND_PENDIENTE_VERIFICACION
       x-g7-grant-status: PENDIENTE_VERIFICACION
       x-required-role: GESTOR_COMERCIAL
       security: [{ userBearer: [] }]
@@ -19808,11 +19812,14 @@ paths:
       operationId: listarUbicacionesInventario
       tags: [Inventario]
       summary: Listar ubicaciones de inventario
-      description: Lectura administrativa para navegador mediante Gateway/APIM y JWT humano validado; requiere rol GESTOR_COMERCIAL y capacidad autorizada. No es anónima ni M2M. Incluye ubicaciones sin saldo. soloActivas=true filtra activas; false o ausente incluye todas. Orden code, name e id ascendente.
+      description: >-
+        Lectura administrativa para navegador mediante Gateway/APIM y JWT humano validado; requiere rol GESTOR_COMERCIAL y capacidad autorizada.
+        No es anónima ni M2M. Incluye ubicaciones sin saldo. soloActivas=true filtra activas; false o ausente incluye todas.
+        Orden code, name e id ascendente. Pendiente de verificación autenticada a través del Gateway directo de Chile.
       x-owner: inventory-svc
       x-source-spec: [SPEC-015, SPEC-016]
       x-contract-status: SEMIFINAL_G6
-      x-runtime-status: PENDIENTE_ENDPOINT_HTTP
+      x-runtime-status: IMPLEMENTADO_BACKEND_PENDIENTE_VERIFICACION
       x-g7-grant-status: PENDIENTE_VERIFICACION
       x-required-role: GESTOR_COMERCIAL
       security: [{ userBearer: [] }]

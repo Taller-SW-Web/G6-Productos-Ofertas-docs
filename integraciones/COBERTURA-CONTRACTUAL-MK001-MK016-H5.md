@@ -19,7 +19,7 @@ Estado contractual según Docs `master` `4404b7c7d3cd9254ddc6932532ab3a9ba1a52f7
 | MK-013 | Pricing / Vera | Precio, programación, prevalidación e importación HTTP existentes. | `CONTRATO_EXISTENTE`; #233 se mantiene como única vía de importación masiva de precios. |
 | MK-014 | Price Audit / Vera | Historial, detalle y exportación append-only existentes. | `CONTRATO_EXISTENTE`; no añadir asientos ni comandos. |
 | MK-015 | Inventory / Taco | Disponibilidad, reservas, incidencias, reintegros, traslados y umbrales existentes; agrega saldos de administración. | `CONTRATO_EXISTENTE` + `listarSaldosFisicosAdministracion`; GET de estado de reserva conserva allowlist `modulo-ventas`. |
-| MK-016 | Inventory / Taco | Dashboard solo acepta `sku` y `locationId`; OpenAPI `0.7.0-rc.3` incluye alertas y ubicaciones administrativas. | Contrato interno `APPROVED_G6`; backend `PENDIENTE_ENDPOINT_HTTP`. Filtros Catalog ampliados pendientes de adaptador. |
+| MK-016 | Inventory / Taco | Dashboard solo acepta `sku` y `locationId`; OpenAPI `0.7.0-rc.3` incluye alertas y ubicaciones administrativas. | Contrato interno `APPROVED_G6`. Alertas y ubicaciones implementadas en Backend, pendientes de verificación autenticada en el Gateway directo de Chile. Filtros Catalog ampliados pendientes de adaptador. |
 
 ### Evidencia de integración Bulk Retry
 
@@ -263,7 +263,7 @@ Cada entrada deriva de OpenAPI `0.7.0-rc.3`; las rutas son relativas a `/api/v1`
 | PUT `/inventario/umbrales/skus/{sku}` | `establecerUmbralSku` | — | UmbralSkuRequest, UmbralInventario | 200,400,401,403,404,500,503 | provisional-internal |
 | DELETE `/inventario/umbrales/skus/{sku}` | `eliminarUmbralSku` | — | — | 204,401,403,404,500,503 | provisional-internal |
 | GET `/inventario/administracion/saldos` | `listarSaldosFisicosAdministracion` | — | ListadoSaldosFisicosAdministrativos | 200,400,401,403,429,500,503 | IMPLEMENTADO_BACKEND_PENDIENTE_VERIFICACION |
-| GET `/inventario/ubicaciones` | `listarUbicacionesInventario` | — | ListadoUbicacionesInventario | 200,400,401,403,429,500,503 | PENDIENTE_ENDPOINT_HTTP |
+| GET `/inventario/ubicaciones` | `listarUbicacionesInventario` | — | ListadoUbicacionesInventario | 200,400,401,403,429,500,503 | IMPLEMENTADO_BACKEND_PENDIENTE_VERIFICACION |
 | GET `/inventario/disponibilidad/comercial` | `consultarDisponibilidadComercial` | Marketplace, Chatbot, Retail, Promotions, Combos | ConsultaDisponibilidadComercialResponse | 200,400,401,403,429,500,503 | provisional |
 
 ### MK-016 — Inventory
@@ -271,6 +271,6 @@ Cada entrada deriva de OpenAPI `0.7.0-rc.3`; las rutas son relativas a `/api/v1`
 | Método y ruta | operationId | Consumidor | DTO/schema | HTTP | Estado documental/runtime |
 |---|---|---|---|---|---|
 | GET `/inventario/administracion/saldos` | `listarSaldosFisicosAdministracion` | — | ListadoSaldosFisicosAdministrativos | 200,400,401,403,429,500,503 | IMPLEMENTADO_BACKEND_PENDIENTE_VERIFICACION |
-| GET `/inventario/alertas` | `listarAlertasOperativasInventario` | — | ListadoAlertasOperativas | 200,400,401,403,429,500,503 | PENDIENTE_ENDPOINT_HTTP |
-| GET `/inventario/ubicaciones` | `listarUbicacionesInventario` | — | ListadoUbicacionesInventario | 200,400,401,403,429,500,503 | PENDIENTE_ENDPOINT_HTTP |
+| GET `/inventario/alertas` | `listarAlertasOperativasInventario` | — | ListadoAlertasOperativas | 200,400,401,403,429,500,503 | IMPLEMENTADO_BACKEND_PENDIENTE_VERIFICACION |
+| GET `/inventario/ubicaciones` | `listarUbicacionesInventario` | — | ListadoUbicacionesInventario | 200,400,401,403,429,500,503 | IMPLEMENTADO_BACKEND_PENDIENTE_VERIFICACION |
 | GET `/inventario/dashboard` | `obtenerDashboardInventario` | — | DashboardInventario | 200,400,401,403,500,503 | provisional-internal |
