@@ -1,7 +1,7 @@
 # Issue #337 — Evidencia de seguridad OWASP local
 
-**Fecha:** 2026-12-01
-**Backend:** `e46939fd9185e40ecb2d2f2102a3175382f75e7c`
+**Fecha:** 2026-12-03 (revalidación)
+**Backend:** `1e7448ad319571ccbc167643cfcd7d8f7f6f0207`
 **Docs:** `6ec7253771e55967c63c2732c87a59bb8efab1f9`
 **Estado:** PARCIAL; análisis ZAP ejecutado con advertencias y autenticación negativa incompleta.
 
@@ -33,14 +33,14 @@ G7/owner del issuer debe facilitar configuración e identidad de prueba permitid
 
 ## Diagnóstico adicional 2026-12-01 — 401 / 503 y hallazgo ZAP
 
-Backend `e46939fd9185e40ecb2d2f2102a3175382f75e7c`. Gateway temporal local en G7_AUTHENTICATED, sin upstream real; todas las solicitudes se hicieron en localhost. No se usaron credenciales reales.
+Backend `1e7448ad319571ccbc167643cfcd7d8f7f6f0207`. Gateway temporal local en G7_AUTHENTICATED, sin upstream real; todas las solicitudes se hicieron en localhost. No se usaron credenciales reales.
 
 | Configuración local | Bearer malformado | JWT sintético con firma ficticia |
 |---|---:|---:|
 | Sin issuer ni JWKS configurados | 503 | 503 |
 | Issuer configurado y JWKS HTTPS local inaccesible | 401 | 503 |
 
-Código: [`gateway-identity.ts:169`](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/e46939fd9185e40ecb2d2f2102a3175382f75e7c/apps/api-gateway/src/routing/gateway-identity.ts#L169). `GatewayIdentity.authorize` valida el formato Bearer; `authenticate` comprueba primero que exista issuer y responde 503 si falta. Con issuer, `SignedIdentityVerifier.verify` valida estructura antes de pedir claves: malformado produce 401; un JWT que supera esa fase consulta claves, y `keys()` transforma la indisponibilidad JWKS en 503. No se validó identidad G7 ni firma real.
+Código: [`gateway-identity.ts:169`](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/1e7448ad319571ccbc167643cfcd7d8f7f6f0207/apps/api-gateway/src/routing/gateway-identity.ts#L169). `GatewayIdentity.authorize` valida el formato Bearer; `authenticate` comprueba primero que exista issuer y responde 503 si falta. Con issuer, `SignedIdentityVerifier.verify` valida estructura antes de pedir claves: malformado produce 401; un JWT que supera esa fase consulta claves, y `keys()` transforma la indisponibilidad JWKS en 503. No se validó identidad G7 ni firma real.
 
 El JSON ZAP de la ejecución anterior identifica `X-Powered-By: Express` en cuatro solicitudes GET locales: `/api`, `/api/v1`, `/api/v1/productos` y `/api/v1/productos/administracion`. Son rutas observadas por el spider local; la relevancia para el entorno desplegado requiere validación. Hallazgo listo para revisión en #332; no se modificó código.
 
@@ -61,6 +61,6 @@ Resultado del ensayo limpio: health 200; sin token, bearer malformado e identida
 El ensayo demuestra A05 y los casos negativos A07 solo en esta configuración local. El control positivo HTTP 200 y el 403 con permisos insuficientes requieren identidades QA autorizadas y permanecen pendientes. Las alertas ZAP requieren revisión; no se declara un PASS limpio ni se cierra H6-03 automáticamente.
 ## Actualización del ensayo — 2026-12-01
 
-El ensayo recompiló `api-gateway` desde el SHA indicado, verificó que `dist` se regenerara y ejecutó ZAP obligatoriamente. Resultado: compilación PASS; health 200; tres rechazos HTTP 401 y comprobación CORS PASS; ZAP exit 2, 0 FAIL, 2 WARN y 66 reglas PASS. Gateway detenido al final. [JSON del ensayo](zap-baseline-ensayo-2026-12-01.json) · [HTML del ensayo](zap-baseline-ensayo-2026-12-01.html).
+La revalidación del 2026-12-03 recompiló `api-gateway` desde `1e7448ad319571ccbc167643cfcd7d8f7f6f0207`, verificó que `dist` se regenerara y ejecutó ZAP obligatoriamente. Resultado: compilación PASS; health 200; tres rechazos HTTP 401 y comprobación CORS PASS; ZAP exit 2, 0 FAIL, 2 WARN y 66 reglas PASS. `X-Powered-By: Express` sigue presente en `/api`, `/api/v1`, `/api/v1/productos` y `/api/v1/productos/administracion`; #332 continúa abierto. Gateway detenido al final. Los artefactos de esta corrida se conservan como `zap-baseline-ensayo-2026-12-03.json` y `zap-baseline-ensayo-2026-12-03.html`.
 
 El plan aprobado identifica AUTH-01, AUTHZ-02, INJ-03, XSS-04 y ZAP-05; no define un caso CORS-02 independiente. AUTH-01, AUTHZ-02 e INJ-03 requieren identidades permitidas; XSS-04 requiere la interfaz y su escenario autorizado. CORS y rechazos son evidencia adicional, no un segundo caso completo del plan. La segunda prueba completa y el cierre de #337 siguen pendientes.

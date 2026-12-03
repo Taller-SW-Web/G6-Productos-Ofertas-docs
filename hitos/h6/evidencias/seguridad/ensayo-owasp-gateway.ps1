@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param([Parameter(Mandatory)][string]$BackendPath, [int]$Port = 31879, [string]$OutputPath = (Join-Path ([IO.Path]::GetTempPath()) ("g6-h6-zap-" + [guid]::NewGuid().ToString("N"))))
 $ErrorActionPreference = 'Stop'
-$expectedSha = 'e46939fd9185e40ecb2d2f2102a3175382f75e7c'
+$expectedSha = '1e7448ad319571ccbc167643cfcd7d8f7f6f0207'
 $root = (Resolve-Path -LiteralPath $BackendPath).Path
 $sha = (& git -C $root rev-parse HEAD).Trim()
 if ($LASTEXITCODE -ne 0 -or $sha -ne $expectedSha) { throw "Backend SHA no coincide con $expectedSha" }
