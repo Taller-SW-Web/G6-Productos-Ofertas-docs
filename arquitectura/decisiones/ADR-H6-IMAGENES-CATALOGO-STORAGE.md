@@ -12,12 +12,16 @@
    - El nombre del objeto se genera en el servidor con UUID (`products/<actorHash>/<uuid>.<ext>`), sin confiar en el nombre original ni ejecutar descargas desde URLs externas.
 
 2. **Almacenamiento y consistencia:**
-   - En entorno conectado a Supabase, los archivos se almacenan en el bucket público **`catalog-products`** (`public: true`, límite 5 MiB; bucket verificado en el proyecto Supabase) usando credenciales server-side (`SUPABASE_SERVICE_ROLE_KEY`, nunca expuestas al navegador ni en logs).
+   - En entorno conectado a Supabase, los archivos se almacenan en el bucket público **`catalog-products`** (`public: true`, límite 5 MiB; **verificación del bucket remoto pendiente de despliegue autorizado**) usando credenciales server-side (`SUPABASE_SERVICE_ROLE_KEY`, nunca expuestas al navegador ni en logs).
    - En pruebas locales aisladas (donde PostgreSQL 17 local no provee Supabase Storage), `catalog-svc` admite un adaptador de almacenamiento local explícito (`CATALOG_IMAGE_LOCAL_DIR` y `CATALOG_IMAGE_PUBLIC_BASE_URL`).
    - Cada subida registra una fila en `catalog_managed_images` con estado `PENDIENTE`, idempotente por `(actor_sub, idempotency_key)` (misma clave y actor con distinto contenido SHA-256 responde `409 IDEMPOTENCY_CONFLICT` limpiando duplicados). Solo el actor propietario puede asociar ese `imageId` al crear o actualizar un producto o variante, pasando a `ASOCIADA` en la misma transacción. No se permite vincular nuevas URLs arbitrarias ni claves `PENDIENTE` sin `imageId` propietario (`422 IMAGEN_INVALIDA`).
-   - La limpieza de huérfanos solo elimina registros confirmados en estado `PENDIENTE` que superaron su TTL; nunca elimina objetos cuando el resultado de asociación es incierto.
+   - La limpieza de huérfanos se ejecuta en dos fases con lease (`PENDIENTE -> ELIMINANDO` con `cleanup_claimed_at` -> `HUERFANA_ELIMINADA`), manteniendo el `DELETE` remoto a Storage **fuera** de toda transacción SQL. Un error temporal de Storage revierte la fila a `PENDIENTE` para reintento; los registros en `ELIMINANDO` o `HUERFANA_ELIMINADA` nunca se devuelven en replays (`409 IDEMPOTENCY_CONFLICT`) ni pueden asociarse (`422 IMAGEN_INVALIDA`).
 
 3. **Compatibilidad con consumidores externos y datos históricos:**
    - Los endpoints de lectura para G1–G5 (`GET /productos`, `GET /productos/{productoId}`, `GET /productos/por-slug/{slug}`) continúan exponiendo `images: string[]` con URLs HTTPS estables.
    - Las referencias históricas válidas ya persistidas pueden conservarse legibles al editar borradores sin reemplazarlas, mientras `images_metadata` y `image_verified` exponen evidencia booleana autoritativa y estricta. El checklist UI y la activación en servidor exigen evidencia explícita verificada (`verified === true` vía fila `ASOCIADA`), sin admitir URLs arbitrarias por `isUri()`.
    - La plantilla Bulk v2 mantiene la columna `imagen_url`; para nuevas altas masivas debe referenciar URLs previamente administradas por G6.
+
+4. **Mantenimiento operativo de imágenes huérfanas:**
+   - Dado que Azure Container Apps puede escalar a cero (`minReplicas = 0`), un temporizador interno por sí solo no garantiza ejecución periódica.
+   - El mecanismo operativo autoritativo es un job programado externo (Azure Container Apps Job / cron, sin aprovisionar recursos compartidos hasta despliegue autorizado) que invoque `npm run catalog:cleanup-images` en `catalog-svc` (una pasada idempotente por lotes con `SKIP LOCKED` y recuperación de lease expirado), complementado opcionalmente por el runner en proceso cuando `CATALOG_IMAGE_CLEANUP_ENABLED=true`.
