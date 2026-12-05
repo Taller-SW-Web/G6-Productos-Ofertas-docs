@@ -12490,7 +12490,6 @@ paths:
                       type: string
                       enum: &id376
                       - VALOR_NUMERICO_INVALIDO
-                      - VALOR_LISTA_LIMITE_EXCEDIDO
                   required:
                   - status
                   - code
@@ -18103,16 +18102,6 @@ paths:
         required: true
         schema:
           $ref: '#/components/schemas/FormatoArchivo'
-      - name: tipo
-        in: query
-        required: false
-        description: Selecciona plantilla vacía (solo encabezados v2) o ejemplo de alta (encabezados + fila ilustrativa para entorno de pruebas).
-        schema:
-          type: string
-          enum:
-          - vacia
-          - ejemplo
-          default: vacia
       - *id020
       responses:
         '200':
