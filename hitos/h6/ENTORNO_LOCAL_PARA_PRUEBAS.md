@@ -172,6 +172,14 @@ Para reproducir el piloto Pricing → Price Audit, en orden:
 - **Gateway sin upstream o API sin G7:** configura solo servicios locales alcanzables y CORS de `http://127.0.0.1:5173`; si no hay issuer/JWKS/sesión G7 autorizados, usa Frontend mock para UI y reporta API como no probada.
 - **CORS:** permite únicamente el origen de desarrollo exacto en Gateway; no uses wildcard ni alteres controles de autorización.
 
+## 8. Almacenamiento local de imágenes de Catálogo (G6-18)
+
+El kit PostgreSQL 17 local (`g6_local`) **no** emula Supabase Storage ni crea el bucket `catalog-products`. Para probar `POST /api/v1/productos/imagenes` y la asociación de imágenes en entorno local aislado sin tocar Supabase compartido:
+
+- **Modo Supabase Storage (remoto/despliegue autorizado):** definir `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (solo servidor, nunca en Frontend) y `CATALOG_IMAGE_BUCKET=catalog-products`.
+- **Modo Storage local aislado (pruebas locales / Playwright real):** definir `CATALOG_IMAGE_LOCAL_DIR` (ruta absoluta escribible) y `CATALOG_IMAGE_PUBLIC_BASE_URL` (URL base HTTP/HTTPS terminada en `/`, p. ej. la ruta de activos local del entorno de prueba). Si no se configura ninguno de los dos modos, el endpoint responde `503 SERVICIO_NO_DISPONIBLE` de forma fail-closed.
+- Límites por defecto: **5 MiB** (`5242880` bytes), formatos admitidos exclusivamente `image/jpeg`, `image/png` e `image/webp` verificados por firma binaria.
+
 ## Alcance de las pruebas H6
 
 Taco puede probar funcionalidades de componentes disponibles, UI/UX en mock y reportar defectos. López puede probar contratos e integración entre servicios disponibles y realizar OWASP solo contra un entorno local aislado autorizado; no ejecutes escaneos activos contra recursos compartidos o remotos. Ambos empiezan sin esperar una integración local de nueve componentes. Reporta SHA probado, función, `FUNCIONA`/`FALLA`/`NO PROBADO` y pasos de reproducción cuando haya defecto. Una prueba de transporte, modo mock o piloto local no representa autenticación G7, homologación externa ni certificación Azure.

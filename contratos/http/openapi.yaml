@@ -350,6 +350,11 @@ paths:
         in: query
         schema:
           $ref: '#/components/schemas/EstadoProducto'
+      - name: tieneVariantes
+        in: query
+        description: Filtro opcional por modelo de venta (true = con variantes, false = simple).
+        schema:
+          type: boolean
       - name: tipoProductoIdsIncluidos
         in: query
         style: form
@@ -6046,6 +6051,111 @@ paths:
         '503':
         - SERVICIO_NO_DISPONIBLE
       x-route-basis: existing-contract
+  /productos/imagenes:
+    post:
+      tags:
+      - Productos
+      operationId: subirImagenProducto
+      summary: Subir imagen administrada de producto o variante
+      description: >-
+        Requiere userBearer con rol GESTOR_COMERCIAL. Valida firma binaria real, dimensiones seguras
+        y tamaño máximo (5 MiB) para PNG, JPEG o WebP. Almacena en el bucket público catalog-products
+        de Supabase Storage (o storage aislado en pruebas) y devuelve un recibo PENDIENTE con su URL
+        HTTPS pública estable para vincularlo al producto o variante.
+      x-status: implemented-candidate
+      x-required-role: GESTOR_COMERCIAL
+      x-source-spec:
+      - SPEC-003
+      - SPEC-004
+      x-route-basis: derived-from-capability
+      security:
+      - userBearer: []
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[A-Za-z0-9._:-]+$
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                archivo:
+                  type: string
+                  format: binary
+              required:
+              - archivo
+      responses:
+        '201':
+          description: Imagen validada y almacenada en estado pendiente de asociación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImagenProductoSubida'
+        '400':
+          description: Solicitud o archivo multipart inválido
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Token inválido o ausente
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Rol o scope insuficiente
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '413':
+          description: Archivo excede el límite de 5 MiB
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '415':
+          description: Tipo de archivo no soportado
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Imagen corrupta, dimensiones inválidas o firma binaria incompatible
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '500':
+          description: Error interno
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Almacenamiento de imágenes no disponible
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-error-codes:
+        '400': [VALIDACION, ARCHIVO_INVALIDO]
+        '401': [TOKEN_INVALIDO]
+        '403': [SCOPE_INSUFICIENTE]
+        '413': [ARCHIVO_EXCEDE_LIMITE]
+        '415': [TIPO_ARCHIVO_NO_SOPORTADO]
+        '422': [IMAGEN_INVALIDA]
+        '500': [ERROR_INTERNO]
+        '503': [SERVICIO_NO_DISPONIBLE]
   /productos/{productoId}/activar:
     post:
       tags:
@@ -8974,6 +9084,101 @@ paths:
         '500': *id240
         '503': *id241
         '404': *id242
+  /combos/{comboId}/reactivar:
+    post:
+      tags:
+      - Combos
+      operationId: reactivarCombo
+      summary: Reactivar combo desactivado
+      description: >-
+        Requiere userBearer con rol GESTOR_COMERCIAL. Transiciona un combo INACTIVO a ACTIVO
+        verificando la versión del agregado (si se informa) y que todos los SKUs componentes existan
+        y permanezcan activos en Catálogo, sin exigir stock positivo. Idempotente cuando ya está ACTIVO.
+      x-status: implemented-candidate
+      x-required-role: GESTOR_COMERCIAL
+      x-source-spec:
+      - SPEC-002
+      x-route-basis: derived-from-capability
+      security:
+      - userBearer: []
+      parameters:
+      - $ref: '#/components/parameters/ComboId'
+      - *id020
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                version:
+                  type: integer
+                  minimum: 0
+              additionalProperties: false
+      responses:
+        '200':
+          description: Combo reactivado o ya activo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Combo'
+        '400':
+          description: Solicitud inválida
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Conflicto de versión
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Componentes inactivos o no elegibles
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '500':
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-error-codes:
+        '400': [VALIDACION]
+        '401': [TOKEN_INVALIDO]
+        '403': [SCOPE_INSUFICIENTE]
+        '404': [COMBO_NO_ENCONTRADO]
+        '409': [VERSION_CONFLICT]
+        '422': [COMBO_COMPONENTES_INSUFICIENTES, SKU_INACTIVO]
+        '500': [ERROR_INTERNO]
+        '503': [SERVICIO_NO_DISPONIBLE]
   /combos/{comboId}/disponibilidad:
     get:
       tags:
@@ -12290,6 +12495,7 @@ paths:
                       type: string
                       enum: &id376
                       - VALOR_NUMERICO_INVALIDO
+                      - VALOR_LISTA_LIMITE_EXCEDIDO
                   required:
                   - status
                   - code
@@ -16412,8 +16618,10 @@ paths:
       - Precios
       operationId: prevalidarImportacionPrecios
       summary: Previsualizar/prevalidar archivo de precios
-      description: Fuera del gate funcional H4. No anunciar como implementada ni aceptar solicitud con 200 hasta
-        contar con formato y worker específicos. La carga multidominio H4 usa Bulk v2 (SPEC-001).
+      description: >-
+        Prevalida un archivo CSV UTF-8 de precios (límite 1 MiB) con las 8 columnas canónicas:
+        sku,channelId,priceVersion,precioRegular,accionPrecioOferta,precioOferta,moneda,motivoCambio.
+        La carga multidominio sigue usando Bulk v2 (SPEC-001).
       x-status: excluded-h4
       x-source-spec:
       - SPEC-013
@@ -16594,9 +16802,9 @@ paths:
       x-auth-validation: introspection
       summary: Crear importación asíncrona de precios
       description: >-
-        Admite un lote de Pricing de forma asíncrona. HTTP 202 acredita la admisión persistida.
+        Admite un lote de Pricing de forma asíncrona (CSV UTF-8 máx. 1 MiB, 8 columnas canónicas). HTTP 202 acredita la admisión persistida.
         El mismo actor y la misma clave con idénticos bytes de archivo y política reciben la misma referencia de lote.
-        Un cambio de archivo o política para esa clave produce 409. La operación quedó fuera del gate H4.
+        Un cambio de archivo o política para esa clave produce 409.
       x-status: excluded-h4
       x-source-spec:
       - SPEC-013
@@ -17900,6 +18108,16 @@ paths:
         required: true
         schema:
           $ref: '#/components/schemas/FormatoArchivo'
+      - name: tipo
+        in: query
+        required: false
+        description: Selecciona plantilla vacía (solo encabezados v2) o ejemplo de alta (encabezados + fila ilustrativa para entorno de pruebas).
+        schema:
+          type: string
+          enum:
+          - vacia
+          - ejemplo
+          default: vacia
       - *id020
       responses:
         '200':
@@ -23554,6 +23772,22 @@ components:
           items:
             type: string
             format: uri
+        images_metadata:
+          type: array
+          description: Metadatos autoritativos de verificación administrada por G6 para cada imagen.
+          items:
+            $ref: '#/components/schemas/ImagenVerificacionMetadata'
+        image_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        image_verified:
+          type: boolean
+          description: Evidencia autoritativa estricta de asociación administrada verificada para la variante.
+        imageVerified:
+          type: boolean
+          description: Alias informativo de compatibilidad. Indica si la imagen vigente proviene de una carga administrada verificada por G6.
         physical_profile:
           oneOf:
           - $ref: '#/components/schemas/DatosFisicosSku'
@@ -23597,6 +23831,11 @@ components:
           items:
             type: string
             format: uri
+        images_metadata:
+          type: array
+          description: Metadatos autoritativos de verificación administrada por G6 para cada imagen.
+          items:
+            $ref: '#/components/schemas/ImagenVerificacionMetadata'
         attributes:
           type: array
           items:
@@ -24432,6 +24671,7 @@ components:
       - CODIGO_BARRAS_NO_ENCONTRADO
       - RATE_LIMIT_EXCEDIDO
       - PREPARACION_NO_REINTENTABLE
+      - TIPO_ARCHIVO_NO_SOPORTADO
     CodigoRechazoCupon:
       type: string
       description: Motivo estable de no aplicabilidad del cupón. No implica por sí mismo error HTTP.
@@ -24577,17 +24817,78 @@ components:
       - BORRADOR
       - ACTIVA
       - INACTIVA
+    ImagenProductoSubida:
+      type: object
+      properties:
+        imageId:
+          type: string
+          format: uuid
+        objectPath:
+          type: string
+        url:
+          type: string
+          format: uri
+        mimeType:
+          type: string
+          enum:
+          - image/jpeg
+          - image/png
+          - image/webp
+        sizeBytes:
+          type: integer
+          minimum: 1
+          maximum: 5242880
+        status:
+          type: string
+          enum:
+          - PENDIENTE
+          - ASOCIADA
+        verified:
+          type: boolean
+      additionalProperties: true
+      required:
+      - imageId
+      - objectPath
+      - url
+      - mimeType
+      - sizeBytes
+      - status
+      - verified
+    ImagenVerificacionMetadata:
+      type: object
+      properties:
+        url:
+          type: string
+          format: uri
+        image_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        verified:
+          type: boolean
+      required:
+      - url
+      - image_id
+      - verified
+      additionalProperties: true
     ImagenRef:
       type: object
       properties:
+        imageId:
+          type: string
+          format: uuid
         url:
           type: string
           format: uri
         principal:
           type: boolean
       additionalProperties: true
-      required:
-      - url
+      anyOf:
+      - required:
+        - imageId
+      - required:
+        - url
     PerfilFisicoInput:
       type: object
       properties:
@@ -24746,6 +25047,10 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Atributo'
+        imageId:
+          type: string
+          format: uuid
+          description: Identificador de imagen administrada subida previamente vía POST /productos/imagenes.
         imagenUrl:
           type: string
           format: uri
@@ -24757,7 +25062,11 @@ components:
       required:
       - sku
       - atributosIdentificadores
-      - imagenUrl
+      anyOf:
+      - required:
+        - imageId
+      - required:
+        - imagenUrl
     VarianteUpdateRequest:
       type: object
       properties:
@@ -24765,6 +25074,9 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Atributo'
+        imageId:
+          type: string
+          format: uuid
         imagenUrl:
           type: string
           format: uri
@@ -25460,6 +25772,14 @@ components:
           oneOf:
           - type: string
           - type: 'null'
+        valores:
+          type: array
+          description: Valores iniciales opcionales cuando tipo es LISTA; se crean atómicamente en una sola transacción.
+          minItems: 1
+          maxItems: 50
+          items:
+            type: string
+            minLength: 1
       additionalProperties: true
       required:
       - nombre
@@ -26214,6 +26534,13 @@ components:
                 posicion:
                   type: integer
                   minimum: 0
+                imageId:
+                  type:
+                  - string
+                  - 'null'
+                  format: uuid
+                verified:
+                  type: boolean
           atributos:
             type: array
             items:
@@ -26455,6 +26782,12 @@ components:
           - type: string
             format: date-time
           - type: 'null'
+        alcance:
+          $ref: '#/components/schemas/AlcanceExportacionProductos'
+        filtros:
+          oneOf:
+          - $ref: '#/components/schemas/FiltrosExportacionProductos'
+          - type: 'null'
       additionalProperties: true
       required:
       - export_id
@@ -26666,11 +26999,46 @@ components:
           const: 2
       required: [batch_id, correlation_id, status, template_version]
       additionalProperties: false
+    AlcanceExportacionProductos:
+      type: string
+      enum:
+      - RESULTADOS_FILTRADOS
+      - CATALOGO_COMPLETO_AUTORIZADO
+      description: RESULTADOS_FILTRADOS exporta todas las coincidencias de los filtros enviados; CATALOGO_COMPLETO_AUTORIZADO exporta el catálogo administrativo completo autorizado.
+    FiltrosExportacionProductos:
+      type: object
+      properties:
+        q:
+          type: string
+          maxLength: 200
+        estado:
+          $ref: '#/components/schemas/EstadoProducto'
+        tieneVariantes:
+          type: boolean
+        categoriaId:
+          type: string
+        marcaId:
+          type: string
+        tipoProductoIdsIncluidos:
+          type: array
+          maxItems: 100
+          items:
+            type: string
+        tipoProductoIdsExcluidos:
+          type: array
+          maxItems: 100
+          items:
+            type: string
+      additionalProperties: false
     CrearExportacionProductosRequest:
       type: object
       properties:
         formato:
           $ref: '#/components/schemas/FormatoArchivo'
+        alcance:
+          $ref: '#/components/schemas/AlcanceExportacionProductos'
+        filtros:
+          $ref: '#/components/schemas/FiltrosExportacionProductos'
       additionalProperties: true
       required:
       - formato
@@ -27628,6 +27996,11 @@ components:
           items:
             type: string
             format: uri
+        images_metadata:
+          type: array
+          description: Metadatos autoritativos de verificación administrada por G6 para cada imagen.
+          items:
+            $ref: '#/components/schemas/ImagenVerificacionMetadata'
       required:
       - variant_id
       - sku
@@ -27661,6 +28034,11 @@ components:
           items:
             type: string
             format: uri
+        images_metadata:
+          type: array
+          description: Metadatos autoritativos de verificación administrada por G6 para cada imagen.
+          items:
+            $ref: '#/components/schemas/ImagenVerificacionMetadata'
         attributes:
           type: array
           items:
