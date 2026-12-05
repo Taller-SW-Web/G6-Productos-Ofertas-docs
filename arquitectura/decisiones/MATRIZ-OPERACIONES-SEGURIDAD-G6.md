@@ -190,5 +190,7 @@ La tabla histórica anterior refleja el corte/HEAD que declara su introducción;
 | `obtenerContextosSkuLote` | JWT técnico `serviceBearer` | `modulo-productos`, `aud=api-productos`, `catalogo:leer` | Excluida; únicamente conexión privada | Grant/issuer real pendientes de evidencia del owner G7 |
 | `listarAuditoriaPreciosAdministracion` / `obtenerAuditoriaPrecioAdministracion` | JWT humano `userBearer` | rol `GESTOR_COMERCIAL` | Ruta administrativa con autorización | Token productivo/grant de rol no verificados |
 | `crearComboAdministracion` | JWT humano `userBearer` | rol `GESTOR_COMERCIAL` | Ruta administrativa con autorización e idempotency key | Token productivo/grant de rol no verificados |
+| `subirImagenProducto` | JWT humano `userBearer` | rol `GESTOR_COMERCIAL` | Ruta administrativa multipart (máx. 5 MiB, PNG/JPEG/WebP); nunca anónima | Token productivo/grant de rol y bucket `catalog-products` pendientes de verificación en runtime desplegado |
+| `reactivarCombo` | JWT humano `userBearer` | rol `GESTOR_COMERCIAL` | Ruta administrativa de reactivación; nunca anónima | Token productivo/grant de rol no verificados |
 
 La identidad humana no usa `client_credentials`; el navegador nunca recibe el secreto de `modulo-productos`. El estado `pending-security-registration` es documental y no prueba por sí solo ausencia de un grant existente.
