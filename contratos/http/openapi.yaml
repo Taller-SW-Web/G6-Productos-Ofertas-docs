@@ -350,11 +350,6 @@ paths:
         in: query
         schema:
           $ref: '#/components/schemas/EstadoProducto'
-      - name: tieneVariantes
-        in: query
-        description: Filtro opcional por modelo de venta (true = con variantes, false = simple).
-        schema:
-          type: boolean
       - name: tipoProductoIdsIncluidos
         in: query
         style: form
