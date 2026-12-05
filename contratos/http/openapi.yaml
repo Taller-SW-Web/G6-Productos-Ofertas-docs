@@ -6112,6 +6112,12 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Problem'
+        '409':
+          description: Conflicto de idempotencia o clave previamente expirada/eliminada
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
         '413':
           description: Archivo excede el límite de 5 MiB
           content:
@@ -6146,6 +6152,7 @@ paths:
         '400': [VALIDACION, ARCHIVO_INVALIDO]
         '401': [TOKEN_INVALIDO]
         '403': [SCOPE_INSUFICIENTE]
+        '409': [IDEMPOTENCY_CONFLICT]
         '413': [ARCHIVO_EXCEDE_LIMITE]
         '415': [TIPO_ARCHIVO_NO_SOPORTADO]
         '422': [IMAGEN_INVALIDA]
