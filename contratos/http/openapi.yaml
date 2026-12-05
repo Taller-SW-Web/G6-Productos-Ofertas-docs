@@ -16612,10 +16612,8 @@ paths:
       - Precios
       operationId: prevalidarImportacionPrecios
       summary: Previsualizar/prevalidar archivo de precios
-      description: >-
-        Prevalida un archivo CSV UTF-8 de precios (límite 1 MiB) con las 8 columnas canónicas:
-        sku,channelId,priceVersion,precioRegular,accionPrecioOferta,precioOferta,moneda,motivoCambio.
-        La carga multidominio sigue usando Bulk v2 (SPEC-001).
+      description: Fuera del gate funcional H4. No anunciar como implementada ni aceptar solicitud con 200 hasta
+        contar con formato y worker específicos. La carga multidominio H4 usa Bulk v2 (SPEC-001).
       x-status: excluded-h4
       x-source-spec:
       - SPEC-013
@@ -16796,9 +16794,9 @@ paths:
       x-auth-validation: introspection
       summary: Crear importación asíncrona de precios
       description: >-
-        Admite un lote de Pricing de forma asíncrona (CSV UTF-8 máx. 1 MiB, 8 columnas canónicas). HTTP 202 acredita la admisión persistida.
+        Admite un lote de Pricing de forma asíncrona. HTTP 202 acredita la admisión persistida.
         El mismo actor y la misma clave con idénticos bytes de archivo y política reciben la misma referencia de lote.
-        Un cambio de archivo o política para esa clave produce 409.
+        Un cambio de archivo o política para esa clave produce 409. La operación quedó fuera del gate H4.
       x-status: excluded-h4
       x-source-spec:
       - SPEC-013
