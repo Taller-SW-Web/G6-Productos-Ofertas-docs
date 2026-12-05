@@ -350,6 +350,11 @@ paths:
         in: query
         schema:
           $ref: '#/components/schemas/EstadoProducto'
+      - name: tieneVariantes
+        in: query
+        description: Filtro opcional por modelo de venta (true = con variantes, false = simple).
+        schema:
+          type: boolean
       - name: tipoProductoIdsIncluidos
         in: query
         style: form
@@ -23767,9 +23772,22 @@ components:
           items:
             type: string
             format: uri
+        images_metadata:
+          type: array
+          description: Metadatos autoritativos de verificación administrada por G6 para cada imagen.
+          items:
+            $ref: '#/components/schemas/ImagenVerificacionMetadata'
+        image_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        image_verified:
+          type: boolean
+          description: Evidencia autoritativa estricta de asociación administrada verificada para la variante.
         imageVerified:
           type: boolean
-          description: Indica si la imagen vigente de la variante proviene de una carga administrada verificada por G6.
+          description: Alias informativo de compatibilidad. Indica si la imagen vigente proviene de una carga administrada verificada por G6.
         physical_profile:
           oneOf:
           - $ref: '#/components/schemas/DatosFisicosSku'
@@ -23813,6 +23831,11 @@ components:
           items:
             type: string
             format: uri
+        images_metadata:
+          type: array
+          description: Metadatos autoritativos de verificación administrada por G6 para cada imagen.
+          items:
+            $ref: '#/components/schemas/ImagenVerificacionMetadata'
         attributes:
           type: array
           items:
@@ -24831,6 +24854,24 @@ components:
       - sizeBytes
       - status
       - verified
+    ImagenVerificacionMetadata:
+      type: object
+      properties:
+        url:
+          type: string
+          format: uri
+        image_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        verified:
+          type: boolean
+      required:
+      - url
+      - image_id
+      - verified
+      additionalProperties: true
     ImagenRef:
       type: object
       properties:
@@ -26972,6 +27013,8 @@ components:
           maxLength: 200
         estado:
           $ref: '#/components/schemas/EstadoProducto'
+        tieneVariantes:
+          type: boolean
         categoriaId:
           type: string
         marcaId:
@@ -27953,6 +27996,11 @@ components:
           items:
             type: string
             format: uri
+        images_metadata:
+          type: array
+          description: Metadatos autoritativos de verificación administrada por G6 para cada imagen.
+          items:
+            $ref: '#/components/schemas/ImagenVerificacionMetadata'
       required:
       - variant_id
       - sku
@@ -27986,6 +28034,11 @@ components:
           items:
             type: string
             format: uri
+        images_metadata:
+          type: array
+          description: Metadatos autoritativos de verificación administrada por G6 para cada imagen.
+          items:
+            $ref: '#/components/schemas/ImagenVerificacionMetadata'
         attributes:
           type: array
           items:
