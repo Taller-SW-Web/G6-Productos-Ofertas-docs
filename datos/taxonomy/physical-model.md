@@ -161,6 +161,8 @@ Constraints: nombre no vacio, `nivel IN (1,2)`, orden no negativo, version no ne
 
 Trigger: `trg_categories_parent_rules` valida padre activo, padre nivel 1, ausencia de ciclos reales y evita desactivar padres con hijos activos.
 
+Nota de compatibilidad G6-15 (UI vs DB): La interfaz administrativa muestra los niveles en base cero (`Nivel 0` raíz, `Nivel 1` subcategoría y `Nivel 2` como límite máximo bloqueado), mientras que la base de datos persiste `nivel IN (1,2)` (`1` raíz, `2` hija) y bloquea un tercer nivel (`PROFUNDIDAD_CATEGORIA_EXCEDIDA`) hasta una eventual migración posterior de ampliación de profundidad.
+
 ### 8.3. `brands`
 
 Columnas principales: `nombre`, `nombre_normalizado`, `descripcion`, `logo_url`, `pais_origen_iso`, `estado`, `taxonomy_version`, timestamps.

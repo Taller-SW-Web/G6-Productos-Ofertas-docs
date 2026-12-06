@@ -16619,9 +16619,9 @@ paths:
       - Precios
       operationId: prevalidarImportacionPrecios
       summary: Previsualizar/prevalidar archivo de precios
-      description: Fuera del gate funcional H4. No anunciar como implementada ni aceptar solicitud con 200 hasta
-        contar con formato y worker específicos. La carga multidominio H4 usa Bulk v2 (SPEC-001).
-      x-status: excluded-h4
+      description: Prevalidación síncrona de archivo CSV/XLSX de importación masiva de precios (H6).
+        Puede responder HTTP 200 con el resumen de filas válidas, advertencias y errores sin persistir cambios.
+      x-status: implemented-candidate
       x-source-spec:
       - SPEC-013
       x-route-basis: derived-from-capability
@@ -18094,7 +18094,7 @@ paths:
       tags:
       - Carga masiva
       operationId: descargarPlantillaProductos
-      summary: Descargar plantilla vacía v2
+      summary: Descargar plantilla v2 (vacía o ilustrativa)
       x-status: provisional-internal
       x-source-spec:
       - SPEC-001
@@ -18107,6 +18107,16 @@ paths:
         required: true
         schema:
           $ref: '#/components/schemas/FormatoArchivo'
+      - name: tipo
+        in: query
+        required: false
+        description: Tipo de plantilla a generar (`vacia` por defecto; `ejemplo` incluye fila ilustrativa).
+        schema:
+          type: string
+          enum:
+          - vacia
+          - ejemplo
+          default: vacia
       - *id020
       responses:
         '200':
