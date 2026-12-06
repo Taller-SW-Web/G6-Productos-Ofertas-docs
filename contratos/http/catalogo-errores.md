@@ -48,6 +48,7 @@ Los consumidores deben ramificar por `Problem.code`, nunca por `title` o `detail
 | `SKU_INVALIDO` | SKU inválido. En `consultarDatosFisicos`, SKU base de producto con variantes tiene identidad de catálogo pero no es unidad física: rechaza el lote completo y exige `details.skusAfectados` no vacío, único, literal y en orden de solicitud, con todos y únicamente los SKU base no físicos afectados. Los errores estructurales ordinarios no requieren este detalle. Precede a `DATOS_FISICOS_INCOMPLETOS` en lotes mixtos. |
 | `ATRIBUTO_IDENTIFICADOR_INVALIDO` | Atributo identificador inválido. |
 | `IMAGEN_INVALIDA` | Imagen inválida. |
+| `TIPO_ARCHIVO_NO_SOPORTADO` | El tipo MIME o formato del archivo enviado no está soportado por la operación (HTTP 415). |
 | `SKU_NO_ENCONTRADO` | SKU no encontrado. |
 | `UBICACION_NO_ENCONTRADA` | Ubicación no encontrada. |
 | `CANTIDAD_INVALIDA` | Cantidad inválida. |
