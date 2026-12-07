@@ -183,11 +183,11 @@ Triggers: `trg_characteristics_prevent_type_change` impide cambiar `tipo`.
 
 ### 8.5. `characteristic_values`
 
-Columnas principales: `caracteristica_id`, `nombre`, `estado`, `taxonomy_version`, timestamps.
+Columnas principales: `caracteristica_id`, `nombre`, `posicion` (`integer NOT NULL DEFAULT 0`, añadida en la migración aditiva `apps/taxonomy-svc/migrations/0008_characteristic_values_position.sql` para preservar el orden de creación y consulta de valores `LISTA`), `estado`, `taxonomy_version`, timestamps.
 
 FK interna: `fk_characteristic_values_caracteristica`.
 
-Claves: `pk_characteristic_values`, `uq_characteristic_values_nombre(caracteristica_id, nombre)`.
+Claves e índices: `pk_characteristic_values`, `uq_characteristic_values_nombre(caracteristica_id, nombre)`, `ix_characteristic_values_caracteristica_posicion(caracteristica_id, posicion, nombre, id)`.
 
 Trigger: `trg_characteristic_values_rules` bloquea valores sobre caracteristicas no LISTA y serializa por caracteristica con `FOR UPDATE` antes de contar los 50 activos.
 

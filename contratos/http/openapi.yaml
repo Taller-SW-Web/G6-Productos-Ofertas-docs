@@ -16619,7 +16619,7 @@ paths:
       - Precios
       operationId: prevalidarImportacionPrecios
       summary: Previsualizar/prevalidar archivo de precios
-      description: Prevalidación síncrona de archivo CSV/XLSX de importación masiva de precios (H6).
+      description: Prevalidación síncrona de archivo CSV UTF-8 de ocho columnas para importación masiva de precios (H6).
         Puede responder HTTP 200 con el resumen de filas válidas, advertencias y errores sin persistir cambios.
       x-status: implemented-candidate
       x-source-spec:
