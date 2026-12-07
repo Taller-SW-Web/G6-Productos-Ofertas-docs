@@ -8,7 +8,7 @@
 
 1. **Carga binaria controlada por G6 (`POST /api/v1/productos/imagenes`):**
    - Solo gestores autenticados (`userBearer`, rol `GESTOR_COMERCIAL`) pueden subir imágenes mediante `multipart/form-data` (campo `archivo`).
-   - `catalog-svc` valida tamaño máximo (**5 MiB** -> `413`), tipo MIME permitido (`image/jpeg`, `image/png`, `image/webp` -> `415` si otro), firma binaria real y dimensiones decodificables seguras (`422` si corrupta/disfrazada).
+   - `catalog-svc` valida tamaño máximo (**5 MiB** -> `413`), tipo MIME permitido (`image/jpeg`, `image/png`, `image/webp` -> `415` si otro), firma binaria real y decodificación completa de PNG, JPEG y WebP con límites seguros de memoria, dimensiones (`<= 8192`) y píxeles (`<= 40 MP`, `422 IMAGEN_INVALIDA` si el flujo está truncado, corrupto o disfrazado).
    - El nombre del objeto se genera en el servidor con UUID (`products/<actorHash>/<uuid>.<ext>`), sin confiar en el nombre original ni ejecutar descargas desde URLs externas.
 
 2. **Almacenamiento y consistencia:**
