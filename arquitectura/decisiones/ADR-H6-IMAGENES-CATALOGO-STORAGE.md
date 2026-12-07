@@ -21,6 +21,8 @@
 3. **Compatibilidad con consumidores externos y datos históricos:**
    - Los endpoints de lectura para G1–G5 (`GET /productos`, `GET /productos/{productoId}`, `GET /productos/por-slug/{slug}`) continúan exponiendo `images: string[]` con URLs HTTPS estables.
    - Las referencias históricas válidas ya persistidas pueden conservarse legibles al editar borradores sin reemplazarlas, mientras `images_metadata` y `image_verified` exponen evidencia booleana autoritativa y estricta. El checklist UI y la activación en servidor exigen evidencia explícita verificada (`verified === true` vía fila `ASOCIADA`), sin admitir URLs arbitrarias por `isUri()`.
+   - Antes de activar o reactivar, Catalog toma una instantánea de las referencias `ASOCIADA` en una transacción breve y verifica la existencia de sus objetos fuera de la transacción de mutación. La mutación vuelve a validar asociación, ámbito y URL; una referencia nueva no presente en la instantánea no acredita disponibilidad. Archivo ausente o almacenamiento no verificable impiden la activación. La comprobación se limita a objetos administrados, sin obtener URLs externas. El adaptador remoto consulta `HEAD /storage/v1/object/{bucket}/{path}` autenticado, en lugar de basarse en la URL pública cacheada; la comprobación remota sigue `PENDIENTE_AUTORIZACION`.
+   - La verificación acredita disponibilidad en el instante consultado, no una garantía permanente: una eliminación externa posterior puede romper una referencia. No se mantiene una transacción PostgreSQL abierta durante las llamadas a Storage.
    - La plantilla Bulk v2 mantiene la columna `imagen_url`; para nuevas altas masivas debe referenciar URLs previamente administradas por G6.
 
 4. **Mantenimiento operativo de imágenes huérfanas:**
