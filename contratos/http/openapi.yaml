@@ -23783,10 +23783,13 @@ components:
           format: uuid
         image_verified:
           type: boolean
-          description: Evidencia autoritativa estricta de asociación administrada verificada para la variante.
+          description: >-
+            En la lectura administrativa, true requiere una asociación administrada de la imagen con la variante
+            y disponibilidad física comprobada en el instante de consulta. Una imagen ausente o cuya disponibilidad
+            no pueda comprobarse no se considera verificada. La comprobación no garantiza disponibilidad posterior.
         imageVerified:
           type: boolean
-          description: Alias informativo de compatibilidad. Indica si la imagen vigente proviene de una carga administrada verificada por G6.
+          description: Alias de compatibilidad de image_verified con la misma semántica en la lectura administrativa.
         physical_profile:
           oneOf:
           - $ref: '#/components/schemas/DatosFisicosSku'
@@ -24866,6 +24869,10 @@ components:
           format: uuid
         verified:
           type: boolean
+          description: >-
+            En la lectura administrativa, true requiere asociación administrada con el producto o variante
+            y disponibilidad física del objeto comprobada en el instante de consulta. Si el objeto está ausente
+            o la comprobación no es concluyente, la imagen no se considera verificada.
       required:
       - url
       - image_id
