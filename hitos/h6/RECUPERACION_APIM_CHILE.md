@@ -37,9 +37,26 @@ La validación focalizada pasó 38 pruebas Python/ARM, cinco pruebas Node y la c
 
 Marco autorizó expresamente mediante mensaje del 8 de diciembre de 2026 <code>GET /api/v1/precios/administracion/productos/{productoId}</code> y <code>GET /api/v1/precios/administracion/skus/{sku}</code>. Ambas conservan <code>userBearer</code>, <code>GESTOR_COMERCIAL</code>, selección de canal y vigencia nullable. Docs #172 aplica el diff acotado de Docs #153. Backend #363 obtiene las dos operaciones del registro actual y conserva la autorización del Gateway. Los PRs originales quedan abiertos para la coordinación de sus responsables.
 
+## Límites provisionales aprobados para H6
+
+Marco aprobó estos valores por mensaje como configuración nueva para H6, sujetos a comprobar compatibilidad con el tráfico real de los consumidores. APIM aplica contadores por operación e identidad JWT validada. La concurrencia cero deja ese control desactivado en el perfil correspondiente.
+
+| Perfil | Solicitudes por 60 segundos | Cuota por hora | Concurrencia |
+| --- | ---: | ---: | ---: |
+| <code>commercial_read</code> | 120 | 3600 | 0 |
+| <code>admin_read</code> | 60 | 1200 | 0 |
+| <code>business_write</code> | 30 | 600 | 0 |
+| <code>multipart_import</code> | 6 | 60 | 2 |
+| <code>expensive_export</code> | 10 | 100 | 2 |
+| <code>g5_protected</code> | 60 | 1200 | 3 |
+
+Los límites se aplican al APIM G6. La comparación con el tráfico y los ensayos de tasa preceden a la promoción. El verificador contrasta los resultados con las solicitudes, respuestas, decisiones JWT y dependencias de Azure Monitor. El ensayo de reversión emplea una API aislada sin operaciones comerciales.
+
+Las identidades aún sin evidencia de homologación se gestionan en la [matriz para Poma](evidencias/apim/DEPENDENCIAS_G7_POMA.md).
+
 ## Publicación y reversión
 
-1. Exportar el estado de APIM antes de la mutación, incluidas APIs, revisiones, políticas y diagnóstico. Tomar el SHA, el digest y las banderas de la revisión ACA activa. El [respaldo histórico](../../docs/AZURE_APIM_CHILE_RESTORE_2026-11-29.md) documenta el archivo privado. Desde este host el firewall impidió su lectura. El estado actual de ARM constituye la primera referencia para el rollback de esta intervención.
+1. Exportar el estado de APIM antes de la mutación, incluidas APIs, revisiones, políticas y diagnóstico. Tomar el SHA, el digest y las banderas de la revisión ACA activa. El [respaldo histórico](../../docs/AZURE_APIM_CHILE_RESTORE_2026-11-29.md) documenta el archivo privado. Desde este host el firewall impidió su lectura. El respaldo sanitizado del estado ARM actual es la referencia de reversión. La aprobación para H6 permite continuar con el catálogo vigente y los límites provisionales.
 2. Preparar el conjunto efectivo con las políticas de identidad y los perfiles de tasa aprobados en una revisión con acceso de prueba restringido. Antes de importar las operaciones, comprobar que la revisión queda protegida aunque alguien conozca su URL específica. Confirmar que APIM apunta a la base del Gateway con un solo prefijo <code>/api/v1</code>.
 3. Comparar la revisión resultante con la matriz y ejecutar las pruebas autenticadas de consumidor, JWT, roles, scopes, cliente, CORS, correlación, 429, multipart, exportaciones y trazas. Las pruebas positivas con mutaciones pertenecen a un entorno de pruebas autorizado o a datos de homologación preparados para ese fin.
 4. Promover el conjunto completo a la ruta oficial una vez superados los controles y verificar de nuevo las respuestas de APIM y del Gateway directo. Guardar el identificador de la revisión, el conjunto de operaciones y las correlaciones sanitizadas. La transición de los consumidores y Vercel pertenece a sus respectivos responsables.
