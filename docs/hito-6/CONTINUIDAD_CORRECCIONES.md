@@ -1,3 +1,21 @@
+# Reauditoría final de código — R2 (2026-12-10)
+
+Alcance autorizado: mismos PR Backend #364, Frontend #127 y Docs #173, rama `correcciones-posteriores`, todos Draft y sin merge. Backend y contratos son aprobables a nivel de código según la revisión recibida; no se necesita nueva migración SQL ni acceso Azure para este cierre.
+
+| Hallazgo R2 | Corrección / evidencia | Estado de código |
+|---|---|---|
+| P1-01 Distribución móvil | Scroll horizontal nativo contenido, tabla mínima 840px, ubicación y estados con ancho legible; conserva las seis columnas y todas las filas. Región enfocada por teclado e indicación móvil. Pruebas 390/1440 verifican ausencia de overflow del documento, ancho de ubicación y desplazamiento hasta estados. | Implementado y probado localmente |
+| P1-02 Cierre de avisos | `dismissBehavior`: informativos/éxitos desaparecen por completo; errores/advertencias conservan resumen y recuperación. Se marcan explícitamente también avisos informativos de operación pendiente, datos antiguos y lectura requerida. Cerrar no ejecuta onClose de dominio, no borra marcas ni desbloquea POST. | 6 pruebas unitarias y regresión de incertidumbre |
+| P2-01 Diálogos | Capturas esperan animaciones finitas, confirman opacidad 1 y usan animations: disabled. Reactivación y baja comprobadas a 390/1440: fondo opaco, sin modificar el modal. | Capturas regeneradas e inspeccionadas |
+
+Evidencias en Docs `docs/hito-6/EVIDENCIA_VISUAL.md`. Pruebas focalizadas de interfaz: 19 PASS. Tipos, lint, CI integral y HEAD definitivos se registran en los mismos PR; no se introduce un SHA autorreferente en este archivo. El cierre de código queda sujeto al dictamen final del auditor.
+
+## Certificación operativa separada
+
+Por instrucción expresa de la reauditoría, Azure, pruebas reales G7 y Storage productivo no bloquean este cierre de correcciones de código. Axel diagnosticará cola, DLQ, permisos y revisiones de los dos lotes históricos; no se modifican ni reenvían. El solicitante coordina bucket `price-audit-exports` y configuración Supabase. Axel realizará despliegue Azure/Vercel y rollback después de la revisión y los controles aplicables. No se certifica importación masiva ni PDF productivos por pruebas simuladas.
+
+## Registro anterior R1 (contexto histórico)
+
 
 > Actualización de reauditoría 2026-12-10: ver [respuesta consolidada en Docs #173](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-docs/blob/correcciones-posteriores/docs/hito-6/REAUDITORIA_CORRECCIONES.md). Gateway preserva el rechazo tipado y se incluye obligatoriamente en release. Supabase real aislado pasó CSV/PDF con sb_secret y service_role JWT (4 casos), PostgreSQL 17, privacidad, permisos y reinicio Nest; esto no certifica ACA/producción. CI integral se solicita por workflow_dispatch manteniendo Draft, por instrucción expresa del auditor. P0-02 sigue BLOQUEADO: Gabriel confirmó que no hay acceso Azure. Caso original del tester PDF pendiente; recuperación asistida y regresión de marcas antiguas disponibles. No se tocaron lotes históricos ni producción.
 
@@ -9,7 +27,7 @@
 
 Fecha: 2026-12-10. Rama de los tres repositorios: `correcciones-posteriores`.
 Agente: Codex; encargo de Gabriel Poma, sin Issue independiente.
-Estado global: **EN REVISIÓN / PENDIENTE DE VALIDACIÓN OPERATIVA**.
+Estado de R1 histórico: **EN REVISIÓN / PENDIENTE DE VALIDACIÓN OPERATIVA**. La separación vigente entre código y operaciones está en R2, arriba.
 
 Los HEAD y enlaces definitivos se registran en los PR integrales (no se introduce un SHA autorreferente en este archivo). Un PR por repositorio, sin merge ni deploy en esta sesión.
 

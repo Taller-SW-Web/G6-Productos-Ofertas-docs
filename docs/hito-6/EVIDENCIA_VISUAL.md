@@ -27,3 +27,22 @@ Fuente reproducible: `tests/h6-reauditoria.spec.ts`, cuatro pruebas PASS. Tema c
 | QA-12: Control de stock | [Ver](evidencias/qa12-control-stock-390.png) | [Ver](evidencias/qa12-control-stock-1440.png) |
 
 QA-04 conserva cierre histórico; no se cambió su almacenamiento. QA-08/09 están en las cuatro capturas anteriores. La captura QA-12 de Inventario tiene 16 filas y por ello no muestra paginación. Las capturas nuevas de Productos usan tamanio=1, muestran el paginador compartido y miden su tamaño mediante aserciones obligatorias; se eliminó la comprobación condicional que podía omitirlo. Tres regresiones focalizadas PASS tras el refuerzo. X-01 también verifica cierre/restauración en la ayuda de Características; el cierre nunca modifica estado, permisos ni protección de idempotencia. Una captura no sustituye las aserciones ni certifica importación o PDF reales en producción.
+
+## Evidencias de reauditoría final R2
+
+Regeneradas desde `tests/h6-reauditoria.spec.ts` en Chromium, tema claro, 390/1440px. El helper espera fuentes y animaciones finitas del diálogo, exige opacity=1 y captura con `animations: 'disabled'`. Inspección visual: reactivación y baja opacas tras la transición, sin modificar el componente modal. Las capturas fullPage muestran el fondo fuera del modal, como corresponde al overlay; no se ve a través de su superficie.
+
+| Hallazgo R2 | Evidencia 390px | Evidencia 1440px |
+|---|---|---|
+| P1-01 Distribución legible, inicio del scroll | [Ver](evidencias/p101-distribucion-390.png) | [Ver](evidencias/p101-distribucion-1440.png) |
+| P1-01 Extremo derecho con disponibilidad y estados | [Ver](evidencias/p101-distribucion-desplazada-390.png) | La tabla completa cabe en la captura anterior |
+| P1-02 Informativo cerrado completamente | [Ver](evidencias/p102-informativo-cerrado-390.png) | [Ver](evidencias/p102-informativo-cerrado-1440.png) |
+| P1-02 Incertidumbre cerrada conserva resumen y bloqueo | [Ver](evidencias/x01-cerrado-con-bloqueo-390.png) | [Ver](evidencias/x01-cerrado-con-bloqueo-1440.png) |
+| P2-01 Reactivación tras transición | [Ver](evidencias/qa02-03-reactivacion-390.png) | [Ver](evidencias/qa02-03-reactivacion-1440.png) |
+| P2-01 Desactivación tras transición | [Ver](evidencias/qa10-confirmacion-baja-390.png) | [Ver](evidencias/qa10-confirmacion-baja-1440.png) |
+
+La tabla conserva seis columnas y cuatro ubicaciones de la fixture. A 390px el scroll se limita a una región de tabla accesible por teclado; la indicación permite descubrir el desplazamiento. A 1440px todos los campos caben. Las pruebas comprueban ancho de ubicación, filas, desplazamiento a la última columna y que el documento no desborde. Las seis pruebas unitarias de cierre cubren info/success, warning/error, recuperación, contenido nuevo y ausencia de callbacks de dominio. La regresión de Auditoría conserva dos marcas de sesión y no envía otro POST al cerrar/restaurar o recuperar por GET.
+
+Las capturas de Catálogo/Inventario/Taxonomía usan mocks; Auditoría usa HTTP interceptado. Son evidencia de interfaz y protección del cliente, sin certificación productiva ni G7. Azure, Storage productivo y lotes históricos quedan para los responsables operativos, fuera del cierre R2 de código.
+
+Código de las capturas R2: Frontend `0728636af93126f0a7d1cdce1e6c0390d9b4297c`; generado con las dos suites H6 (19 PASS) antes del commit, sin cambios de código posteriores.

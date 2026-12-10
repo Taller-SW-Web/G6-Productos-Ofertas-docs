@@ -1,3 +1,11 @@
+# Reauditoría final de código R2 — correcciones de interfaz y evidencias
+
+La revisión más reciente considera Backend y contratos aprobables a nivel de código. Se implementan en Frontend #127 las correcciones R2 P1-01 (distribución móvil), P1-02 (cierre según propósito) y P2-01 (capturas tras transición). Evidencias y registro vigente: [matriz visual](EVIDENCIA_VISUAL.md) y [continuidad R2](CONTINUIDAD_CORRECCIONES.md).
+
+Se solicita el dictamen final de **código** con CI del conjunto sobre HEAD finales; se mantienen los tres PR Draft, sin merge. La certificación operativa de Azure/G7/Supabase se gestiona por separado y no es una condición para terminar las correcciones de código, por instrucción expresa del auditor. No se accede a Azure ni se modifican los lotes antiguos.
+
+## Auditoría R1 preservada como antecedente
+
 # Respuesta a auditoría cruzada H6 — 2026-12-10
 
 Conjunto único: Backend #364, Frontend #127 y Docs #173; rama `correcciones-posteriores`. Se mantienen Draft, sin merge ni despliegue. La auditoría del usuario prevalece sobre propuestas anteriores del plan. No se divide en PR por incidencia.
@@ -17,9 +25,9 @@ El release incluye **api-gateway**, price-audit-svc y Frontend de los HEAD aprob
 
 Axel es el único autorizado para despliegue y rollback productivos después del cierre de revisión y controles operativos. Estas pruebas no certifican producción, cambio de revisión ACA, identidad G7 ni transporte Service Bus real.
 
-## Condiciones para solicitar reauditoría completa
+## Condiciones operativas de R1 (separadas del cierre de código R2)
 
-CI integral satisfactoria sobre HEAD finales, diagnóstico Azure verificable de P0-02 y corrección probada si hay causa de código, comprobación asistida del caso original y evidencias operativas Storage autorizadas. Hasta entonces el dictamen global permanece SOLICITAR CAMBIOS. Se puede revisar el avance de código sin presentarlo como cierre del conjunto.
+CI integral satisfactoria sobre HEAD finales, diagnóstico Azure verificable de P0-02 y corrección probada si hay causa de código, comprobación asistida del caso original y evidencias operativas Storage autorizadas. Estas condiciones siguen pendientes de certificación operativa por sus responsables; por la instrucción R2 no bloquean solicitar el dictamen final de código.
 
 ## Diagnóstico pendiente de P0-02: solo lectura
 
