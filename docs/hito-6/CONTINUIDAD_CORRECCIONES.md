@@ -1,3 +1,6 @@
+
+> Actualización de reauditoría 2026-12-10: ver [respuesta consolidada en Docs #173](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-docs/blob/correcciones-posteriores/docs/hito-6/REAUDITORIA_CORRECCIONES.md). Gateway preserva el rechazo tipado y se incluye obligatoriamente en release. Supabase real aislado pasó CSV/PDF con sb_secret y service_role JWT (4 casos), PostgreSQL 17, privacidad, permisos y reinicio Nest; esto no certifica ACA/producción. CI integral se solicita por workflow_dispatch manteniendo Draft, por instrucción expresa del auditor. P0-02 sigue BLOQUEADO: Gabriel confirmó que no hay acceso Azure. Caso original del tester PDF pendiente; recuperación asistida y regresión de marcas antiguas disponibles. No se tocaron lotes históricos ni producción.
+
 # ESTADO DE CONTINUIDAD — G6 H6
 
 - Backend: [PR #364](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/pull/364), código validado `99f257531b21772de51b8ebd07d31db0ed957671`.
@@ -36,7 +39,7 @@ Los HEAD y enlaces definitivos se registran en los PR integrales (no se introduc
 - Frontend: 56 Playwright existentes (`h6-incidencias`, `price-audit`, `taxonomy-mk010`); 15 nuevas regresiones `h6-correcciones` y repetición focalizada de AUD-H4-02; 118 unitarias de Taxonomía iniciales, test agregado posterior, y dos componentes de conteo. Tipos, lint y build se informan por HEAD en PR.
 - Contratos: `npm --prefix swagger run validate`: OpenAPI 0.7.0-rc.3, 159 operaciones, cero issues. Nuevos campos/código son aditivos, sin alterar versiones técnicas ni AsyncAPI.
 - Los comandos exactos y resultados finales están en la descripción del PR. No sumar ejecuciones repetidas como pruebas distintas.
-- Storage HTTP usa un doble aislado del protocolo, no el servicio Supabase binario. Reiniciar Nest demuestra persistencia fuera del proceso; no sustituye reemplazo de revisión ACA.
+- Evidencia inicial con doble HTTP ampliada por Supabase real local descartable y ambas credenciales de servidor. Reiniciar Nest demuestra persistencia fuera del proceso; no sustituye reemplazo de revisión ACA.
 - El producto fuerza tema claro según DESIGN 1.1.0; las capturas no acreditan un tema oscuro de producto que no existe. Mock UI y G7 de laboratorio no equivalen a producción.
 - CI integral pendiente del HEAD y del flujo de revisión. Los PR permanecen Draft conforme a AGENTS.md; no marcar Ready, fusionar ni desplegar sin revisión/autorización aplicable.
 
@@ -60,7 +63,7 @@ Los HEAD y enlaces definitivos se registran en los PR integrales (no se introduc
 
 ## SIGUIENTE ACCIÓN EXACTA
 
-Revisar el conjunto de PR y sus HEAD/checks. Completar la lectura Azure de `g6.bulk.from.inventory` y registrar causa histórica en este checkpoint sin replays. Con revisión favorable, ejecutar CI integral del HEAD, validar Storage Supabase aislado real y completar QA con G7 antes del release de Axel. Para Supabase/ACA seguir el runbook Backend `docs/hito-6/OPERACION_PRICE_AUDIT_STORAGE.md`.
+Revisar el conjunto de PR y sus HEAD/checks. Completar la lectura Azure de `g6.bulk.from.inventory` y registrar causa histórica en este checkpoint sin replays. Con revisión favorable, ejecutar CI integral del HEAD, completar Storage/G7 en entorno autorizado y verificar caso original antes del release de Axel. Para Supabase/ACA seguir el runbook Backend `docs/hito-6/OPERACION_PRICE_AUDIT_STORAGE.md`.
 
 ## Rollback
 
