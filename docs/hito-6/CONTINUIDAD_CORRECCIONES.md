@@ -1,5 +1,9 @@
 # ESTADO DE CONTINUIDAD — G6 H6
 
+- Backend: [PR #364](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/pull/364), código validado `99f257531b21772de51b8ebd07d31db0ed957671`.
+- Frontend: [PR #127](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend/pull/127), código validado `dd4dc33c885d0f71912310ff1372e92562fe744c`.
+- Docs: [PR #173](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-docs/pull/173), contrato validado `c228876efa1f0f71cef9500df90832c09f6487ff`.
+
 Fecha: 2026-12-10. Rama de los tres repositorios: `correcciones-posteriores`.
 Agente: Codex; encargo de Gabriel Poma, sin Issue independiente.
 Estado global: **EN REVISIÓN / PENDIENTE DE VALIDACIÓN OPERATIVA**.
