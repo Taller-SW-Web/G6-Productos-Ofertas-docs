@@ -1,13 +1,13 @@
 # Recuperación comercial de APIM Chile
 
-**Verificación de infraestructura iniciada el 8 de diciembre de 2026, hora de Lima.** La instancia Developer de una unidad está aprovisionada en Chile Central. La API comercial sigue pendiente de publicación integral.
+**Verificación de infraestructura iniciada el 8 de diciembre de 2026, hora de Lima.** La instancia Developer de una unidad está aprovisionada en Chile Central. La revisión 2 sirve las 154 operaciones comerciales bajo <code>/api/v1</code> desde el 10 de diciembre de 2026 a las 11:45 PET.
 
 | Control | Evidencia |
 | --- | --- |
 | Instancia | Azure informó <code>Succeeded</code>, VNet externa e identidad <code>SystemAssigned</code>. El DNS del hostname original resuelve a la IP pública asignada al APIM. |
 | Conectividad APIM | El endpoint HTTPS agotó el tiempo de conexión. La lectura ARM de loggers devolvió <code>ManagementApiRequestFailed</code> hacia el endpoint de administración en el puerto <code>3443</code>. Resource Health informó <code>Unavailable</code> debido a una actualización de la plataforma. Azure registró el comienzo del mantenimiento a las 21:18 PET y el evento de salud a las 21:21 PET. Al cerrar la auditoría, Resource Health volvió a <code>Available</code>, la lectura ARM de loggers respondió correctamente con inventario vacío y <code>/api/v1</code> devolvió <code>404</code>. |
-| Inventario Azure | La lista de APIs devolvió únicamente <code>echo-api</code>, creada por Azure y protegida por suscripción. Diagnósticos ARM del APIM devolvió una lista vacía. |
-| Observabilidad | Azure confirmó la asignación <code>Monitoring Metrics Publisher</code> a la identidad administrada de APIM en el recurso existente <code>appi-g6-apim-chile</code>. Azure confirma el logger <code>g6-apim-recovery-insights</code> y el diagnóstico de servicio <code>applicationinsights</code>, con muestreo del 10 %, registro de errores y cero bytes de cuerpo. La prueba sin credenciales a <code>GET /echo/resource</code> devolvió <code>401</code> el 10 de diciembre de 2026 a las 09:59 PET. Application Insights registró una solicitud con la misma correlación <code>6b6ca8fa-5bbd-4007-b2d4-d5ccaec86f44</code>. Falta verificar transacciones comerciales en la revisión. |
+| Inventario Azure inicial | Durante el aprovisionamiento, la lista de APIs devolvió únicamente <code>echo-api</code>, creada por Azure y protegida por suscripción. Diagnósticos ARM del APIM devolvió una lista vacía. |
+| Observabilidad | Azure confirmó la asignación <code>Monitoring Metrics Publisher</code> a la identidad administrada de APIM en el recurso existente <code>appi-g6-apim-chile</code>. Azure confirma el logger <code>g6-apim-recovery-insights</code> y el diagnóstico de servicio <code>applicationinsights</code>, con muestreo del 10 %, registro de errores y cero bytes de cuerpo. La prueba sin credenciales a <code>GET /echo/resource</code> devolvió <code>401</code> el 10 de diciembre de 2026 a las 09:59 PET. Application Insights registró una solicitud con la misma correlación <code>6b6ca8fa-5bbd-4007-b2d4-d5ccaec86f44</code>. La verificación posterior corroboró las solicitudes, decisiones de JWT y dependencia del Gateway mediante Azure Monitor. Las pruebas funcionales autenticadas se registran por separado. |
 | Continuidad | La revisión <code>api-gateway--0000009</code> recibió 100 % del tráfico. El health del Gateway respondió <code>200</code>. Las dos consultas administrativas de Pricing rechazaron llamadas sin token con <code>401</code>. |
 | Paridad estática | 148 operaciones base, cuatro G5 con la bandera habilitada y cinco exclusiones internas. <code>conciliarExportacionGeneralPorCorrelacion</code> consta en la revisión hoy activa. |
 | Gateway vigente | Azure sirve el 100 % del tráfico en <code>api-gateway--0000010</code> y el health devuelve <code>200</code>. Esta revisión ya contiene <code>reactivarCombo</code> y <code>subirImagenProducto</code> de H6. |
@@ -71,6 +71,20 @@ Las pruebas funcionales M2M pendientes se registran por separado. G5 conserva la
 5. Ante fallo, volver a la revisión previa verificada y retirar de servicio la revisión fallida. Para el primer alta comercial, restaurar la política de bloqueo o retirar de publicación exclusivamente la API comercial de esta intervención y comprobar el estado previo. Conservar la instancia APIM y verificar nuevamente <code>/health</code> del Gateway directo.
 
 [Revisiones y reversión en Azure API Management](https://learn.microsoft.com/azure/api-management/api-management-revisions)
+
+## Publicación verificada en Azure
+
+| Evidencia | Resultado |
+| --- | --- |
+| API pública | <code>https://apim-g6-productos-chile.azure-api.net/api/v1</code>, revisión <code>2</code>, release <code>h6-a44cf3f23c86469bb4e7502c2d0562a2</code> registrado a las 11:45 PET. |
+| Operaciones | 154 comprobadas por método, ruta e identificador en ARM. Incluye ambos GET de Pricing y las cuatro operaciones G5. |
+| Seguridad real en la revisión | 308 rechazos <code>401</code> por JWT ausente o inválido, cinco <code>404</code> de rutas internas y un preflight CORS <code>200</code>. Azure Monitor corroboró las 314 solicitudes. |
+| Pruebas públicas posteriores | Cuatro rechazos <code>401</code>, cinco <code>404</code> de rutas internas y un preflight CORS <code>200</code> sobre la ruta oficial. |
+| Claims y tasas | 1.023 casos sintéticos sobre la expresión de autorización. ARM verificó los seis perfiles por operación. El ensayo aislado devolvió <code>429</code> con <code>Retry-After: 57</code>. El Gateway directo registró máximos agregados de 194 solicitudes en un minuto y 2.050 por hora móvil durante 24 horas, sin desglose por cliente u operación. |
+| Conectividad y reversión | La sonda interna de APIM llegó al <code>/health</code> del Gateway y Azure Monitor corroboró el <code>200</code>. El rollback <code>1 → 2 → 1</code> se probó con una API vacía independiente. La revisión comercial anterior <code>1</code> queda como punto de retorno. |
+| Cobertura funcional | 133 operaciones con pruebas positivas humanas <code>NO_EJECUTADO_POR_DECISION_DEL_RESPONSABLE</code>. 41 operaciones con pruebas autenticadas técnicas pendientes. Ambos conjuntos se solapan. |
+
+Los valores identifican el conjunto de operaciones <code>94767683dfb73dfffd9bcd6902ea374ce7d27547f364b45a69d4ce83159628b8</code>, la política pública <code>ee51f515d0debfec9123bf9df57f40686c8c00a8800f1b813709e8487b018fbe</code> y el conjunto de políticas verificadas en Stage <code>6d84b8e677f8f4ceb0acef0d12dd56945a9774182123bd9f1cbc12461bd0cdee</code>. La comparación posterior confirmó que la revisión pública usa la misma política global que Stage tras retirar la restricción de homologación.
 
 ## Handoff para Vercel
 
