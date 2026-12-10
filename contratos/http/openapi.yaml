@@ -17767,7 +17767,7 @@ paths:
                   - status
                   - code
         '503':
-          description: Error
+          description: EXPORTACION_NO_ADMITIDA certifica rechazo previo al INSERT; SERVICIO_NO_DISPONIBLE no permite inferir ausencia de trabajo
           content:
             application/problem+json:
               schema:
@@ -17782,6 +17782,7 @@ paths:
                       type: string
                       enum: &id582
                       - SERVICIO_NO_DISPONIBLE
+                      - EXPORTACION_NO_ADMITIDA
                   required:
                   - status
                   - code
@@ -24580,6 +24581,7 @@ components:
       - IDEMPOTENCY_CONFLICT
       - ERROR_INTERNO
       - SERVICIO_NO_DISPONIBLE
+      - EXPORTACION_NO_ADMITIDA
       - OPERACION_MAESTRA_NO_ENCONTRADA
       - AUDITORIA_PRECIO_NO_ENCONTRADA
       - LIMITE_EXPORTACION_AUDITORIA_EXCEDIDO
@@ -25844,6 +25846,11 @@ components:
         schemaVersion:
           type: integer
           minimum: 0
+        caracteristicasAsignadas:
+          type: integer
+          minimum: 0
+          readOnly: true
+          description: En el listado paginado, número de asociaciones ACTIVO cuya característica también está ACTIVO. Incluye cero; se calcula de forma agregada para la página. Campo aditivo, opcional en otras operaciones.
       additionalProperties: true
       required:
       - tipoProductoId

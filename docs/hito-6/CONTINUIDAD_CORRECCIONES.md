@@ -1,0 +1,63 @@
+# ESTADO DE CONTINUIDAD — G6 H6
+
+Fecha: 2026-12-10. Rama de los tres repositorios: `correcciones-posteriores`.
+Agente: Codex; encargo de Gabriel Poma, sin Issue independiente.
+Estado global: **EN REVISIÓN / PENDIENTE DE VALIDACIÓN OPERATIVA**.
+
+Los HEAD y enlaces definitivos se registran en los PR integrales (no se introduce un SHA autorreferente en este archivo). Un PR por repositorio, sin merge ni deploy en esta sesión.
+
+## Alcance implementado
+
+| ID | Implementación / evidencia | Estado de cierre |
+|---|---|---|
+| QA-01 | Catálogo: Enter en input no envía implícitamente; foco al primer error una sola vez por intento de guardado. Validación conserva errores. Playwright crea producto con importe negativo y navega después de guardar. | Probado local; pendiente tester desplegado |
+| QA-02/03 | Mapper central `preparationStatusLabel`, Completo y explicaciones de medidas, imagen e Inventario, sin estados raw desconocidos. | Implementado; prueba de presentación y regresión |
+| QA-04 | Se conserva exportación Bulk; sin cambios de firmante, bucket ni credenciales. Regresión de formatos y Storage existente. | Cierre histórico conservado; sin nueva certificación productiva |
+| QA-05 | Título sin `(v2)`; template_version sigue en 2 y mantiene 16 columnas. | Probado Playwright |
+| QA-06 | Adaptador Supabase privado, objetos inmutables, descarga autenticada por propietario, fuente OFL empaquetada, limpieza segura, rechazo tipado previo al INSERT y latch incierto conservado. | PostgreSQL 17 + HTTP Storage aislado PASS; pendiente Supabase/ACA |
+| QA-07 | Dashboard sin tabla SKU ni drawer duplicado; mantiene KPI, alertas, distribución y filtros; enlace a Control de stock. | Regresión Playwright PASS |
+| QA-08/09 | Etiqueta/ayuda/error fuera de la fila de controles, botón responsive, badges neutrales legibles con ajuste de texto largo. | Capturas 360/390/768/1440 y teclado locales |
+| QA-10 | Listado lleva al detalle en API; acciones limitadas a gestor, 202 conserva operación en sesión por usuario/tipo, polling y consulta tras recarga, rechazo IN_USE legible. | Regresión local CLEAR/IN_USE; pendiente G7 y registro QA real autorizado |
+| QA-11 | SQL pagina primero y agrega asociaciones ACTIVO con característica ACTIVO; cero explícito; campo aditivo en listado, adapters sin GET por fila. Cliente antiguo sin campo muestra No disponible. | PostgreSQL y componentes/adapter PASS |
+| QA-12 | Mantine Pagination size="sm" (32 era escala de fuente, no píxeles), separación menor y mínimo clicable de 32px. | Playwright y tema compartido |
+| X-01 | `DismissibleAlert` reutilizado por FeedbackAlert y todos los Alert directos: cerrar oculta detalle, conserva resumen y permite restaurar. No invoca callbacks que reinician dominio. | Playwright: cerrar incertidumbre no habilita POST |
+| IMP-00 | Lectura de Supabase confirma dos lotes históricos pendientes; test de retorno Inventory→Bulk completed/rejected y deduplicación con SQL real. | Parcial: falta telemetría Azure para causa histórica |
+| IMP-01 | Regresión de parser/plantillas oficiales CSV/XLSX, errores, tamaños y columnas; test nuevo recibe ambos formatos con precio positivo y stock local. | Probado en laboratorio, no descarga G7 productiva |
+| IMP-02/03 | Fixtures descartables: CSV/XLSX, SKU único, precio 49.90, stock=1, paso Catálogo, resultado Pricing y resultado Inventario, lote terminal e Inbox único. | Resultados downstream simulados; no certifica altas/precio/balance comerciales reales |
+| IMP-04 | Dedupe SQL, errores de parser, límites, tests de guard; se conserva incertidumbre y bloqueo de reenvíos. | Local PASS; G7 runtime pendiente |
+
+## Pruebas y límites
+
+- Backend: 185 unitarias de Auditoría y mensajería/tipo de producto; 62 de Bulk/Storage/guard/reglas de baja; suites PostgreSQL 17 de exportaciones, Storage privado, conteo y retorno; tres pruebas existentes Catalog/Bulk/Inventory con persistencia real y transporte simulado.
+- Frontend: 56 Playwright existentes (`h6-incidencias`, `price-audit`, `taxonomy-mk010`); 15 nuevas regresiones `h6-correcciones` y repetición focalizada de AUD-H4-02; 118 unitarias de Taxonomía iniciales, test agregado posterior, y dos componentes de conteo. Tipos, lint y build se informan por HEAD en PR.
+- Contratos: `npm --prefix swagger run validate`: OpenAPI 0.7.0-rc.3, 159 operaciones, cero issues. Nuevos campos/código son aditivos, sin alterar versiones técnicas ni AsyncAPI.
+- Los comandos exactos y resultados finales están en la descripción del PR. No sumar ejecuciones repetidas como pruebas distintas.
+- Storage HTTP usa un doble aislado del protocolo, no el servicio Supabase binario. Reiniciar Nest demuestra persistencia fuera del proceso; no sustituye reemplazo de revisión ACA.
+- El producto fuerza tema claro según DESIGN 1.1.0; las capturas no acreditan un tema oscuro de producto que no existe. Mock UI y G7 de laboratorio no equivalen a producción.
+- CI integral pendiente del HEAD y del flujo de revisión. Los PR permanecen Draft conforme a AGENTS.md; no marcar Ready, fusionar ni desplegar sin revisión/autorización aplicable.
+
+## Evidencia operativa de solo lectura (2026-12-10)
+
+- Proyecto Supabase `slzglmtiyrzygpkiuthf`: `bulk-private` privado, `price-audit-exports` no existe al consultar `storage.buckets`.
+- Lotes `f11aaf4f-2866-4ea8-acf8-e4d1f4b5170c` y `5afc2a53-5a18-4b86-b57a-69dacdf14abd`: PROCESSING, Inventario PROCESSING, 0 filas terminales; en el segundo, Catálogo COMPLETED.
+- Resultados Inventario `inventory.bulk.stock.adjust.completed`, schema_version=1, producer=inventory-svc, kind=result. Entregas a `g6.bulk.from.inventory` con sent_at el 28/11 07:12:51 y 07:18:13 UTC, attempts=1, last_error=null.
+- `outbox.event_id` y `payload.message_id` son distintos. El relay actual usa payload.message_id, como exige el contrato. Esa diferencia por sí sola NO demuestra un defecto histórico ni autoriza modificar IDs.
+- No se dispone de Azure CLI/telemetría autenticada en este entorno. Falta comprobar cola, DLQ, metadatos, revisión actual, RBAC y correlación con logs. No se infiere la causa de una cola vacía ni de ausencia de trazas.
+- No se ejecutó escritura SQL, creación de bucket, importación, ajuste de balance, replay histórico ni deploy en producción.
+
+## Decisiones y bloqueos operativos
+
+1. QA-04 sigue cerrado funcionalmente por la evidencia histórica; no reconfigurarlo.
+2. PDF/CSV privados en bucket exclusivo `price-audit-exports`; sin Azure Files ni claves de servidor en VITE.
+3. Solo `EXPORTACION_NO_ADMITIDA` del POST (problem+json, HTTP503) garantiza no INSERT. 500/503 genérico, transporte y respuesta perdida conservan latch. No se borran marcas antiguas masivamente.
+4. No se añadió búsqueda de exportaciones por correlación ni idempotencia durable pública: no existe contrato homologado. Una sesión con incertidumbre previa requiere recuperación asistida con su identidad/filtros/hora y SQL/telemetría de solo lectura; nunca repetir automáticamente. Riesgo residual explícito.
+5. Marco/operador debe autorizar bucket y configuración de servicio; testers G7 deben autorizar dos altas QA y, separadamente, inventario de una unidad en ubicación validada. Esos gates no bloquean el PR de código.
+6. Axel ejecuta exclusivamente despliegue y rollback productivos, usando SHAs/digests de los PR aprobados. Sin merge/deploy en esta sesión.
+
+## SIGUIENTE ACCIÓN EXACTA
+
+Revisar el conjunto de PR y sus HEAD/checks. Completar la lectura Azure de `g6.bulk.from.inventory` y registrar causa histórica en este checkpoint sin replays. Con revisión favorable, ejecutar CI integral del HEAD, validar Storage Supabase aislado real y completar QA con G7 antes del release de Axel. Para Supabase/ACA seguir el runbook Backend `docs/hito-6/OPERACION_PRICE_AUDIT_STORAGE.md`.
+
+## Rollback
+
+No hay migración de esquema: las referencias `audit-storage:<artifactId>` se guardan en la columna privada existente, nunca en el DTO público. Conservar bucket/objetos y credenciales durante rollback. Una imagen anterior que desconoce esa referencia no puede descargar exportaciones nuevas: mantener backend compatible con Storage o deshabilitar nuevas admisiones y aplicar corrección focalizada; no borrar objetos ni reescribir filas para regresar a disco efímero. Los archivos locales antiguos solo son recuperables si existe su volumen/directorio anterior. Frontend admite backend previo sin conteo con texto No disponible y conserva 503 genérico como incierto.
