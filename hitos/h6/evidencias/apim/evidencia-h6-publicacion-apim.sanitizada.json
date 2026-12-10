@@ -1,0 +1,5541 @@
+{
+  "sanitization": {
+    "sanitizedAtUtc": "2026-12-10T17:04:58.9466747Z",
+    "excluded": [
+      "secretos y tokens JWT",
+      "cabeceras sensibles (Authorization, Cookie, Subscription-Key)",
+      "IPs de homologación y reglas ip-filter temporales",
+      "rutas internas de sondeo temporal, identificadores de suscripción y parámetros privados de ARM"
+    ]
+  },
+  "capturedAtUtc": "2026-12-10T11:46:42.576951-05:00",
+  "url": "https://apim-g6-productos-chile.azure-api.net/api/v1",
+  "currentRevision": "2",
+  "previousRevision": "1",
+  "releaseId": "h6-a44cf3f23c86469bb4e7502c2d0562a2",
+  "releaseCreatedUtc": "2026-12-10T16:45:23.093Z",
+  "publishedOperations": 154,
+  "gateway": {
+    "revision": "api-gateway--0000010",
+    "sha": "12d206c432995bbb09f96802847136c5ecfa5bc2",
+    "deployedDigest": "sha256:382b4261106c798e17af114039a8e7a549b8b7cbdff76bd6f5f601d9ab762280",
+    "healthStatus": 200,
+    "ingressExternal": true
+  },
+  "hashes": {
+    "contractSourceSha": "79649cbaf92609da897076ff7583205230b418a4",
+    "operationSetSha256": "94767683dfb73dfffd9bcd6902ea374ce7d27547f364b45a69d4ce83159628b8",
+    "canonicalOpenApiSha256": "5ce0df408ffd04dff83004a1eb3058ab3c198d6f0318cd0d3663c9e25f482141",
+    "protectedPolicySetSha256": "6d84b8e677f8f4ceb0acef0d12dd56945a9774182123bd9f1cbc12461bd0cdee",
+    "publicApiPolicySha256": "ee51f515d0debfec9123bf9df57f40686c8c00a8800f1b813709e8487b018fbe",
+    "armBaselineSha256": "aea7a455839e1ad3789a3f2b257f07dd8e57b7c686d03456ac6ead9e0535973f"
+  },
+  "readOnlyReverification": {
+    "verifiedAtUtc": "2026-12-10T17:04:58.9466747Z",
+    "apiPath": "api/v1",
+    "apiRevision": "2",
+    "isCurrent": true,
+    "subscriptionRequired": false,
+    "publishedOperationCount": 154,
+    "checkedPoliciesCount": 154,
+    "methodMismatches": 0,
+    "pathMismatches": 0,
+    "exclusionsFound": 0,
+    "policyErrors": 0,
+    "operationSetSha256Matches": true,
+    "publicApiPolicyOuterXmlSha256Matches": true,
+    "rateProfileOperationCounts": {
+      "multipart_import": 6,
+      "g5_protected": 4,
+      "commercial_read": 52,
+      "admin_read": 12,
+      "business_write": 75,
+      "expensive_export": 5
+    },
+    "diagnostic": {
+      "name": "applicationinsights",
+      "logger": "g6-apim-recovery-insights",
+      "samplingPercentage": 10.0
+    }
+  },
+  "rateProfiles": {
+    "g5_protected": {
+      "quotaWindowSeconds": 3600,
+      "quotaCalls": 1200,
+      "burstCalls": 60,
+      "burstWindowSeconds": 60,
+      "maxConcurrency": 3
+    },
+    "expensive_export": {
+      "quotaWindowSeconds": 3600,
+      "quotaCalls": 100,
+      "burstCalls": 10,
+      "burstWindowSeconds": 60,
+      "maxConcurrency": 2
+    },
+    "business_write": {
+      "quotaWindowSeconds": 3600,
+      "quotaCalls": 600,
+      "burstCalls": 30,
+      "burstWindowSeconds": 60,
+      "maxConcurrency": 0
+    },
+    "commercial_read": {
+      "quotaWindowSeconds": 3600,
+      "quotaCalls": 3600,
+      "burstCalls": 120,
+      "burstWindowSeconds": 60,
+      "maxConcurrency": 0
+    },
+    "admin_read": {
+      "quotaWindowSeconds": 3600,
+      "quotaCalls": 1200,
+      "burstCalls": 60,
+      "burstWindowSeconds": 60,
+      "maxConcurrency": 0
+    },
+    "multipart_import": {
+      "quotaWindowSeconds": 3600,
+      "quotaCalls": 60,
+      "burstCalls": 6,
+      "burstWindowSeconds": 60,
+      "maxConcurrency": 2
+    }
+  },
+  "rateTest": [
+    {
+      "observedAtUtc": "2026-12-10T11:38:08.6453633-05:00",
+      "retryAfter": "",
+      "status": 204,
+      "traceId": "86f66f6a9f794931b901fdb05fa03802",
+      "correlation": "86f66f6a-9f79-4931-b901-fdb05fa03802"
+    },
+    {
+      "observedAtUtc": "2026-12-10T11:38:12.0323461-05:00",
+      "retryAfter": "57",
+      "status": 429,
+      "traceId": "b6b9d906494442ccb53471e62c0d2b6f",
+      "correlation": "b6b9d906-4944-42cc-b534-71e62c0d2b6f"
+    }
+  ],
+  "gatewayConnectivity": {
+    "http": 200,
+    "target": "/health",
+    "correlation": "97335893-56db-4d04-8720-ec5da260ab40",
+    "traceId": "9733589356db4d048720ec5da260ab40",
+    "requestedAtUtc": "2026-12-10T11:34:41.2996256-05:00"
+  },
+  "rollbackRehearsal": {
+    "forward": "h6-0995b22f81e74d0f9b0be045ed58073b",
+    "backward": "h6-691cd482ef0d4721b1b25e2e5fd93fdc"
+  },
+  "configuredExclusions": [
+    "filtrarSkusVendiblesInterno",
+    "obtenerContenidoCargaMasivaInternoH5",
+    "obtenerContextoSku",
+    "obtenerContextosSkuLote",
+    "obtenerEvidenciaReservaCuponInterno"
+  ],
+  "corroboratedCandidateChecks": 314,
+  "candidateChecksSummary": {
+    "cors:PASS": 1,
+    "internal:PASS": 5,
+    "jwtInvalid:PASS": 154,
+    "jwtMissing:PASS": 154
+  },
+  "localSyntheticClaimChecks": 1023,
+  "humanFunctional": {
+    "status": "NO_EJECUTADO_POR_DECISION_DEL_RESPONSABLE",
+    "omittedOperations": 133
+  },
+  "serviceFunctional": {
+    "pendingOperations": 41,
+    "status": "PENDIENTE_PRUEBAS_AUTENTICADAS",
+    "coordinator": "Gabriel Poma"
+  },
+  "publicObservations": [
+    {
+      "name": "JWT ausente",
+      "status": 401,
+      "timeUtc": "2026-12-10T11:46:40.7994636-05:00",
+      "correlation": "c6d6b914-dddd-477e-a840-fbfb8be8f07f",
+      "traceId": "c6d6b914dddd477ea840fbfb8be8f07f",
+      "path": "/productos",
+      "method": "GET"
+    },
+    {
+      "name": "JWT inválido",
+      "status": 401,
+      "timeUtc": "2026-12-10T11:46:41.1244223-05:00",
+      "correlation": "1c3e1da9-2712-4ad7-bedf-b9a55fb694e3",
+      "traceId": "1c3e1da927124ad7bedfb9a55fb694e3",
+      "path": "/productos",
+      "method": "GET"
+    },
+    {
+      "name": "Pricing producto",
+      "status": 401,
+      "timeUtc": "2026-12-10T11:46:41.2445415-05:00",
+      "correlation": "f3176389-4d7c-4879-94d1-0ce18640661c",
+      "traceId": "f31763894d7c487994d10ce18640661c",
+      "path": "/precios/administracion/productos/00000000-0000-4000-8000-000000000001",
+      "method": "GET"
+    },
+    {
+      "name": "Pricing SKU",
+      "status": 401,
+      "timeUtc": "2026-12-10T11:46:41.3708137-05:00",
+      "correlation": "faafc24d-b623-48a6-8b67-cbab6346566d",
+      "traceId": "faafc24db62348a68b67cbab6346566d",
+      "path": "/precios/administracion/skus/APIM-QA-NOAUTH",
+      "method": "GET"
+    },
+    {
+      "name": "CORS",
+      "status": 200,
+      "timeUtc": "2026-12-10T11:46:41.4870605-05:00",
+      "correlation": "4ab5fa53-dbc8-4558-8f2b-6f45f6d20b06",
+      "traceId": "4ab5fa53dbc845588f2b6f45f6d20b06",
+      "path": "/productos",
+      "method": "OPTIONS"
+    },
+    {
+      "name": "filtrarSkusVendiblesInterno",
+      "status": 404,
+      "timeUtc": "2026-12-10T11:46:41.6262232-05:00",
+      "correlation": "ac1ff71f-5797-4659-bb31-0523c904e172",
+      "traceId": "ac1ff71f57974659bb310523c904e172",
+      "path": "/interno/productos/skus/filtrar",
+      "method": "POST"
+    },
+    {
+      "name": "obtenerContenidoCargaMasivaInternoH5",
+      "status": 404,
+      "timeUtc": "2026-12-10T11:46:41.853267-05:00",
+      "correlation": "4eb62c31-ac90-4312-bc03-c016c999da0d",
+      "traceId": "4eb62c31ac904312bc03c016c999da0d",
+      "path": "/interno/carga-masiva/contenidos/00000000-0000-4000-8000-000000000001",
+      "method": "GET"
+    },
+    {
+      "name": "obtenerContextoSku",
+      "status": 404,
+      "timeUtc": "2026-12-10T11:46:41.9845196-05:00",
+      "correlation": "89502d1c-f240-49ac-bcb1-d75832ae324b",
+      "traceId": "89502d1cf24049acbcb1d75832ae324b",
+      "path": "/productos/skus/00000000-0000-4000-8000-000000000001/contexto",
+      "method": "GET"
+    },
+    {
+      "name": "obtenerContextosSkuLote",
+      "status": 404,
+      "timeUtc": "2026-12-10T11:46:42.1116365-05:00",
+      "correlation": "dd3b6d9b-bde1-44de-8119-cc6e169cfb5b",
+      "traceId": "dd3b6d9bbde144de8119cc6e169cfb5b",
+      "path": "/productos/skus/contexto/lote",
+      "method": "POST"
+    },
+    {
+      "name": "obtenerEvidenciaReservaCuponInterno",
+      "status": 404,
+      "timeUtc": "2026-12-10T11:46:42.2373663-05:00",
+      "correlation": "cf202755-c5a6-46e0-a887-e75e258e50a9",
+      "traceId": "cf202755c5a646e0a887e75e258e50a9",
+      "path": "/interno/inventario/reservas/00000000-0000-4000-8000-000000000001/evidencia-cupon",
+      "method": "GET"
+    }
+  ],
+  "publishedMonitorEvidence": [
+    {
+      "source": "apim",
+      "revision": "1",
+      "status": "200",
+      "target": "isolated_probe:health",
+      "correlation": "97335893-56db-4d04-8720-ec5da260ab40",
+      "traceId": "9733589356db4d048720ec5da260ab40",
+      "timeUtc": "2026-12-10T16:34:44.0187412Z"
+    },
+    {
+      "source": "apim",
+      "revision": "1",
+      "status": "204",
+      "target": "isolated_probe:rate-check",
+      "correlation": "86f66f6a-9f79-4931-b901-fdb05fa03802",
+      "traceId": "86f66f6a9f794931b901fdb05fa03802",
+      "timeUtc": "2026-12-10T16:38:11.2061473Z"
+    },
+    {
+      "source": "apim",
+      "revision": "1",
+      "status": "429",
+      "target": "isolated_probe:rate-check",
+      "correlation": "b6b9d906-4944-42cc-b534-71e62c0d2b6f",
+      "traceId": "b6b9d906494442ccb53471e62c0d2b6f",
+      "timeUtc": "2026-12-10T16:38:14.5342715Z"
+    },
+    {
+      "source": "apim",
+      "revision": "2",
+      "status": "401",
+      "target": "/api/v1/productos",
+      "correlation": "c6d6b914-dddd-477e-a840-fbfb8be8f07f",
+      "traceId": "c6d6b914dddd477ea840fbfb8be8f07f",
+      "timeUtc": "2026-12-10T16:46:43.6785722Z"
+    },
+    {
+      "source": "apim",
+      "revision": "2",
+      "status": "401",
+      "target": "/api/v1/productos",
+      "correlation": "1c3e1da9-2712-4ad7-bedf-b9a55fb694e3",
+      "traceId": "1c3e1da927124ad7bedfb9a55fb694e3",
+      "timeUtc": "2026-12-10T16:46:43.809773Z"
+    },
+    {
+      "source": "apim",
+      "revision": "2",
+      "status": "401",
+      "target": "/api/v1/precios/administracion/productos/00000000-0000-4000-8000-000000000001",
+      "correlation": "f3176389-4d7c-4879-94d1-0ce18640661c",
+      "traceId": "f31763894d7c487994d10ce18640661c",
+      "timeUtc": "2026-12-10T16:46:43.9348541Z"
+    },
+    {
+      "source": "apim",
+      "revision": "2",
+      "status": "401",
+      "target": "/api/v1/precios/administracion/skus/APIM-QA-NOAUTH",
+      "correlation": "faafc24d-b623-48a6-8b67-cbab6346566d",
+      "traceId": "faafc24db62348a68b67cbab6346566d",
+      "timeUtc": "2026-12-10T16:46:44.0529395Z"
+    },
+    {
+      "source": "apim",
+      "revision": "2",
+      "status": "200",
+      "target": "/api/v1/productos",
+      "correlation": "4ab5fa53-dbc8-4558-8f2b-6f45f6d20b06",
+      "traceId": "4ab5fa53dbc845588f2b6f45f6d20b06",
+      "timeUtc": "2026-12-10T16:46:44.1863119Z"
+    },
+    {
+      "source": "apim",
+      "revision": "2",
+      "status": "404",
+      "target": "/api/v1/interno/productos/skus/filtrar",
+      "correlation": "ac1ff71f-5797-4659-bb31-0523c904e172",
+      "traceId": "ac1ff71f57974659bb310523c904e172",
+      "timeUtc": "2026-12-10T16:46:44.324971Z"
+    },
+    {
+      "source": "apim",
+      "revision": "2",
+      "status": "404",
+      "target": "/api/v1/interno/carga-masiva/contenidos/00000000-0000-4000-8000-000000000001",
+      "correlation": "4eb62c31-ac90-4312-bc03-c016c999da0d",
+      "traceId": "4eb62c31ac904312bc03c016c999da0d",
+      "timeUtc": "2026-12-10T16:46:44.54745Z"
+    },
+    {
+      "source": "apim",
+      "revision": "2",
+      "status": "404",
+      "target": "/api/v1/productos/skus/00000000-0000-4000-8000-000000000001/contexto",
+      "correlation": "89502d1c-f240-49ac-bcb1-d75832ae324b",
+      "traceId": "89502d1cf24049acbcb1d75832ae324b",
+      "timeUtc": "2026-12-10T16:46:44.6726227Z"
+    },
+    {
+      "source": "apim",
+      "revision": "2",
+      "status": "404",
+      "target": "/api/v1/productos/skus/contexto/lote",
+      "correlation": "dd3b6d9b-bde1-44de-8119-cc6e169cfb5b",
+      "traceId": "dd3b6d9bbde144de8119cc6e169cfb5b",
+      "timeUtc": "2026-12-10T16:46:44.7999354Z"
+    },
+    {
+      "source": "apim",
+      "revision": "2",
+      "status": "404",
+      "target": "/api/v1/interno/inventario/reservas/00000000-0000-4000-8000-000000000001/evidencia-cupon",
+      "correlation": "cf202755-c5a6-46e0-a887-e75e258e50a9",
+      "traceId": "cf202755c5a646e0a887e75e258e50a9",
+      "timeUtc": "2026-12-10T16:46:44.9237465Z"
+    },
+    {
+      "source": "backend",
+      "revision": "",
+      "status": "200",
+      "target": "gateway:/health",
+      "correlation": "",
+      "traceId": "9733589356db4d048720ec5da260ab40",
+      "timeUtc": "2026-12-10T16:34:44.0200329Z"
+    }
+  ],
+  "candidateChecks": [
+    {
+      "operationId": "listarProductos",
+      "probe": "cors",
+      "method": "OPTIONS",
+      "status": 200,
+      "correlation": "51cd2a02-c2df-4ab9-bbcb-bd1639b09826",
+      "result": "PASS"
+    },
+    {
+      "operationId": "filtrarSkusVendiblesInterno",
+      "probe": "internal",
+      "method": "POST",
+      "status": 404,
+      "correlation": "fb6bf951-0c4a-49bf-ad51-ea9d353b18a2",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerContenidoCargaMasivaInternoH5",
+      "probe": "internal",
+      "method": "GET",
+      "status": 404,
+      "correlation": "8c0a8a92-500b-4a54-b2c6-f7b5ba9e6034",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerContextoSku",
+      "probe": "internal",
+      "method": "GET",
+      "status": 404,
+      "correlation": "a4cbc680-55fa-414e-8411-418db1c0a1cd",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerContextosSkuLote",
+      "probe": "internal",
+      "method": "POST",
+      "status": 404,
+      "correlation": "48831240-38b1-4885-9922-72f6b57c352f",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerEvidenciaReservaCuponInterno",
+      "probe": "internal",
+      "method": "GET",
+      "status": 404,
+      "correlation": "d2e5cea5-8c3c-4ead-867b-84b68aa2cefb",
+      "result": "PASS"
+    },
+    {
+      "operationId": "activarCupon",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "0657e116-1aa7-42b3-b614-ed1a484662ee",
+      "result": "PASS"
+    },
+    {
+      "operationId": "activarCupon",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "5cafa697-c002-453a-97bd-29eb9d027520",
+      "result": "PASS"
+    },
+    {
+      "operationId": "activarProducto",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "045bd55c-622d-4715-8609-42b685bd7cd1",
+      "result": "PASS"
+    },
+    {
+      "operationId": "activarProducto",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "7ff17e02-6c00-451e-9ad9-45948e7974d2",
+      "result": "PASS"
+    },
+    {
+      "operationId": "activarPromocion",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "7a591795-33cf-4ed6-bf5d-da3e36ab58f3",
+      "result": "PASS"
+    },
+    {
+      "operationId": "activarPromocion",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "927c43e3-c61d-4d84-93f0-3634f3feaec9",
+      "result": "PASS"
+    },
+    {
+      "operationId": "activarReglaRecomendacion",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "d76fdb67-5b8a-42e9-aecd-fbb6e2d80667",
+      "result": "PASS"
+    },
+    {
+      "operationId": "activarReglaRecomendacion",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "723d92fe-f454-4f7e-b2df-538939616136",
+      "result": "PASS"
+    },
+    {
+      "operationId": "activarVariante",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "a03bbdce-1b90-4b08-a6fa-af2286b0dd7a",
+      "result": "PASS"
+    },
+    {
+      "operationId": "activarVariante",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "8df964e1-251a-40c3-9253-799b74696f41",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarAsociacionTipoCaracteristica",
+      "probe": "jwtMissing",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "2acaa50c-f337-48f9-860e-43fc12b2059a",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarAsociacionTipoCaracteristica",
+      "probe": "jwtInvalid",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "f21b31d5-035a-434a-ac4a-f968521a2f7f",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarCaracteristica",
+      "probe": "jwtMissing",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "02309db7-e374-4303-8ca5-816654d899ca",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarCaracteristica",
+      "probe": "jwtInvalid",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "48215242-6c60-4cd0-a531-4d25dd04eed3",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarCategoria",
+      "probe": "jwtMissing",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "b24b7245-5176-4e04-9a56-e7dc27ec11b1",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarCategoria",
+      "probe": "jwtInvalid",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "26516ec2-6ae2-4bc4-b5ee-ff208b6c9ddd",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarCombo",
+      "probe": "jwtMissing",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "03d5226d-f096-48de-a2db-8493128756fb",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarCombo",
+      "probe": "jwtInvalid",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "bb7f5888-6f0d-4efa-9e46-d8babb10047e",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarCupon",
+      "probe": "jwtMissing",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "cf0a448b-9889-493c-b774-471477cc0137",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarCupon",
+      "probe": "jwtInvalid",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "04fe837a-afac-4cf3-977a-83c531e01490",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarMarca",
+      "probe": "jwtMissing",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "c6120b75-f244-4102-a5b2-8f7bd1652ecb",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarMarca",
+      "probe": "jwtInvalid",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "3c85c7a0-8e7b-49e0-a380-4d82bdbf7259",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarPrecioBaseProducto",
+      "probe": "jwtMissing",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "d0ba0f24-6cd7-46d3-94de-ed0691a8bb7b",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarPrecioBaseProducto",
+      "probe": "jwtInvalid",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "55b51758-bf87-4a0b-a776-5072a37b8439",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarPrecioSku",
+      "probe": "jwtMissing",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "0fe5728f-f686-406c-8b3f-d65b4932a762",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarPrecioSku",
+      "probe": "jwtInvalid",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "bc39c290-a516-462b-8d69-cda675975f0b",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarProducto",
+      "probe": "jwtMissing",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "2deef09e-c1e5-4517-a122-e26ffb41f885",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarProducto",
+      "probe": "jwtInvalid",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "bca765d9-2feb-4bf7-95df-c1df4a469e07",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarPromocion",
+      "probe": "jwtMissing",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "d551762a-8bc7-45be-bbcd-7181fffd220a",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarPromocion",
+      "probe": "jwtInvalid",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "940cffaa-088e-4a85-abce-528ca45f88ad",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarReglaRecomendacion",
+      "probe": "jwtMissing",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "92f8cee4-3be3-482c-bb77-d26560a0b8d3",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarReglaRecomendacion",
+      "probe": "jwtInvalid",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "74569014-33db-467f-9f55-84635ccffb79",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarSeoCategoria",
+      "probe": "jwtMissing",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "c0c23a1f-1eeb-4955-8122-18ab077e64f9",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarSeoCategoria",
+      "probe": "jwtInvalid",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "265ec7bd-cae4-4704-a698-d5b200ed283d",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarUmbralGlobal",
+      "probe": "jwtMissing",
+      "method": "PUT",
+      "status": 401,
+      "correlation": "9ae64fa0-40f3-4eaa-9d0a-f674d7aaa4c6",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarUmbralGlobal",
+      "probe": "jwtInvalid",
+      "method": "PUT",
+      "status": 401,
+      "correlation": "932cb2bb-20ec-4027-8067-0367ba4f69a3",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarValorCaracteristica",
+      "probe": "jwtMissing",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "0605f9f8-136c-4787-a47a-b635942daee9",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarValorCaracteristica",
+      "probe": "jwtInvalid",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "e7458851-ccff-4161-be22-44a95c5d8e12",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarVariante",
+      "probe": "jwtMissing",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "63eb9df7-8733-4bfa-bb64-38b6aa91e9c1",
+      "result": "PASS"
+    },
+    {
+      "operationId": "actualizarVariante",
+      "probe": "jwtInvalid",
+      "method": "PATCH",
+      "status": 401,
+      "correlation": "418fed0a-e8e8-44bc-a6ae-7b3e4595ed96",
+      "result": "PASS"
+    },
+    {
+      "operationId": "admitirConsumoCuponH5",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "becddd86-8c1b-4215-8ceb-54b198ba3ed5",
+      "result": "PASS"
+    },
+    {
+      "operationId": "admitirConsumoCuponH5",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "8b66c58c-7d40-4410-b807-329b1db9b472",
+      "result": "PASS"
+    },
+    {
+      "operationId": "admitirRestauracionCuponH5",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "3b5fb7b3-f141-43f4-8dee-93f6156e1c04",
+      "result": "PASS"
+    },
+    {
+      "operationId": "admitirRestauracionCuponH5",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "aeb132cb-2842-47b3-9385-8ade448e3af0",
+      "result": "PASS"
+    },
+    {
+      "operationId": "asociarCaracteristicaTipoProducto",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "5732d831-8eae-48cb-a228-dcd2a55f8c9c",
+      "result": "PASS"
+    },
+    {
+      "operationId": "asociarCaracteristicaTipoProducto",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "7809672c-085f-41e7-b755-14e52d71b245",
+      "result": "PASS"
+    },
+    {
+      "operationId": "conciliarExportacionGeneralPorCorrelacion",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "483d9abf-f495-4964-931a-51edc5118f33",
+      "result": "PASS"
+    },
+    {
+      "operationId": "conciliarExportacionGeneralPorCorrelacion",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "a8c63da8-3b24-4f2c-8540-c0b9d8c3aed2",
+      "result": "PASS"
+    },
+    {
+      "operationId": "conciliarImportacionGeneralPorCorrelacion",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "eb092bfa-e079-4d3f-bd01-a4e3e659b0f6",
+      "result": "PASS"
+    },
+    {
+      "operationId": "conciliarImportacionGeneralPorCorrelacion",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "8aac48ab-cd23-43f7-90a7-324315dbd893",
+      "result": "PASS"
+    },
+    {
+      "operationId": "conciliarVentaOffline",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "f6d7215a-2566-4c9f-898e-a6120d859bcc",
+      "result": "PASS"
+    },
+    {
+      "operationId": "conciliarVentaOffline",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "438d3559-889b-4308-84eb-03c7db445d11",
+      "result": "PASS"
+    },
+    {
+      "operationId": "confirmarReserva",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "28a34425-9758-47de-bcba-d97b6b70802c",
+      "result": "PASS"
+    },
+    {
+      "operationId": "confirmarReserva",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "22bf0471-1ccf-4871-8cc0-d2c2391b1a14",
+      "result": "PASS"
+    },
+    {
+      "operationId": "consultarDatosFisicos",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "76f1d0da-29a4-472b-9261-d14974c655f8",
+      "result": "PASS"
+    },
+    {
+      "operationId": "consultarDatosFisicos",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "7db0bf45-9883-4fa3-968b-5a6ec1194a33",
+      "result": "PASS"
+    },
+    {
+      "operationId": "consultarDisponibilidad",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "80b1734d-bb5a-4f79-9fc3-1ee199ff8449",
+      "result": "PASS"
+    },
+    {
+      "operationId": "consultarDisponibilidad",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "0454174d-82f3-4fa8-9d6f-aa8771e18502",
+      "result": "PASS"
+    },
+    {
+      "operationId": "consultarDisponibilidadCombo",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "8737638f-7c46-42cd-8817-27da33647488",
+      "result": "PASS"
+    },
+    {
+      "operationId": "consultarDisponibilidadCombo",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "7c5ca9f3-696b-4fef-87a3-f0779126d760",
+      "result": "PASS"
+    },
+    {
+      "operationId": "consultarDisponibilidadComercial",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "0185c18d-1bbf-431e-9e56-af67f04c40b9",
+      "result": "PASS"
+    },
+    {
+      "operationId": "consultarDisponibilidadComercial",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "416bd5b0-623a-454b-add3-c85c11d753cb",
+      "result": "PASS"
+    },
+    {
+      "operationId": "consultarOperacionInventario",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "3dea4002-b527-401c-a5a1-282f4ed32071",
+      "result": "PASS"
+    },
+    {
+      "operationId": "consultarOperacionInventario",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "8f9046af-7a16-4686-bd81-3852083ec64f",
+      "result": "PASS"
+    },
+    {
+      "operationId": "consultarPrecios",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "01a83de1-fd63-4c0e-9249-d05832ed1dea",
+      "result": "PASS"
+    },
+    {
+      "operationId": "consultarPrecios",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "da1d75dc-d0a5-433e-bee3-c0f45eeba0b2",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearCaracteristica",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "299d081a-8dfc-4332-a220-98a4889e8cce",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearCaracteristica",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "41c27a1b-a25e-4a2f-9de0-3a226f401bba",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearCategoria",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "5c6d5990-e236-4ef6-9378-838828187750",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearCategoria",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "4bd6688c-d79e-41de-93b2-5d2df6d7011c",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearCombo",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "1da1a609-dbd2-41d7-b266-bd13759d58a4",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearCombo",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "04b44396-351c-46ff-96d3-15a9310b67ac",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearComboAdministracion",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "1b69a2ff-40e7-4f61-97b3-f2331598d654",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearComboAdministracion",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "ec1bb9ce-6406-4deb-b0e9-434a0e6beac0",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearCupon",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "cb37f502-74f7-4c20-a278-fb3638c95e5d",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearCupon",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "100df79d-f972-424c-b23f-ab75f5ad60af",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearExportacionAuditoriaPrecios",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "c07ed926-1168-4eeb-bc39-c91a614c87a9",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearExportacionAuditoriaPrecios",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "20ecc111-a363-41f5-86ef-1ee5b55fc86d",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearExportacionGeneralProductos",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "5640fa0c-7366-47e1-b054-2c111f7c75b5",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearExportacionGeneralProductos",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "6de366b5-c7db-427b-8375-2a01b36d0508",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearImportacionGeneralProductos",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "e2e7938c-c33c-470e-83d7-1971a4db0e97",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearImportacionGeneralProductos",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "741decec-969d-4316-a1db-eee950de1240",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearImportacionPrecios",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "ba87dcf9-7223-492a-b961-6909cf2b5f7a",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearImportacionPrecios",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "e208bcde-8707-45de-a04a-81e7dc07e10c",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearMarca",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "7cd4bf3a-2bf9-4609-82d7-b60f017e2f84",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearMarca",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "d55881c8-cfb8-42a3-a02b-6641b309839b",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearProducto",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "a798d09a-fed7-4025-afa3-99c96437f5af",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearProducto",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "fe831fca-fd62-43ed-a641-bb133b61479a",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearPromocion",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "a6df380a-dd4d-42ba-a970-fc5a47cd957c",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearPromocion",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "f9cbb771-3c05-4cfd-b530-0525f2123722",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearReglaRecomendacion",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "2a96d17f-d75e-4f4e-907e-6d8339197278",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearReglaRecomendacion",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "3ad48ce1-bed8-4dc4-9a78-9cc8faeb5b53",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearTipoProducto",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "8b0385f1-68da-43bb-b40d-dc6cc7029307",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearTipoProducto",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "b3ce0999-89c7-4b72-8148-b7db1454d448",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearValorCaracteristica",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "c528d377-8cf5-49fb-a1f8-d58b7900f49d",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearValorCaracteristica",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "3315004a-dcf1-4c78-b2a1-6c2bf436ccfc",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearVariante",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "cab6e1b6-f143-4eac-a777-d69aff4eb2a3",
+      "result": "PASS"
+    },
+    {
+      "operationId": "crearVariante",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "865d6f81-e7a3-4b69-afd1-22df89d4cccf",
+      "result": "PASS"
+    },
+    {
+      "operationId": "desactivarCaracteristica",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "95f180a1-e3cb-4519-9b61-c4f2188a06c8",
+      "result": "PASS"
+    },
+    {
+      "operationId": "desactivarCaracteristica",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "a551bae6-6cf1-4911-b0ba-7903c455d133",
+      "result": "PASS"
+    },
+    {
+      "operationId": "desactivarCombo",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "cc28f3a4-66cf-4748-b58a-24703557e18e",
+      "result": "PASS"
+    },
+    {
+      "operationId": "desactivarCombo",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "092982d0-5157-4ea7-bf27-de53dc16346d",
+      "result": "PASS"
+    },
+    {
+      "operationId": "desactivarCupon",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "96b2f610-344b-4c7a-a18d-86d444613010",
+      "result": "PASS"
+    },
+    {
+      "operationId": "desactivarCupon",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "cb97fee2-8794-459e-bde7-9f24d329851f",
+      "result": "PASS"
+    },
+    {
+      "operationId": "desactivarProducto",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "18f9b17b-a69b-4ddc-863b-75b42c78cf11",
+      "result": "PASS"
+    },
+    {
+      "operationId": "desactivarProducto",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "74ed5c4b-2eee-4022-8c94-cb9c717d61bd",
+      "result": "PASS"
+    },
+    {
+      "operationId": "desactivarPromocion",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "82e46002-8ea3-4e5d-a7a8-5629c9c032e6",
+      "result": "PASS"
+    },
+    {
+      "operationId": "desactivarPromocion",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "8f473d19-2d51-4704-ac91-8006c2c4a34e",
+      "result": "PASS"
+    },
+    {
+      "operationId": "desactivarReglaRecomendacion",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "db77fd79-96ea-41b5-a5bd-70530a2b1350",
+      "result": "PASS"
+    },
+    {
+      "operationId": "desactivarReglaRecomendacion",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "93e71056-749d-4b83-8cd2-6a1df4243354",
+      "result": "PASS"
+    },
+    {
+      "operationId": "desactivarVariante",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "b361671e-ff61-4f1a-8582-4a1d731f6d08",
+      "result": "PASS"
+    },
+    {
+      "operationId": "desactivarVariante",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "65256421-7be3-4eb4-afaa-60c8c39c205f",
+      "result": "PASS"
+    },
+    {
+      "operationId": "descargarExportacionAuditoriaPrecios",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "312f1a91-ebd6-4697-8a9d-c5b286bacde3",
+      "result": "PASS"
+    },
+    {
+      "operationId": "descargarExportacionAuditoriaPrecios",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "ba08a958-32f4-4a03-ba53-e3b09dc2d8cf",
+      "result": "PASS"
+    },
+    {
+      "operationId": "descargarExportacionGeneralProductos",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "bcc35500-c1ee-4536-9dc4-31cf700fed80",
+      "result": "PASS"
+    },
+    {
+      "operationId": "descargarExportacionGeneralProductos",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "a4a815b4-38c1-41e4-a871-c358c6f40ab2",
+      "result": "PASS"
+    },
+    {
+      "operationId": "descargarPlantillaProductos",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "03d15924-6c1d-4e2e-b2f9-793a8bd2194a",
+      "result": "PASS"
+    },
+    {
+      "operationId": "descargarPlantillaProductos",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "ebadfbd5-0277-4b66-8b35-fc017698e68c",
+      "result": "PASS"
+    },
+    {
+      "operationId": "descargarReporteImportacionGeneral",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "6cc57e95-55a7-4e2e-9213-23ad17539a1d",
+      "result": "PASS"
+    },
+    {
+      "operationId": "descargarReporteImportacionGeneral",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "7b4a10b9-1024-4ba7-a46c-7f2bdd6bebfd",
+      "result": "PASS"
+    },
+    {
+      "operationId": "descargarReporteImportacionPrecios",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "20c21d01-e2c2-46cd-8a6a-e4dfd67a034e",
+      "result": "PASS"
+    },
+    {
+      "operationId": "descargarReporteImportacionPrecios",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "bb025cb9-3e52-46de-a225-fd873cba834e",
+      "result": "PASS"
+    },
+    {
+      "operationId": "eliminarUmbralSku",
+      "probe": "jwtMissing",
+      "method": "DELETE",
+      "status": 401,
+      "correlation": "17da1b07-1d59-4990-b81d-28e671ee0f94",
+      "result": "PASS"
+    },
+    {
+      "operationId": "eliminarUmbralSku",
+      "probe": "jwtInvalid",
+      "method": "DELETE",
+      "status": 401,
+      "correlation": "f508ac18-d811-4482-8553-bfe3a0f9ffe8",
+      "result": "PASS"
+    },
+    {
+      "operationId": "establecerUmbralSku",
+      "probe": "jwtMissing",
+      "method": "PUT",
+      "status": 401,
+      "correlation": "95e50342-6048-4f25-b7a1-2ab5cd3c181b",
+      "result": "PASS"
+    },
+    {
+      "operationId": "establecerUmbralSku",
+      "probe": "jwtInvalid",
+      "method": "PUT",
+      "status": 401,
+      "correlation": "9025f2e7-8c44-4531-90f4-02332e1e5b9e",
+      "result": "PASS"
+    },
+    {
+      "operationId": "evaluarPromociones",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "4bf9efff-3bbd-4c81-8171-1f786d3d10d4",
+      "result": "PASS"
+    },
+    {
+      "operationId": "evaluarPromociones",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "7cc8cfe6-1833-4dac-b183-bc786b6eb1b4",
+      "result": "PASS"
+    },
+    {
+      "operationId": "liberarReserva",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "6a5b7fcd-7069-40b9-b94c-5de06bdd495f",
+      "result": "PASS"
+    },
+    {
+      "operationId": "liberarReserva",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "f6ede2cd-0ae7-429b-9efe-a6bc8674d497",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarAlertasOperativasInventario",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "60b01fa7-2184-4f74-9d4c-d357d8a81b99",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarAlertasOperativasInventario",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "02da1233-0800-4f94-a64a-76f9106fe335",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarAuditoriaPrecios",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "79f77e4b-6980-4dad-bdd5-f5a790395298",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarAuditoriaPrecios",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "c835ab0e-cfa8-4f5e-aa72-ac6aade37640",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarAuditoriaPreciosAdministracion",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "d02cd52d-2798-48fa-be4f-76059176967e",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarAuditoriaPreciosAdministracion",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "bb9a90f1-e0b9-433a-a82f-854aa0678733",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarCaracteristicas",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "3b769f16-d21b-48c8-8307-3426943f7c09",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarCaracteristicas",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "f48ce911-1650-4473-926d-b5a729644020",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarCategorias",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "3d9bec09-3a47-4143-bbac-ab75836135f9",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarCategorias",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "6518b6ba-912f-465d-bb5d-17e86b9f892f",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarCategoriasAdmin",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "916af6c0-9dd6-4679-a3a0-cdf0396cb97f",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarCategoriasAdmin",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "7a4aa451-f283-48f4-b730-377183a89b44",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarCombosAdmin",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "5abfbc15-6957-4835-b3e0-78b4d64cf492",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarCombosAdmin",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "4ade6dbf-5e87-4d15-8490-4ca20421881d",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarCupones",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "417f1036-f297-44e6-9449-9c7e302e21e9",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarCupones",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "50a99082-a198-4c22-b865-fe9a5b9b005f",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarHistorialSlugCategoria",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "e9a16668-4f53-44b2-9d75-1b4659449f5e",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarHistorialSlugCategoria",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "2371030e-57ec-4160-9cf6-db68fa02854e",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarMarcas",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "b5ba3df5-3a13-4559-aba1-faa05a529c7e",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarMarcas",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "c6ebfea5-9096-4a4c-9ef9-91b0e82f11a9",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarMarcasAdmin",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "8983c7a1-ca2e-4a87-8b0f-58988c2d02b3",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarMarcasAdmin",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "ad5cffd4-7df1-4d39-9d51-cb4f4efebf37",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarProductos",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "9eb12348-94e9-45de-be73-40177880fbac",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarProductos",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "42c549c7-d8cb-4985-b819-8afcdc982603",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarProductosAdministracion",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "1b697a88-430d-45fd-b597-771443bff260",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarProductosAdministracion",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "af137983-b42a-414c-bf67-e30b359bda66",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarProgramacionesPrecioProducto",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "feda59d4-9e53-475b-9dfb-0056e111e6d3",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarProgramacionesPrecioProducto",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "6e1bcf88-b48a-4006-ae80-b86300033077",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarProgramacionesPrecioSku",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "8dad140e-04c1-4597-b462-64607d697a24",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarProgramacionesPrecioSku",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "be5f8644-5642-4532-9108-08f3b275020d",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarPromociones",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "9559576f-5644-4387-9e4b-e77ffb595e23",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarPromociones",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "7358d145-0927-4999-b4a0-e7e2305a4f50",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarPromocionesAdmin",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "56bc2106-ff60-4c69-8bdf-13ea28c48658",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarPromocionesAdmin",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "3c21370c-2786-4ba1-99be-6b204ea4f3bd",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarReglasRecomendacion",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "2c83f256-a7af-4080-a1a9-6b146b0aa4ee",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarReglasRecomendacion",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "6f2df04e-b0d6-4652-9280-df6cae374f02",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarSaldosFisicosAdministracion",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "d142a5c8-8c60-40b4-a6e2-c960af6b90fa",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarSaldosFisicosAdministracion",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "8240ceae-dd82-4d7c-b07f-fe932535f37b",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarTiposProducto",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "dd161201-c926-4d71-b59e-852aaf531ba7",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarTiposProducto",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "04227f60-8954-44ec-bc91-0dbcfa2efab6",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarTrasladosInventario",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "5e9b8f6c-7e93-4f1e-8085-a84241fc72b9",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarTrasladosInventario",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "72ba1228-516f-400b-9700-76cbe6bb54d4",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarUbicacionesInventario",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "d6d8b132-4ce7-4da6-8f0c-d1231fe6cdbd",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarUbicacionesInventario",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "b2a2db9b-3c7c-4d12-928f-a62d5c7d571d",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarValoresCaracteristica",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "a35dfe44-e4c7-4a3c-9a97-aeaa2a5ecf48",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarValoresCaracteristica",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "a05585c0-21f6-418b-850d-9f7bb505ce4e",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarVariantesProducto",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "5844a256-4a34-4299-9f37-7b40bc62195f",
+      "result": "PASS"
+    },
+    {
+      "operationId": "listarVariantesProducto",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "ba8c3a3a-ec46-4589-ae5e-31041be04a5c",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerArbolCategoriasAdmin",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "cab0ece2-80cf-4860-8b9b-8a640484e0d5",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerArbolCategoriasAdmin",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "ecc055c2-a7a5-4880-b5fd-788139b6f543",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerAuditoriaPrecio",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "c8b14aa0-f74c-4840-9f34-ec9a96df5c4d",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerAuditoriaPrecio",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "a98f9bce-8403-4686-8a65-490bedb57a66",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerAuditoriaPrecioAdministracion",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "9e1aea13-e591-4692-8366-5c70ef32b89f",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerAuditoriaPrecioAdministracion",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "178cda42-35e4-4a45-ae25-7bdefc4879bd",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerCaracteristica",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "3b922310-f3b1-4e5b-9cc6-bdc3b6434eba",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerCaracteristica",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "84353989-bc8d-4170-8120-875f7936b97d",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerCategoriaAdmin",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "c476726d-74ab-4ae7-b19d-697bc4b0a3ab",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerCategoriaAdmin",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "ff0867b7-be4d-49ad-9c41-9cae9c80776d",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerCombo",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "741c7b83-8b89-49a2-a660-58678629833e",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerCombo",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "2a8a6814-8d2b-4245-b8be-83e0f77ae6bc",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerCuponAdmin",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "c64ca9ed-0b46-4a92-ad2d-2516edb4c583",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerCuponAdmin",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "736ad3dc-cbb3-426c-8049-2f288f7bbe25",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerDashboardInventario",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "ce459b3f-7e4c-426c-930a-e7f9678fd82d",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerDashboardInventario",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "77a2d2f0-73a0-4123-93b0-27e69dff9e8f",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerDefinicionPrecioProductoAdministracion",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "c2db6a41-a98b-44ad-aadc-9479b8a5ed1b",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerDefinicionPrecioProductoAdministracion",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "5505007a-b65c-468f-8ba0-534e1a130eeb",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerDefinicionPrecioSkuAdministracion",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "ea57dae7-2d8e-4615-bdb7-558078bcdb81",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerDefinicionPrecioSkuAdministracion",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "8f8e9195-ab14-4026-9f5d-23f75b4a6744",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerEsquemaTipoProducto",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "e5ef5e9e-31bf-48d7-a087-8595a78fac0e",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerEsquemaTipoProducto",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "85fcbc7b-b308-4ef8-a79a-33d235460755",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerEstadoReservaH5",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "c33434f8-e24f-4477-af72-82310796aad2",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerEstadoReservaH5",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "e9529998-e069-4034-923e-16dc1e14fc77",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerExportacionAuditoriaPrecios",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "d227ac7f-ecce-49b4-a3fc-27bf0379f592",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerExportacionAuditoriaPrecios",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "20d297b2-fafd-4200-83db-3c1ce5e81b6a",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerExportacionGeneralProductos",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "8fc630d0-b912-423b-bb60-2ed242f6d5ca",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerExportacionGeneralProductos",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "5b4eff29-e9b2-4076-93d5-6c049da8a621",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerImportacionGeneralProductos",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "6d6d9a04-4b3b-4eaf-bf21-00ec5a8394d4",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerImportacionGeneralProductos",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "19f705bf-e330-43b4-8b64-649149228548",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerImportacionPrecios",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "7dbd2b4d-c8b3-4440-9b33-05215a03080d",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerImportacionPrecios",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "10818431-8460-443a-aa76-fcb94cdcb952",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerMarcaAdmin",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "a1880750-0853-4a23-9c0e-b5c62548c2c4",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerMarcaAdmin",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "28026ebd-2bab-4f67-9dc5-9c862ffbf334",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerOperacionCuponH5",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "326e370e-6d2a-4c9f-986a-93cf5c3f43f3",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerOperacionCuponH5",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "a79bcafc-e090-4c12-8e26-e6f355b469b6",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerOperacionMaestra",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "906142aa-d767-48fd-a099-72f2ef0f53bf",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerOperacionMaestra",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "8c7cba23-b333-48bd-813a-1a20acf39131",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerPrecioBaseProducto",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "a60049cd-309a-4764-967e-efee383758e4",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerPrecioBaseProducto",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "80e64370-6f93-431b-917e-12dcb182b757",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerPrecioSku",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "0342347e-e0ce-4776-b294-24621558e13f",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerPrecioSku",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "f59fd342-c143-4a6b-9263-034092b7a7b6",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerPreparacionProducto",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "aa2fc7e9-77c9-4660-bb41-f631eb5ce6c3",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerPreparacionProducto",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "1706c1db-b8c0-42bf-8a43-bfcc25239463",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerProducto",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "c8502baa-559e-4226-940b-6a46a3d944f1",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerProducto",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "040fc396-b414-4e24-9c08-d034265f1fae",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerProductoAdministracion",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "112c5e33-9408-4f2e-9498-7340d7057ff0",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerProductoAdministracion",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "63cb0b32-d835-4dd5-95f4-3b8ce7c8a83b",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerProductoPorSlug",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "88247315-6928-4ec0-9b0a-5dbe1e6b269f",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerProductoPorSlug",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "73570319-c818-448a-8029-e3824c2e0bae",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerPromocionAdmin",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "6d771fab-5822-4086-bbc6-283b4503b26e",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerPromocionAdmin",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "e4a92d0f-9e92-4d92-abf8-c9813e8b9399",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerRecomendaciones",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "267a0d98-cb33-47d6-9c1c-28661aaced66",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerRecomendaciones",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "63a212e0-bca2-4838-9582-bee91d873f25",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerReglaRecomendacion",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "8173f997-fb3a-481d-b760-89e108ac8c11",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerReglaRecomendacion",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "0d39f368-d97a-464b-b853-8265238fbec0",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerSeoCategoriaAdmin",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "15b0222b-0bac-4722-b45f-7659a623bbd9",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerSeoCategoriaAdmin",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "01c83233-c1e7-4e9a-9610-3d3cf37746dc",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerSeoPorSlug",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "27127a86-abd5-4412-9157-3a395d7b054e",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerSeoPorSlug",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "bdb799a3-56a0-4240-8f76-bd7c41ab2e2b",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerTipoProducto",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "20dfa845-19cb-4099-af15-d1115133ae53",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerTipoProducto",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "78ccaa06-4ef1-48d8-8ca3-f9729042abcb",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerTrasladoInventario",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "f8e2bdf9-8ec7-4bd1-ba3c-826b27a37a40",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerTrasladoInventario",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "8c7194e4-fec5-4ff9-876c-02e3f82ff2e2",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerUmbralesInventario",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "3aeac9ff-7a99-4940-acff-a7d34b4d3a54",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerUmbralesInventario",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "ba1a014f-49c7-4cb1-af8c-a57c90a586b0",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerVariante",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "5ef9ce71-3b76-479c-9f56-92692347dddb",
+      "result": "PASS"
+    },
+    {
+      "operationId": "obtenerVariante",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "21881bb1-cb9d-492a-a3c2-f62b4bc52786",
+      "result": "PASS"
+    },
+    {
+      "operationId": "prevalidarImportacionPrecios",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "4b80f2eb-57a5-4bc9-8a5c-a059112a2e67",
+      "result": "PASS"
+    },
+    {
+      "operationId": "prevalidarImportacionPrecios",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "210289ee-8719-4ea0-8dc5-dca4f7a409d5",
+      "result": "PASS"
+    },
+    {
+      "operationId": "programarPrecioBaseProducto",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "f244d44a-7124-4120-b2a5-1ae5dd9465a8",
+      "result": "PASS"
+    },
+    {
+      "operationId": "programarPrecioBaseProducto",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "ab628029-5715-4474-a361-d832ef50a718",
+      "result": "PASS"
+    },
+    {
+      "operationId": "programarPrecioSku",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "76d8ba0e-0b43-4c41-9faf-6f749fbea199",
+      "result": "PASS"
+    },
+    {
+      "operationId": "programarPrecioSku",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "912873e7-d1e9-4dc4-a15c-e15fb1fe0827",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reactivarCaracteristica",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "4cfd2985-7305-413d-b4ed-a1b9dfb925b3",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reactivarCaracteristica",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "dbc2a4fd-293e-4fbe-ab64-4e7a7d396eb6",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reactivarCategoria",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "64a4a187-c2d1-4e5b-9075-84b775f88309",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reactivarCategoria",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "b38c658f-9ee0-4a61-8466-383bba3127e3",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reactivarCombo",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "cc66f253-2bd0-4a23-89fa-4fabd9f28259",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reactivarCombo",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "83607b68-0136-464e-88b8-a62a6d017f74",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reactivarMarca",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "35108516-d129-4b84-83e5-1de7597b8365",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reactivarMarca",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "5527f476-baa0-42ba-ab99-7de30fc0eede",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reactivarProducto",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "82720afb-7201-4e0d-b514-f75aeb80c533",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reactivarProducto",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "5f4a604c-343a-40ab-8518-0b60a9c56e0e",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reactivarTipoProducto",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "6cba5741-1af7-4f8f-b2ae-df2f388aa007",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reactivarTipoProducto",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "3a98978e-d4c2-4e53-88f2-4d661cb7d75b",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reactivarValorCaracteristica",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "f74ab740-3c7c-4591-9bd8-a16209fe1408",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reactivarValorCaracteristica",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "6714885e-c207-48cc-8434-194c7eb647a1",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reactivarVariante",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "80d578e8-f202-46ce-a92f-1fcbc15d58ed",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reactivarVariante",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "d0989bb0-2520-4713-9938-34e7f4ede4bb",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reanudarImportacionGeneral",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "73d02c0f-dcf4-4c67-9297-7922c9dd85c3",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reanudarImportacionGeneral",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "5edd5258-f183-4ff8-b4b4-3e8d832228ef",
+      "result": "PASS"
+    },
+    {
+      "operationId": "registrarRecepcionTrasladoInventario",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "7e57cda8-8ff8-402b-a2bc-3cd7da82438d",
+      "result": "PASS"
+    },
+    {
+      "operationId": "registrarRecepcionTrasladoInventario",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "34ebbf83-6a1b-4744-8a69-5d2259963b08",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reintegrarInventario",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "6e8aed51-a89f-41af-8425-5df987331f8f",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reintegrarInventario",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "e420b316-c91e-4d28-b38d-9fc414b55c07",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reintentarPreparacionProducto",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "685808c2-1c96-4809-8fdb-5cd0faeb9cfc",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reintentarPreparacionProducto",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "56a5e749-5412-47a3-a2fa-0c9a388f4b65",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reintentarPreparacionVariante",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "ce087bb2-0b1b-448b-9dd5-dfbfb9fa9c39",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reintentarPreparacionVariante",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "b382aae6-623b-43a3-996a-88f949a51b9a",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reportarIncidenciaInventario",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "4f2b65cc-4297-4036-8b34-fa205aede910",
+      "result": "PASS"
+    },
+    {
+      "operationId": "reportarIncidenciaInventario",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "7198f8cb-8949-49a5-a4ad-7ff491de6dfa",
+      "result": "PASS"
+    },
+    {
+      "operationId": "resolverCodigoBarras",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "8d0a4630-912d-4fcd-8c44-8f73c85be73d",
+      "result": "PASS"
+    },
+    {
+      "operationId": "resolverCodigoBarras",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "b428d36a-53f9-4bac-a8e8-93ac30790477",
+      "result": "PASS"
+    },
+    {
+      "operationId": "resolverIncidenciaInventario",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "0f372627-37ed-4915-b1f9-3077da03f35a",
+      "result": "PASS"
+    },
+    {
+      "operationId": "resolverIncidenciaInventario",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "3773f571-ab41-4fec-98d8-f02ebede6f78",
+      "result": "PASS"
+    },
+    {
+      "operationId": "resolverSkusAdministracion",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "3cbc8db9-d97a-40f8-b5af-79aa965bf135",
+      "result": "PASS"
+    },
+    {
+      "operationId": "resolverSkusAdministracion",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "d75c6c97-2241-4ccf-953a-bde9b0f8d4b4",
+      "result": "PASS"
+    },
+    {
+      "operationId": "resolverSlugAnterior",
+      "probe": "jwtMissing",
+      "method": "GET",
+      "status": 401,
+      "correlation": "7b35d3aa-5304-4d66-8f3f-c5295180499e",
+      "result": "PASS"
+    },
+    {
+      "operationId": "resolverSlugAnterior",
+      "probe": "jwtInvalid",
+      "method": "GET",
+      "status": 401,
+      "correlation": "4f20ecf0-80a4-422c-b87c-1e755c679dca",
+      "result": "PASS"
+    },
+    {
+      "operationId": "resolverSlugCategoriaCreacion",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "1b630ba2-5be2-4cb5-9c22-5d45377be35f",
+      "result": "PASS"
+    },
+    {
+      "operationId": "resolverSlugCategoriaCreacion",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "e61b27f3-f206-4e24-8c6a-cbf3e4beb2c5",
+      "result": "PASS"
+    },
+    {
+      "operationId": "solicitarDesactivacionCategoria",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "cf0b4632-95f7-48c8-a4c2-a3740b3a539c",
+      "result": "PASS"
+    },
+    {
+      "operationId": "solicitarDesactivacionCategoria",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "428907f4-2d7e-4d9d-91c0-4e590e7db164",
+      "result": "PASS"
+    },
+    {
+      "operationId": "solicitarDesactivacionMarca",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "9d27a008-443d-4f1d-9931-a7ed6f4b7383",
+      "result": "PASS"
+    },
+    {
+      "operationId": "solicitarDesactivacionMarca",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "fee26046-eb6d-4f05-8aff-0adb90599185",
+      "result": "PASS"
+    },
+    {
+      "operationId": "solicitarDesactivacionTipoProducto",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "937ddcee-6364-4f4f-845b-995e281ed9e5",
+      "result": "PASS"
+    },
+    {
+      "operationId": "solicitarDesactivacionTipoProducto",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "509c4a68-7831-40ee-8cb5-823752627b5c",
+      "result": "PASS"
+    },
+    {
+      "operationId": "solicitarDesactivacionValorCaracteristica",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "8ceeb7c7-5abb-4c16-9eb0-1f1540555206",
+      "result": "PASS"
+    },
+    {
+      "operationId": "solicitarDesactivacionValorCaracteristica",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "d889832f-d148-4cc8-9c19-92c3deb1ba1f",
+      "result": "PASS"
+    },
+    {
+      "operationId": "solicitarDesasociacionTipoCaracteristica",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "7ae97ec5-aa2a-40a5-87b8-558d7225f2fe",
+      "result": "PASS"
+    },
+    {
+      "operationId": "solicitarDesasociacionTipoCaracteristica",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "becdee6d-63e5-4402-a52c-b1ed83992cc3",
+      "result": "PASS"
+    },
+    {
+      "operationId": "solicitarReserva",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "1e182ca4-5c09-431a-809c-e806afae4f5b",
+      "result": "PASS"
+    },
+    {
+      "operationId": "solicitarReserva",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "b9834477-d388-4822-b1be-ed95f47b7046",
+      "result": "PASS"
+    },
+    {
+      "operationId": "subirImagenProducto",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "a892cf91-79b5-4c9d-8abd-184b9730aa81",
+      "result": "PASS"
+    },
+    {
+      "operationId": "subirImagenProducto",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "320ef016-a261-4aba-abff-0330f69d1e07",
+      "result": "PASS"
+    },
+    {
+      "operationId": "validarCupon",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "f6c0ede8-2aa7-4fc5-abb2-a8d2d9e103fa",
+      "result": "PASS"
+    },
+    {
+      "operationId": "validarCupon",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "9d149b9f-cd2e-49c2-994d-b7aa856f1665",
+      "result": "PASS"
+    },
+    {
+      "operationId": "verificarCantidadComercial",
+      "probe": "jwtMissing",
+      "method": "POST",
+      "status": 401,
+      "correlation": "6c0179f2-2c3a-4bbf-95e8-626756e2bbef",
+      "result": "PASS"
+    },
+    {
+      "operationId": "verificarCantidadComercial",
+      "probe": "jwtInvalid",
+      "method": "POST",
+      "status": 401,
+      "correlation": "716ba463-7fb1-4e52-9e44-937214828423",
+      "result": "PASS"
+    }
+  ],
+  "operations": [
+    {
+      "operationId": "activarCupon",
+      "apimOperationId": "activarcupon",
+      "method": "POST",
+      "path": "/cupones/{cuponId}/activar",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "activarProducto",
+      "apimOperationId": "activarproducto",
+      "method": "POST",
+      "path": "/productos/{productoId}/activar",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "activarPromocion",
+      "apimOperationId": "activarpromocion",
+      "method": "POST",
+      "path": "/promociones/{promocionId}/activar",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "activarReglaRecomendacion",
+      "apimOperationId": "activarreglarecomendacion",
+      "method": "POST",
+      "path": "/recomendaciones/reglas/{reglaId}/activar",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "activarVariante",
+      "apimOperationId": "activarvariante",
+      "method": "POST",
+      "path": "/productos/{productoId}/variantes/{variantId}/activar",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "actualizarAsociacionTipoCaracteristica",
+      "apimOperationId": "actualizarasociaciontipocaracteristica",
+      "method": "PATCH",
+      "path": "/tipos-producto/{tipoProductoId}/caracteristicas/{caracteristicaId}",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "actualizarCaracteristica",
+      "apimOperationId": "actualizarcaracteristica",
+      "method": "PATCH",
+      "path": "/caracteristicas/{caracteristicaId}",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "actualizarCategoria",
+      "apimOperationId": "actualizarcategoria",
+      "method": "PATCH",
+      "path": "/categorias/{categoriaId}",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "actualizarCombo",
+      "apimOperationId": "actualizarcombo",
+      "method": "PATCH",
+      "path": "/combos/{comboId}",
+      "service": "combos-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "actualizarCupon",
+      "apimOperationId": "actualizarcupon",
+      "method": "PATCH",
+      "path": "/cupones/{cuponId}",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "actualizarMarca",
+      "apimOperationId": "actualizarmarca",
+      "method": "PATCH",
+      "path": "/marcas/{marcaId}",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "multipart_import"
+    },
+    {
+      "operationId": "actualizarPrecioBaseProducto",
+      "apimOperationId": "actualizarpreciobaseproducto",
+      "method": "PATCH",
+      "path": "/precios/productos/{productoId}",
+      "service": "pricing-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "actualizarPrecioSku",
+      "apimOperationId": "actualizarpreciosku",
+      "method": "PATCH",
+      "path": "/precios/skus/{sku}",
+      "service": "pricing-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "actualizarProducto",
+      "apimOperationId": "actualizarproducto",
+      "method": "PATCH",
+      "path": "/productos/{productoId}",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "actualizarPromocion",
+      "apimOperationId": "actualizarpromocion",
+      "method": "PATCH",
+      "path": "/promociones/{promocionId}",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "actualizarReglaRecomendacion",
+      "apimOperationId": "actualizarreglarecomendacion",
+      "method": "PATCH",
+      "path": "/recomendaciones/reglas/{reglaId}",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "actualizarSeoCategoria",
+      "apimOperationId": "actualizarseocategoria",
+      "method": "PATCH",
+      "path": "/categorias/{categoriaId}/seo",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "actualizarUmbralGlobal",
+      "apimOperationId": "actualizarumbralglobal",
+      "method": "PUT",
+      "path": "/inventario/umbrales/global",
+      "service": "inventory-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "actualizarValorCaracteristica",
+      "apimOperationId": "actualizarvalorcaracteristica",
+      "method": "PATCH",
+      "path": "/caracteristicas/{caracteristicaId}/valores/{valorId}",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "actualizarVariante",
+      "apimOperationId": "actualizarvariante",
+      "method": "PATCH",
+      "path": "/productos/{productoId}/variantes/{variantId}",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "admitirConsumoCuponH5",
+      "apimOperationId": "admitirconsumocuponh5",
+      "method": "POST",
+      "path": "/cupones/consumos",
+      "service": "promotions-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "cupones:consumir"
+      ],
+      "clients": [
+        "modulo-ventas"
+      ],
+      "rateProfile": "g5_protected"
+    },
+    {
+      "operationId": "admitirRestauracionCuponH5",
+      "apimOperationId": "admitirrestauracioncuponh5",
+      "method": "POST",
+      "path": "/cupones/restauraciones",
+      "service": "promotions-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "cupones:restaurar"
+      ],
+      "clients": [
+        "modulo-ventas"
+      ],
+      "rateProfile": "g5_protected"
+    },
+    {
+      "operationId": "asociarCaracteristicaTipoProducto",
+      "apimOperationId": "asociarcaracteristicatipoproducto",
+      "method": "POST",
+      "path": "/tipos-producto/{tipoProductoId}/caracteristicas",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "conciliarExportacionGeneralPorCorrelacion",
+      "apimOperationId": "conciliarexportaciongeneralporcorrelacion",
+      "method": "GET",
+      "path": "/carga-masiva/productos/exportaciones/por-correlacion/{correlationId}",
+      "service": "bulk-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "conciliarImportacionGeneralPorCorrelacion",
+      "apimOperationId": "conciliarimportaciongeneralporcorrelacion",
+      "method": "GET",
+      "path": "/carga-masiva/productos/importaciones/por-correlacion/{correlationId}",
+      "service": "bulk-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "conciliarVentaOffline",
+      "apimOperationId": "conciliarventaoffline",
+      "method": "POST",
+      "path": "/inventario/conciliaciones-offline",
+      "service": "inventory-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "inventario:conciliar-offline"
+      ],
+      "clients": [
+        "modulo-ventas"
+      ],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "confirmarReserva",
+      "apimOperationId": "confirmarreserva",
+      "method": "POST",
+      "path": "/inventario/reservas/{reservaId}/confirmar",
+      "service": "inventory-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "inventario:consumir"
+      ],
+      "clients": [
+        "modulo-ventas"
+      ],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "consultarDatosFisicos",
+      "apimOperationId": "consultardatosfisicos",
+      "method": "POST",
+      "path": "/productos/datos-fisicos/consulta",
+      "service": "catalog-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "productos:fisicos:leer"
+      ],
+      "clients": [
+        "modulo-despacho"
+      ],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "consultarDisponibilidad",
+      "apimOperationId": "consultardisponibilidad",
+      "method": "GET",
+      "path": "/inventario/disponibilidad",
+      "service": "inventory-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "inventario:disponibilidad:leer"
+      ],
+      "clients": [
+        "modulo-postventa",
+        "modulo-ventas"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "consultarDisponibilidadCombo",
+      "apimOperationId": "consultardisponibilidadcombo",
+      "method": "GET",
+      "path": "/combos/{comboId}/disponibilidad",
+      "service": "combos-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "combos:leer"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-retail"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "consultarDisponibilidadComercial",
+      "apimOperationId": "consultardisponibilidadcomercial",
+      "method": "GET",
+      "path": "/inventario/disponibilidad/comercial",
+      "service": "inventory-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "inventario:disponibilidad:leer"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-productos",
+        "modulo-retail"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "consultarOperacionInventario",
+      "apimOperationId": "consultaroperacioninventario",
+      "method": "GET",
+      "path": "/inventario/operaciones/{operationId}",
+      "service": "inventory-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "inventario:operaciones:leer"
+      ],
+      "clients": [
+        "modulo-ventas"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "consultarPrecios",
+      "apimOperationId": "consultarprecios",
+      "method": "GET",
+      "path": "/precios",
+      "service": "pricing-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "precios:leer"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-productos",
+        "modulo-retail"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "crearCaracteristica",
+      "apimOperationId": "crearcaracteristica",
+      "method": "POST",
+      "path": "/caracteristicas",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "crearCategoria",
+      "apimOperationId": "crearcategoria",
+      "method": "POST",
+      "path": "/categorias",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "crearCombo",
+      "apimOperationId": "crearcombo",
+      "method": "POST",
+      "path": "/combos",
+      "service": "combos-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "crearComboAdministracion",
+      "apimOperationId": "crearcomboadministracion",
+      "method": "POST",
+      "path": "/combos/administracion",
+      "service": "combos-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "crearCupon",
+      "apimOperationId": "crearcupon",
+      "method": "POST",
+      "path": "/cupones",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "crearExportacionAuditoriaPrecios",
+      "apimOperationId": "crearexportacionauditoriaprecios",
+      "method": "POST",
+      "path": "/auditoria-precios/exportaciones",
+      "service": "price-audit-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "crearExportacionGeneralProductos",
+      "apimOperationId": "crearexportaciongeneralproductos",
+      "method": "POST",
+      "path": "/carga-masiva/productos/exportaciones",
+      "service": "bulk-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "crearImportacionGeneralProductos",
+      "apimOperationId": "crearimportaciongeneralproductos",
+      "method": "POST",
+      "path": "/carga-masiva/productos/importaciones",
+      "service": "bulk-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "multipart_import"
+    },
+    {
+      "operationId": "crearImportacionPrecios",
+      "apimOperationId": "crearimportacionprecios",
+      "method": "POST",
+      "path": "/precios/importaciones",
+      "service": "pricing-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "multipart_import"
+    },
+    {
+      "operationId": "crearMarca",
+      "apimOperationId": "crearmarca",
+      "method": "POST",
+      "path": "/marcas",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "multipart_import"
+    },
+    {
+      "operationId": "crearProducto",
+      "apimOperationId": "crearproducto",
+      "method": "POST",
+      "path": "/productos",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "crearPromocion",
+      "apimOperationId": "crearpromocion",
+      "method": "POST",
+      "path": "/promociones",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "crearReglaRecomendacion",
+      "apimOperationId": "crearreglarecomendacion",
+      "method": "POST",
+      "path": "/recomendaciones/reglas",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "crearTipoProducto",
+      "apimOperationId": "creartipoproducto",
+      "method": "POST",
+      "path": "/tipos-producto",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "crearValorCaracteristica",
+      "apimOperationId": "crearvalorcaracteristica",
+      "method": "POST",
+      "path": "/caracteristicas/{caracteristicaId}/valores",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "crearVariante",
+      "apimOperationId": "crearvariante",
+      "method": "POST",
+      "path": "/productos/{productoId}/variantes",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "desactivarCaracteristica",
+      "apimOperationId": "desactivarcaracteristica",
+      "method": "POST",
+      "path": "/caracteristicas/{caracteristicaId}/desactivar",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "desactivarCombo",
+      "apimOperationId": "desactivarcombo",
+      "method": "POST",
+      "path": "/combos/{comboId}/desactivar",
+      "service": "combos-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "desactivarCupon",
+      "apimOperationId": "desactivarcupon",
+      "method": "POST",
+      "path": "/cupones/{cuponId}/desactivar",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "desactivarProducto",
+      "apimOperationId": "desactivarproducto",
+      "method": "POST",
+      "path": "/productos/{productoId}/desactivar",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "desactivarPromocion",
+      "apimOperationId": "desactivarpromocion",
+      "method": "POST",
+      "path": "/promociones/{promocionId}/desactivar",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "desactivarReglaRecomendacion",
+      "apimOperationId": "desactivarreglarecomendacion",
+      "method": "POST",
+      "path": "/recomendaciones/reglas/{reglaId}/desactivar",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "desactivarVariante",
+      "apimOperationId": "desactivarvariante",
+      "method": "POST",
+      "path": "/productos/{productoId}/variantes/{variantId}/desactivar",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "descargarExportacionAuditoriaPrecios",
+      "apimOperationId": "descargarexportacionauditoriaprecios",
+      "method": "GET",
+      "path": "/auditoria-precios/exportaciones/{exportId}/archivo",
+      "service": "price-audit-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "expensive_export"
+    },
+    {
+      "operationId": "descargarExportacionGeneralProductos",
+      "apimOperationId": "descargarexportaciongeneralproductos",
+      "method": "GET",
+      "path": "/carga-masiva/productos/exportaciones/{exportId}/archivo",
+      "service": "bulk-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "expensive_export"
+    },
+    {
+      "operationId": "descargarPlantillaProductos",
+      "apimOperationId": "descargarplantillaproductos",
+      "method": "GET",
+      "path": "/carga-masiva/productos/plantilla",
+      "service": "bulk-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "expensive_export"
+    },
+    {
+      "operationId": "descargarReporteImportacionGeneral",
+      "apimOperationId": "descargarreporteimportaciongeneral",
+      "method": "GET",
+      "path": "/carga-masiva/productos/importaciones/{batchId}/reporte",
+      "service": "bulk-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "expensive_export"
+    },
+    {
+      "operationId": "descargarReporteImportacionPrecios",
+      "apimOperationId": "descargarreporteimportacionprecios",
+      "method": "GET",
+      "path": "/precios/importaciones/{batchId}/reporte",
+      "service": "pricing-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "expensive_export"
+    },
+    {
+      "operationId": "eliminarUmbralSku",
+      "apimOperationId": "eliminarumbralsku",
+      "method": "DELETE",
+      "path": "/inventario/umbrales/skus/{sku}",
+      "service": "inventory-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "establecerUmbralSku",
+      "apimOperationId": "establecerumbralsku",
+      "method": "PUT",
+      "path": "/inventario/umbrales/skus/{sku}",
+      "service": "inventory-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "evaluarPromociones",
+      "apimOperationId": "evaluarpromociones",
+      "method": "POST",
+      "path": "/promociones/evaluar",
+      "service": "promotions-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "promociones:evaluar"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-retail"
+      ],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "liberarReserva",
+      "apimOperationId": "liberarreserva",
+      "method": "POST",
+      "path": "/inventario/reservas/{reservaId}/liberar",
+      "service": "inventory-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "inventario:liberar"
+      ],
+      "clients": [
+        "modulo-ventas"
+      ],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "listarAlertasOperativasInventario",
+      "apimOperationId": "listaralertasoperativasinventario",
+      "method": "GET",
+      "path": "/inventario/alertas",
+      "service": "inventory-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "admin_read"
+    },
+    {
+      "operationId": "listarAuditoriaPrecios",
+      "apimOperationId": "listarauditoriaprecios",
+      "method": "GET",
+      "path": "/auditoria-precios",
+      "service": "price-audit-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "listarAuditoriaPreciosAdministracion",
+      "apimOperationId": "listarauditoriapreciosadministracion",
+      "method": "GET",
+      "path": "/auditoria-precios/administracion",
+      "service": "price-audit-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "admin_read"
+    },
+    {
+      "operationId": "listarCaracteristicas",
+      "apimOperationId": "listarcaracteristicas",
+      "method": "GET",
+      "path": "/caracteristicas",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "listarCategorias",
+      "apimOperationId": "listarcategorias",
+      "method": "GET",
+      "path": "/categorias",
+      "service": "taxonomy-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "catalogo:leer"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-retail"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "listarCategoriasAdmin",
+      "apimOperationId": "listarcategoriasadmin",
+      "method": "GET",
+      "path": "/categorias/administracion",
+      "service": "taxonomy-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "catalogo:leer"
+      ],
+      "clients": [
+        "modulo-productos"
+      ],
+      "rateProfile": "admin_read"
+    },
+    {
+      "operationId": "listarCombosAdmin",
+      "apimOperationId": "listarcombosadmin",
+      "method": "GET",
+      "path": "/combos",
+      "service": "combos-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "listarCupones",
+      "apimOperationId": "listarcupones",
+      "method": "GET",
+      "path": "/cupones",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "listarHistorialSlugCategoria",
+      "apimOperationId": "listarhistorialslugcategoria",
+      "method": "GET",
+      "path": "/categorias/{categoriaId}/seo/historial",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "listarMarcas",
+      "apimOperationId": "listarmarcas",
+      "method": "GET",
+      "path": "/marcas",
+      "service": "taxonomy-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "catalogo:leer"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-retail"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "listarMarcasAdmin",
+      "apimOperationId": "listarmarcasadmin",
+      "method": "GET",
+      "path": "/marcas/administracion",
+      "service": "taxonomy-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "catalogo:leer"
+      ],
+      "clients": [
+        "modulo-productos"
+      ],
+      "rateProfile": "admin_read"
+    },
+    {
+      "operationId": "listarProductos",
+      "apimOperationId": "listarproductos",
+      "method": "GET",
+      "path": "/productos",
+      "service": "catalog-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "catalogo:leer"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-retail",
+        "modulo-ventas"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "listarProductosAdministracion",
+      "apimOperationId": "listarproductosadministracion",
+      "method": "GET",
+      "path": "/productos/administracion",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "admin_read"
+    },
+    {
+      "operationId": "listarProgramacionesPrecioProducto",
+      "apimOperationId": "listarprogramacionesprecioproducto",
+      "method": "GET",
+      "path": "/precios/productos/{productoId}/programaciones",
+      "service": "pricing-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "listarProgramacionesPrecioSku",
+      "apimOperationId": "listarprogramacionespreciosku",
+      "method": "GET",
+      "path": "/precios/skus/{sku}/programaciones",
+      "service": "pricing-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "listarPromociones",
+      "apimOperationId": "listarpromociones",
+      "method": "GET",
+      "path": "/promociones",
+      "service": "promotions-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "promociones:leer"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-retail"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "listarPromocionesAdmin",
+      "apimOperationId": "listarpromocionesadmin",
+      "method": "GET",
+      "path": "/promociones/administracion",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "admin_read"
+    },
+    {
+      "operationId": "listarReglasRecomendacion",
+      "apimOperationId": "listarreglasrecomendacion",
+      "method": "GET",
+      "path": "/recomendaciones/reglas",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "listarSaldosFisicosAdministracion",
+      "apimOperationId": "listarsaldosfisicosadministracion",
+      "method": "GET",
+      "path": "/inventario/administracion/saldos",
+      "service": "inventory-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "admin_read"
+    },
+    {
+      "operationId": "listarTiposProducto",
+      "apimOperationId": "listartiposproducto",
+      "method": "GET",
+      "path": "/tipos-producto",
+      "service": "taxonomy-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "catalogo:leer"
+      ],
+      "clients": [
+        "modulo-productos"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "listarTrasladosInventario",
+      "apimOperationId": "listartrasladosinventario",
+      "method": "GET",
+      "path": "/inventario/traslados",
+      "service": "inventory-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "listarUbicacionesInventario",
+      "apimOperationId": "listarubicacionesinventario",
+      "method": "GET",
+      "path": "/inventario/ubicaciones",
+      "service": "inventory-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "admin_read"
+    },
+    {
+      "operationId": "listarValoresCaracteristica",
+      "apimOperationId": "listarvalorescaracteristica",
+      "method": "GET",
+      "path": "/caracteristicas/{caracteristicaId}/valores",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "listarVariantesProducto",
+      "apimOperationId": "listarvariantesproducto",
+      "method": "GET",
+      "path": "/productos/{productoId}/variantes",
+      "service": "catalog-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "catalogo:leer"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-retail"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerArbolCategoriasAdmin",
+      "apimOperationId": "obtenerarbolcategoriasadmin",
+      "method": "GET",
+      "path": "/categorias/arbol",
+      "service": "taxonomy-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "catalogo:leer"
+      ],
+      "clients": [
+        "modulo-productos"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerAuditoriaPrecio",
+      "apimOperationId": "obtenerauditoriaprecio",
+      "method": "GET",
+      "path": "/auditoria-precios/{auditId}",
+      "service": "price-audit-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerAuditoriaPrecioAdministracion",
+      "apimOperationId": "obtenerauditoriaprecioadministracion",
+      "method": "GET",
+      "path": "/auditoria-precios/administracion/{auditId}",
+      "service": "price-audit-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "admin_read"
+    },
+    {
+      "operationId": "obtenerCaracteristica",
+      "apimOperationId": "obtenercaracteristica",
+      "method": "GET",
+      "path": "/caracteristicas/{caracteristicaId}",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerCategoriaAdmin",
+      "apimOperationId": "obtenercategoriaadmin",
+      "method": "GET",
+      "path": "/categorias/{categoriaId}",
+      "service": "taxonomy-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "catalogo:leer"
+      ],
+      "clients": [
+        "modulo-productos"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerCombo",
+      "apimOperationId": "obtenercombo",
+      "method": "GET",
+      "path": "/combos/{comboId}",
+      "service": "combos-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "combos:leer"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-retail"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerCuponAdmin",
+      "apimOperationId": "obtenercuponadmin",
+      "method": "GET",
+      "path": "/cupones/{cuponId}",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerDashboardInventario",
+      "apimOperationId": "obtenerdashboardinventario",
+      "method": "GET",
+      "path": "/inventario/dashboard",
+      "service": "inventory-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerDefinicionPrecioProductoAdministracion",
+      "apimOperationId": "obtenerdefinicionprecioproductoadministracion",
+      "method": "GET",
+      "path": "/precios/administracion/productos/{productoId}",
+      "service": "pricing-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "admin_read"
+    },
+    {
+      "operationId": "obtenerDefinicionPrecioSkuAdministracion",
+      "apimOperationId": "obtenerdefinicionprecioskuadministracion",
+      "method": "GET",
+      "path": "/precios/administracion/skus/{sku}",
+      "service": "pricing-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "admin_read"
+    },
+    {
+      "operationId": "obtenerEsquemaTipoProducto",
+      "apimOperationId": "obteneresquematipoproducto",
+      "method": "GET",
+      "path": "/tipos-producto/{tipoProductoId}/caracteristicas",
+      "service": "taxonomy-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "catalogo:leer"
+      ],
+      "clients": [
+        "modulo-productos"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerEstadoReservaH5",
+      "apimOperationId": "obtenerestadoreservah5",
+      "method": "GET",
+      "path": "/inventario/reservas/{reservaId}/estado",
+      "service": "inventory-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "inventario:reservas:estado:leer"
+      ],
+      "clients": [
+        "modulo-ventas"
+      ],
+      "rateProfile": "g5_protected"
+    },
+    {
+      "operationId": "obtenerExportacionAuditoriaPrecios",
+      "apimOperationId": "obtenerexportacionauditoriaprecios",
+      "method": "GET",
+      "path": "/auditoria-precios/exportaciones/{exportId}",
+      "service": "price-audit-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerExportacionGeneralProductos",
+      "apimOperationId": "obtenerexportaciongeneralproductos",
+      "method": "GET",
+      "path": "/carga-masiva/productos/exportaciones/{exportId}",
+      "service": "bulk-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerImportacionGeneralProductos",
+      "apimOperationId": "obtenerimportaciongeneralproductos",
+      "method": "GET",
+      "path": "/carga-masiva/productos/importaciones/{batchId}",
+      "service": "bulk-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerImportacionPrecios",
+      "apimOperationId": "obtenerimportacionprecios",
+      "method": "GET",
+      "path": "/precios/importaciones/{batchId}",
+      "service": "pricing-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerMarcaAdmin",
+      "apimOperationId": "obtenermarcaadmin",
+      "method": "GET",
+      "path": "/marcas/{marcaId}",
+      "service": "taxonomy-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "catalogo:leer"
+      ],
+      "clients": [
+        "modulo-productos"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerOperacionCuponH5",
+      "apimOperationId": "obteneroperacioncuponh5",
+      "method": "GET",
+      "path": "/cupones/operaciones/{operationId}",
+      "service": "promotions-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "cupones:operaciones:leer"
+      ],
+      "clients": [
+        "modulo-ventas"
+      ],
+      "rateProfile": "g5_protected"
+    },
+    {
+      "operationId": "obtenerOperacionMaestra",
+      "apimOperationId": "obteneroperacionmaestra",
+      "method": "GET",
+      "path": "/taxonomia/operaciones/{operationId}",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerPrecioBaseProducto",
+      "apimOperationId": "obtenerpreciobaseproducto",
+      "method": "GET",
+      "path": "/precios/productos/{productoId}",
+      "service": "pricing-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerPrecioSku",
+      "apimOperationId": "obtenerpreciosku",
+      "method": "GET",
+      "path": "/precios/skus/{sku}",
+      "service": "pricing-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "precios:leer"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-productos",
+        "modulo-retail"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerPreparacionProducto",
+      "apimOperationId": "obtenerpreparacionproducto",
+      "method": "GET",
+      "path": "/productos/{productoId}/preparacion",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerProducto",
+      "apimOperationId": "obtenerproducto",
+      "method": "GET",
+      "path": "/productos/{productoId}",
+      "service": "catalog-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "catalogo:leer"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-productos",
+        "modulo-retail"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerProductoAdministracion",
+      "apimOperationId": "obtenerproductoadministracion",
+      "method": "GET",
+      "path": "/productos/administracion/{productoId}",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "admin_read"
+    },
+    {
+      "operationId": "obtenerProductoPorSlug",
+      "apimOperationId": "obtenerproductoporslug",
+      "method": "GET",
+      "path": "/productos/por-slug/{slug}",
+      "service": "catalog-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "catalogo:leer"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-retail"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerPromocionAdmin",
+      "apimOperationId": "obtenerpromocionadmin",
+      "method": "GET",
+      "path": "/promociones/{promocionId}",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerRecomendaciones",
+      "apimOperationId": "obtenerrecomendaciones",
+      "method": "GET",
+      "path": "/recomendaciones",
+      "service": "promotions-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "recomendaciones:leer"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-retail"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerReglaRecomendacion",
+      "apimOperationId": "obtenerreglarecomendacion",
+      "method": "GET",
+      "path": "/recomendaciones/reglas/{reglaId}",
+      "service": "promotions-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerSeoCategoriaAdmin",
+      "apimOperationId": "obtenerseocategoriaadmin",
+      "method": "GET",
+      "path": "/categorias/{categoriaId}/seo",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerSeoPorSlug",
+      "apimOperationId": "obtenerseoporslug",
+      "method": "GET",
+      "path": "/seo/{slug}",
+      "service": "taxonomy-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "catalogo:leer"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-retail"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerTipoProducto",
+      "apimOperationId": "obtenertipoproducto",
+      "method": "GET",
+      "path": "/tipos-producto/{tipoProductoId}",
+      "service": "taxonomy-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "catalogo:leer"
+      ],
+      "clients": [
+        "modulo-productos"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerTrasladoInventario",
+      "apimOperationId": "obtenertrasladoinventario",
+      "method": "GET",
+      "path": "/inventario/traslados/{trasladoId}",
+      "service": "inventory-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerUmbralesInventario",
+      "apimOperationId": "obtenerumbralesinventario",
+      "method": "GET",
+      "path": "/inventario/umbrales",
+      "service": "inventory-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "obtenerVariante",
+      "apimOperationId": "obtenervariante",
+      "method": "GET",
+      "path": "/productos/{productoId}/variantes/{variantId}",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "prevalidarImportacionPrecios",
+      "apimOperationId": "prevalidarimportacionprecios",
+      "method": "POST",
+      "path": "/precios/importaciones/prevalidar",
+      "service": "pricing-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "multipart_import"
+    },
+    {
+      "operationId": "programarPrecioBaseProducto",
+      "apimOperationId": "programarpreciobaseproducto",
+      "method": "POST",
+      "path": "/precios/productos/{productoId}/programaciones",
+      "service": "pricing-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "programarPrecioSku",
+      "apimOperationId": "programarpreciosku",
+      "method": "POST",
+      "path": "/precios/skus/{sku}/programaciones",
+      "service": "pricing-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "reactivarCaracteristica",
+      "apimOperationId": "reactivarcaracteristica",
+      "method": "POST",
+      "path": "/caracteristicas/{caracteristicaId}/reactivar",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "reactivarCategoria",
+      "apimOperationId": "reactivarcategoria",
+      "method": "POST",
+      "path": "/categorias/{categoriaId}/reactivar",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "reactivarCombo",
+      "apimOperationId": "reactivarcombo",
+      "method": "POST",
+      "path": "/combos/{comboId}/reactivar",
+      "service": "combos-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "reactivarMarca",
+      "apimOperationId": "reactivarmarca",
+      "method": "POST",
+      "path": "/marcas/{marcaId}/reactivar",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "reactivarProducto",
+      "apimOperationId": "reactivarproducto",
+      "method": "POST",
+      "path": "/productos/{productoId}/reactivar",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "reactivarTipoProducto",
+      "apimOperationId": "reactivartipoproducto",
+      "method": "POST",
+      "path": "/tipos-producto/{tipoProductoId}/reactivar",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "reactivarValorCaracteristica",
+      "apimOperationId": "reactivarvalorcaracteristica",
+      "method": "POST",
+      "path": "/caracteristicas/{caracteristicaId}/valores/{valorId}/reactivar",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "reactivarVariante",
+      "apimOperationId": "reactivarvariante",
+      "method": "POST",
+      "path": "/productos/{productoId}/variantes/{variantId}/reactivar",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "reanudarImportacionGeneral",
+      "apimOperationId": "reanudarimportaciongeneral",
+      "method": "POST",
+      "path": "/carga-masiva/productos/importaciones/{batchId}/reanudar",
+      "service": "bulk-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "registrarRecepcionTrasladoInventario",
+      "apimOperationId": "registrarrecepciontrasladoinventario",
+      "method": "POST",
+      "path": "/inventario/traslados/{trasladoId}/recepciones",
+      "service": "inventory-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "reintegrarInventario",
+      "apimOperationId": "reintegrarinventario",
+      "method": "POST",
+      "path": "/inventario/reintegros",
+      "service": "inventory-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "inventario:reintegrar"
+      ],
+      "clients": [
+        "modulo-postventa",
+        "modulo-ventas"
+      ],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "reintentarPreparacionProducto",
+      "apimOperationId": "reintentarpreparacionproducto",
+      "method": "POST",
+      "path": "/productos/{productoId}/preparacion/reintentar",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "reintentarPreparacionVariante",
+      "apimOperationId": "reintentarpreparacionvariante",
+      "method": "POST",
+      "path": "/productos/{productoId}/variantes/{variantId}/preparacion/reintentar",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "reportarIncidenciaInventario",
+      "apimOperationId": "reportarincidenciainventario",
+      "method": "POST",
+      "path": "/inventario/incidencias",
+      "service": "inventory-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "inventario:incidencias:reportar"
+      ],
+      "clients": [
+        "modulo-retail"
+      ],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "resolverCodigoBarras",
+      "apimOperationId": "resolvercodigobarras",
+      "method": "POST",
+      "path": "/productos/codigos-barras/resolver",
+      "service": "catalog-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "catalogo:leer"
+      ],
+      "clients": [
+        "modulo-retail"
+      ],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "resolverIncidenciaInventario",
+      "apimOperationId": "resolverincidenciainventario",
+      "method": "POST",
+      "path": "/inventario/incidencias/{incidenciaId}/resolver",
+      "service": "inventory-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "inventario:incidencias:resolver"
+      ],
+      "clients": [
+        "modulo-retail"
+      ],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "resolverSkusAdministracion",
+      "apimOperationId": "resolverskusadministracion",
+      "method": "POST",
+      "path": "/productos/administracion/skus/resolver",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "resolverSlugAnterior",
+      "apimOperationId": "resolversluganterior",
+      "method": "GET",
+      "path": "/seo/resoluciones/{slugAnterior}",
+      "service": "taxonomy-svc",
+      "auth": [
+        "serviceBearer",
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [
+        "catalogo:leer"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-retail"
+      ],
+      "rateProfile": "commercial_read"
+    },
+    {
+      "operationId": "resolverSlugCategoriaCreacion",
+      "apimOperationId": "resolverslugcategoriacreacion",
+      "method": "POST",
+      "path": "/seo/categorias/slug/resolver",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "solicitarDesactivacionCategoria",
+      "apimOperationId": "solicitardesactivacioncategoria",
+      "method": "POST",
+      "path": "/categorias/{categoriaId}/desactivar",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "solicitarDesactivacionMarca",
+      "apimOperationId": "solicitardesactivacionmarca",
+      "method": "POST",
+      "path": "/marcas/{marcaId}/desactivar",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "solicitarDesactivacionTipoProducto",
+      "apimOperationId": "solicitardesactivaciontipoproducto",
+      "method": "POST",
+      "path": "/tipos-producto/{tipoProductoId}/desactivar",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "solicitarDesactivacionValorCaracteristica",
+      "apimOperationId": "solicitardesactivacionvalorcaracteristica",
+      "method": "POST",
+      "path": "/caracteristicas/{caracteristicaId}/valores/{valorId}/desactivar",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "solicitarDesasociacionTipoCaracteristica",
+      "apimOperationId": "solicitardesasociaciontipocaracteristica",
+      "method": "POST",
+      "path": "/tipos-producto/{tipoProductoId}/caracteristicas/{caracteristicaId}/desasociar",
+      "service": "taxonomy-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "solicitarReserva",
+      "apimOperationId": "solicitarreserva",
+      "method": "POST",
+      "path": "/inventario/reservas",
+      "service": "inventory-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "inventario:reservar"
+      ],
+      "clients": [
+        "modulo-ventas"
+      ],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "subirImagenProducto",
+      "apimOperationId": "subirimagenproducto",
+      "method": "POST",
+      "path": "/productos/imagenes",
+      "service": "catalog-svc",
+      "auth": [
+        "userBearer"
+      ],
+      "roles": [
+        "GESTOR_COMERCIAL"
+      ],
+      "scopes": [],
+      "clients": [],
+      "rateProfile": "multipart_import"
+    },
+    {
+      "operationId": "validarCupon",
+      "apimOperationId": "validarcupon",
+      "method": "POST",
+      "path": "/cupones/validar",
+      "service": "promotions-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "cupones:validar"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-retail"
+      ],
+      "rateProfile": "business_write"
+    },
+    {
+      "operationId": "verificarCantidadComercial",
+      "apimOperationId": "verificarcantidadcomercial",
+      "method": "POST",
+      "path": "/inventario/disponibilidad/comercial/verificar",
+      "service": "inventory-svc",
+      "auth": [
+        "serviceBearer"
+      ],
+      "roles": [],
+      "scopes": [
+        "inventario:disponibilidad:leer"
+      ],
+      "clients": [
+        "modulo-chatbot",
+        "modulo-marketplace",
+        "modulo-retail"
+      ],
+      "rateProfile": "business_write"
+    }
+  ]
+}

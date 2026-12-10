@@ -76,18 +76,87 @@ Las pruebas funcionales M2M pendientes se registran por separado. G5 conserva la
 
 | Evidencia | Resultado |
 | --- | --- |
-| API pública | <code>https://apim-g6-productos-chile.azure-api.net/api/v1</code>, revisión <code>2</code>, release <code>h6-a44cf3f23c86469bb4e7502c2d0562a2</code> registrado a las 11:45 PET. |
-| Operaciones | 154 comprobadas por método, ruta e identificador en ARM. Incluye ambos GET de Pricing y las cuatro operaciones G5. |
+| API pública | <code>https://apim-g6-productos-chile.azure-api.net/api/v1</code>, revisión <code>2</code>, release <code>h6-a44cf3f23c86469bb4e7502c2d0562a2</code> registrado el 10 de diciembre de 2026 a las 11:45 PET (<code>2026-12-10T16:45:23.093Z</code>). |
+| Operaciones | 154 comprobadas por método, ruta e identificador en ARM. Incluye ambos GET administrativos de Pricing (<code>userBearer</code> + <code>GESTOR_COMERCIAL</code>) y las cuatro operaciones G5 (<code>serviceBearer</code> + <code>modulo-ventas</code>). Cero exclusiones internas publicadas (5 excluidas). |
+| Revalidación de solo lectura (10/12 17:04 UTC) | Lectura ARM directa sobre la revisión <code>2</code>: 154/154 operaciones y 154/154 políticas verificadas (0 discrepancias de método, ruta, exclusiones o políticas); distribución exacta de los 6 perfiles de tasa (<code>commercial_read</code>: 52, <code>admin_read</code>: 12, <code>business_write</code>: 75, <code>multipart_import</code>: 6, <code>expensive_export</code>: 5, <code>g5_protected</code>: 4); <code>OuterXml</code> de la política pública coincide con <code>ee51f515…</code>; Gateway directo <code>api-gateway--0000010</code> con ingress externo activo (100 % tráfico) y <code>/health</code> <code>200</code>. |
 | Seguridad real en la revisión | 308 rechazos <code>401</code> por JWT ausente o inválido, cinco <code>404</code> de rutas internas y un preflight CORS <code>200</code>. Azure Monitor corroboró las 314 solicitudes. |
 | Pruebas públicas posteriores | Cuatro rechazos <code>401</code>, cinco <code>404</code> de rutas internas y un preflight CORS <code>200</code> sobre la ruta oficial. |
 | Claims y tasas | 1.023 casos sintéticos sobre la expresión de autorización. ARM verificó los seis perfiles por operación. El ensayo aislado devolvió <code>429</code> con <code>Retry-After: 57</code>. El Gateway directo registró máximos agregados de 194 solicitudes en un minuto y 2.050 por hora móvil durante 24 horas, sin desglose por cliente u operación. |
-| Conectividad y reversión | La sonda interna de APIM llegó al <code>/health</code> del Gateway y Azure Monitor corroboró el <code>200</code>. El rollback <code>1 → 2 → 1</code> se probó con una API vacía independiente. La revisión comercial anterior <code>1</code> queda como punto de retorno. |
-| Cobertura funcional | 133 operaciones con pruebas positivas humanas <code>NO_EJECUTADO_POR_DECISION_DEL_RESPONSABLE</code>. 41 operaciones con pruebas autenticadas técnicas pendientes. Ambos conjuntos se solapan. |
+| Conectividad y reversión | La sonda interna de APIM llegó al <code>/health</code> del Gateway y Azure Monitor corroboró el <code>200</code>. El rollback <code>1 → 2 → 1</code> se probó con una API vacía independiente (<code>h6-0995b22f81e74d0f9b0be045ed58073b</code> / <code>h6-691cd482ef0d4721b1b25e2e5fd93fdc</code>). La revisión comercial anterior <code>1</code> queda como punto de retorno. |
+| Cobertura funcional | 133 operaciones con pruebas positivas humanas <code>NO_EJECUTADO_POR_DECISION_DEL_RESPONSABLE</code>. 41 operaciones con pruebas autenticadas técnicas M2M pendientes bajo coordinación de Gabriel Poma. Ambos conjuntos se solapan. |
+| Expediente sanitizado | [evidencia-h6-publicacion-apim.sanitizada.json](evidencias/apim/evidencia-h6-publicacion-apim.sanitizada.json) (sin secretos, cabeceras sensibles, IPs de homologación, identificadores de suscripción ni rutas temporales privadas). |
 
-Los valores identifican el conjunto de operaciones <code>94767683dfb73dfffd9bcd6902ea374ce7d27547f364b45a69d4ce83159628b8</code>, la política pública <code>ee51f515d0debfec9123bf9df57f40686c8c00a8800f1b813709e8487b018fbe</code> y el conjunto de políticas verificadas en Stage <code>6d84b8e677f8f4ceb0acef0d12dd56945a9774182123bd9f1cbc12461bd0cdee</code>. La comparación posterior confirmó que la revisión pública usa la misma política global que Stage tras retirar la restricción de homologación.
+### Hashes, release y digest verificados
 
-## Handoff para Vercel
+| Artefacto | Identificador / SHA |
+| --- | --- |
+| Release APIM activo | <code>h6-a44cf3f23c86469bb4e7502c2d0562a2</code> (revisión <code>2</code>; retorno revisión <code>1</code>) |
+| Gateway ACA activo | <code>api-gateway--0000010</code> (ingress externo activo, 100 % tráfico) |
+| Commit Gateway desplegado | <code>12d206c432995bbb09f96802847136c5ecfa5bc2</code> |
+| Digest de imagen Gateway | <code>sha256:382b4261106c798e17af114039a8e7a549b8b7cbdff76bd6f5f601d9ab762280</code> |
+| OpenAPI de origen (<code>contractSourceSha</code>) | <code>79649cbaf92609da897076ff7583205230b418a4</code> |
+| Conjunto de operaciones (<code>operationSetSha256</code>) | <code>94767683dfb73dfffd9bcd6902ea374ce7d27547f364b45a69d4ce83159628b8</code> |
+| OpenAPI canónico filtrado (<code>canonicalOpenApiSha256</code>) | <code>5ce0df408ffd04dff83004a1eb3058ab3c198d6f0318cd0d3663c9e25f482141</code> |
+| Conjunto de políticas Stage (<code>protectedPolicySetSha256</code>) | <code>6d84b8e677f8f4ceb0acef0d12dd56945a9774182123bd9f1cbc12461bd0cdee</code> |
+| Política API pública (<code>publicApiPolicySha256</code>, <code>OuterXml</code>) | <code>ee51f515d0debfec9123bf9df57f40686c8c00a8800f1b813709e8487b018fbe</code> |
+| Línea base ARM (<code>armBaselineSha256</code>) | <code>aea7a455839e1ad3789a3f2b257f07dd8e57b7c686d03456ac6ead9e0535973f</code> |
 
-1. Tras certificar la revisión oficial, Marco puede establecer <code>VITE_GATEWAY_ORIGIN=https://apim-g6-productos-chile.azure-api.net</code> en Production y desplegar nuevamente el frontend Vite. El cliente agrega <code>/api/v1</code>. Validar CORS con el dominio real de Vercel porque un origen APIM explícito usa conexión directa desde el navegador.
-2. Si se conserva el proxy del mismo origen en Vercel, actualizar la regla de <code>vercel.json</code> que sirve <code>/api/v1/:path*</code> a <code>https://apim-g6-productos-chile.azure-api.net/api/v1/:path*</code> y verificar que las llamadas del navegador siguen usando el dominio de Vercel. Conservar la ruta de autenticación <code>/g7/api/v1/:path*</code>.
-3. Validar sesión, una lectura protegida y el identificador de correlación en el frontend desplegado. Para revertir, restaurar la configuración previa y redesplegar con el origen HTTPS del Gateway <code>https://api-gateway.calmgrass-aec0b33c.chilecentral.azurecontainerapps.io</code>.
+La comparación posterior confirmó que la revisión pública usa la misma política global que Stage tras retirar la restricción de homologación.
+
+## Matriz consolidada Gateway / APIM / Frontend
+
+| Capa / PR | Referencia | Estado efectivo | Alcance verificado | Pendiente / propietario |
+| --- | --- | --- | --- | --- |
+| Gateway directo (Azure ACA) | <code>api-gateway--0000010</code> · <code>12d206c4</code> | Operativo (100 % tráfico, <code>/health</code> <code>200</code>) | 154 rutas activas (base + 4 G5 + 2 Pricing admin GET + <code>reactivarCombo</code> + <code>subirImagenProducto</code>), ingress externo preservado para continuidad y rollback. | Sin bloqueo. |
+| APIM G6 (Azure Chile Central) | Revisión <code>2</code> · <code>h6-a44cf3f23c86469bb4e7502c2d0562a2</code> | Publicado y revalidado en solo lectura | 154 operaciones, 5 exclusiones internas ausentes, 6 perfiles de tasa, JWT/roles/scopes/clientes, CORS, streaming sin buffer para multipart/descargas, Application Insights (10 %, 0 bytes de cuerpo). | 41 operaciones M2M pendientes de prueba autenticada (Gabriel Poma); 133 humanas <code>NO_EJECUTADO_POR_DECISION_DEL_RESPONSABLE</code>. |
+| Backend PR | [Backend #363](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/pull/363) · <code>5df8d4e0</code> | Listo para revisión (CI aprobada) | Inventario H6, generador/verificador ARM, políticas de borde y perfiles de tasa, scripts de publicación/reversión y pruebas sintéticas de claims. | Merge autorizado (Marco). |
+| Frontend PR | [Frontend #126](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend/pull/126) · <code>3bfcb9e3</code> | Listo para revisión | Rewrite <code>vercel.json</code> de <code>/api/v1/:path*</code> a APIM G6 (prefijo único <code>/api/v1</code>), <code>scripts/build-vercel.mjs</code> valida APIM y exige alineación con el rewrite, <code>gatewayOrigin.ts</code> usa proxy mismo origen en <code>*.vercel.app</code> y dominio de producción configurado, G7 preservado sin secretos en bundle, rollback coordinado verificado. | Merge, variables Vercel y despliegue en Production (Marco). |
+| Docs PR | [Docs #172](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-docs/pull/172) | Listo para revisión | Conciliación OpenAPI de 2 GET de Pricing, runbook de publicación/observabilidad/rollback, expediente sanitizado, matriz M2M para Poma y guía de Vercel. | Merge autorizado (Marco). |
+
+## Guía de transición y rollback en Vercel (para Marco)
+
+### Variables exactas de entorno en Vercel
+
+> No crear secretos ni claves de cliente G7 en variables <code>VITE_*</code>. El proyecto conserva <code>git.deploymentEnabled: { "**": false, "master": true }</code>; las ramas de PR no despliegan por sí solas.
+
+| Variable | Valor en **Production** (<code>master</code>) | Valor en **Preview** (si se habilita manualmente) | Nota técnica |
+| --- | --- | --- | --- |
+| <code>VITE_DATA_MODE</code> | <code>api</code> | <code>api</code> (o <code>mock</code> para previews sin backend) | Selector único de modo de datos. |
+| <code>VITE_GATEWAY_ORIGIN</code> | <code>https://apim-g6-productos-chile.azure-api.net</code> | <code>https://apim-g6-productos-chile.azure-api.net</code> | Origen HTTPS exacto sin <code>/api/v1</code> ni credenciales. Validado en build contra <code>vercel.json</code>. |
+| <code>VITE_G7_API_BASE</code> | <code>https://g7-auth-service.onrender.com/api/v1</code> | <code>https://g7-auth-service.onrender.com/api/v1</code> | Base oficial de Seguridad G7 (el proxy <code>/g7/api/v1/:path*</code> se conserva intacto). |
+| <code>VITE_G6_ADMIN_API_ENABLED</code> | <code>true</code> | <code>true</code> | Habilita contratos administrativos de Backend #222 sobre el origen verificado. |
+| <code>VITE_G6_READ_DEMO</code> | <code>false</code> | <code>false</code> | Mantiene desactivada la demo pública aislada en producción. |
+| <code>VITE_PRODUCTION_ORIGIN</code> | *(Opcional)* <code>https://&lt;dominio-produccion&gt;</code> | *(Omitir)* | Solo necesario si se usa un dominio personalizado distinto a <code>*.vercel.app</code> y se desea fijarlo explícitamente; en builds de Vercel, <code>scripts/build-vercel.mjs</code> deriva automáticamente <code>https://${VERCEL_PROJECT_PRODUCTION_URL}</code> si no se define. |
+
+### Pasos de despliegue
+
+1. Confirmar que CI está aprobada en [Backend #363](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/pull/363), [Docs #172](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-docs/pull/172) y [Frontend #126](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend/pull/126).
+2. Autorizar y ejecutar el merge de Backend #363 y Docs #172.
+3. En Vercel (**Project Settings → Environment Variables → Production**), establecer las variables exactas de la tabla anterior (en particular <code>VITE_GATEWAY_ORIGIN=https://apim-g6-productos-chile.azure-api.net</code>, <code>VITE_G7_API_BASE=https://g7-auth-service.onrender.com/api/v1</code>, <code>VITE_DATA_MODE=api</code>, <code>VITE_G6_ADMIN_API_ENABLED=true</code>, <code>VITE_G6_READ_DEMO=false</code>).
+4. Autorizar y ejecutar el merge de Frontend #126 hacia <code>master</code>. La integración Git nativa de Vercel compilará <code>master</code> con <code>node scripts/build-vercel.mjs</code> y verificará la alineación entre <code>VITE_GATEWAY_ORIGIN</code> y el rewrite <code>/api/v1/:path*</code> de <code>vercel.json</code>.
+5. Verificar el deployment en la URL inmutable y esperar a que pasen los checks configurados antes de promover el alias de producción.
+
+### Validación posterior al despliegue
+
+1. Abrir el dominio de producción (<code>https://g6-productos-ofertas.vercel.app</code> o el dominio personalizado configurado) y verificar en DevTools que:
+   - La autenticación G7 sale al mismo origen por <code>/g7/api/v1/auth/*</code>.
+   - Las llamadas de G6 salen al mismo origen por <code>/api/v1/*</code> (un solo prefijo <code>/api/v1</code>, sin llamadas directas a <code>calmgrass</code>).
+   - Las respuestas de <code>/api/v1/*</code> incluyen <code>X-Correlation-Id</code> y <code>Cache-Control: private, no-store</code>.
+   - Las rutas SPA profundas (<code>/productos</code>, <code>/precios</code>, <code>/inventario/umbrales</code>, <code>/carga-masiva</code>) responden <code>200</code> con <code>Content-Security-Policy</code> y <code>no-store</code>, mientras <code>/assets/*</code> conserva <code>immutable</code>.
+2. Verificar al menos una lectura administrativa autenticada (por ejemplo catálogo o los dos GET de Pricing), una descarga adjunta y que no existan errores 4xx/5xx inesperados ni fallos de consola.
+3. Confirmar en Application Insights (<code>appi-g6-apim-chile</code>, logger <code>g6-apim-recovery-insights</code>) la aparición de trazas de la revisión <code>2</code> con el mismo <code>X-Correlation-Id</code> observado en el navegador.
+
+### Rollback coordinado (código, proxy y variables)
+
+> <code>scripts/build-vercel.mjs</code> bloquea intencionalmente compilaciones donde <code>VITE_GATEWAY_ORIGIN</code> apunte al Gateway directo mientras <code>vercel.json</code> siga reescribiendo <code>/api/v1/:path*</code> hacia APIM (y viceversa). Esto impide que revertir solo la variable deje el proxy enviando tráfico al destino equivocado.
+
+- **Opción A — Rollback inmediato en Vercel (minutos, sin nuevo build):**
+  1. En Vercel (**Deployments**), ejecutar **Instant Rollback** al deployment previo sano (cuyo <code>vercel.json</code> y bundle ya apuntaban al Gateway directo).
+  2. Restaurar en Vercel (**Production**) <code>VITE_GATEWAY_ORIGIN=https://api-gateway.calmgrass-aec0b33c.chilecentral.azurecontainerapps.io</code> para mantener consistencia en el siguiente redespliegue.
+- **Opción B — Rollback por código y variables (nuevo build coordinado):**
+  1. Revertir el PR [Frontend #126](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend/pull/126) (restaurando en <code>vercel.json</code> el destino <code>https://api-gateway.calmgrass-aec0b33c.chilecentral.azurecontainerapps.io/api/v1/:path*</code>).
+  2. Cambiar en Vercel (**Production**) <code>VITE_GATEWAY_ORIGIN=https://api-gateway.calmgrass-aec0b33c.chilecentral.azurecontainerapps.io</code> antes de fusionar el revert en <code>master</code>.
+  3. Fusionar el revert en <code>master</code> y confirmar que el build pasa la verificación de alineación y que el tráfico fluye nuevamente por <code>api-gateway--0000010</code>.
+- **Rollback del lado Azure APIM (si el incidente está en la revisión <code>2</code>):**
+  1. Ejecutar <code>ops/azure/apim/scripts/Desplegar-APIM.ps1 -OfficialAction Rollback</code> con el archivo de estado para restaurar la revisión <code>1</code> sin destruir la instancia APIM.
+  2. Confirmar que el Gateway directo <code>api-gateway--0000010</code> responde <code>200</code> en <code>/health</code> y mantiene su ingress externo activo.
