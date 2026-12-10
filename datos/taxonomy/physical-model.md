@@ -161,6 +161,8 @@ Constraints: nombre no vacio, `nivel IN (1,2)`, orden no negativo, version no ne
 
 Trigger: `trg_categories_parent_rules` valida padre activo, padre nivel 1, ausencia de ciclos reales y evita desactivar padres con hijos activos.
 
+Nota de compatibilidad G6-15 (UI vs DB): La interfaz administrativa muestra los niveles en base cero (`Nivel 0` raíz, `Nivel 1` subcategoría y `Nivel 2` como límite máximo bloqueado), mientras que la base de datos persiste `nivel IN (1,2)` (`1` raíz, `2` hija) y bloquea un tercer nivel (`PROFUNDIDAD_CATEGORIA_EXCEDIDA`) hasta una eventual migración posterior de ampliación de profundidad.
+
 ### 8.3. `brands`
 
 Columnas principales: `nombre`, `nombre_normalizado`, `descripcion`, `logo_url`, `pais_origen_iso`, `estado`, `taxonomy_version`, timestamps.
@@ -181,11 +183,11 @@ Triggers: `trg_characteristics_prevent_type_change` impide cambiar `tipo`.
 
 ### 8.5. `characteristic_values`
 
-Columnas principales: `caracteristica_id`, `nombre`, `estado`, `taxonomy_version`, timestamps.
+Columnas principales: `caracteristica_id`, `nombre`, `posicion` (`integer NOT NULL DEFAULT 0`, añadida en la migración aditiva `apps/taxonomy-svc/migrations/0008_characteristic_values_position.sql` para preservar el orden de creación y consulta de valores `LISTA`), `estado`, `taxonomy_version`, timestamps.
 
 FK interna: `fk_characteristic_values_caracteristica`.
 
-Claves: `pk_characteristic_values`, `uq_characteristic_values_nombre(caracteristica_id, nombre)`.
+Claves e índices: `pk_characteristic_values`, `uq_characteristic_values_nombre(caracteristica_id, nombre)`, `ix_characteristic_values_caracteristica_posicion(caracteristica_id, posicion, nombre, id)`.
 
 Trigger: `trg_characteristic_values_rules` bloquea valores sobre caracteristicas no LISTA y serializa por caracteristica con `FOR UPDATE` antes de contar los 50 activos.
 

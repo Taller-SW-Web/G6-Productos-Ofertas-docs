@@ -221,12 +221,29 @@ class H5SemifinalContractTests(unittest.TestCase):
                 current["responses"].pop("409", None)
                 current["x-error-codes"].pop("409", None)
                 self.assertEqual(current, historical_operation)
+            elif (path, method) == ("/precios/importaciones/prevalidar", "post"):
+                # La conciliación H6 habilita la prevalidación síncrona (200) de importación de precios.
+                current = copy.deepcopy(self.openapi["paths"][path][method])
+                self.assertEqual(current.get("x-status"), "implemented-candidate")
+                current["x-status"] = historical_operation.get("x-status")
+                current["description"] = historical_operation.get("description")
+                self.assertEqual(current, historical_operation)
+            elif (path, method) == ("/carga-masiva/productos/plantilla", "get"):
+                # La conciliación H6 documenta el parámetro opcional tipo=vacia|ejemplo.
+                current = copy.deepcopy(self.openapi["paths"][path][method])
+                tipo_params = [p for p in current.get("parameters", []) if isinstance(p, dict) and p.get("name") == "tipo"]
+                self.assertEqual(len(tipo_params), 1)
+                self.assertFalse(tipo_params[0].get("required", True))
+                self.assertEqual(tipo_params[0].get("schema", {}).get("enum"), ["vacia", "ejemplo"])
+                current["parameters"] = [p for p in current.get("parameters", []) if not (isinstance(p, dict) and p.get("name") == "tipo")]
+                current["summary"] = historical_operation.get("summary")
+                self.assertEqual(current, historical_operation)
             else:
                 self.assertEqual(self.openapi["paths"][path][method], historical_operation, f"H4 operation changed: {method.upper()} {path}")
-        self.assertEqual(len(new_ops), 157)
-        self.assertEqual(len(set(ids)), 157)
+        self.assertEqual(len(new_ops), 159)
+        self.assertEqual(len(set(ids)), 159)
         added = [(p, m) for p, m, op in new_ops if op["operationId"] not in old_ids]
-        self.assertEqual(set(added), {("/carga-masiva/productos/importaciones/por-correlacion/{correlationId}", "get"), ("/carga-masiva/productos/exportaciones/por-correlacion/{correlationId}", "get"), ("/cupones/consumos", "post"), ("/cupones/restauraciones", "post"), ("/cupones/operaciones/{operationId}", "get"), ("/inventario/reservas/{reservaId}/estado", "get"), ("/interno/carga-masiva/contenidos/{contentId}", "get"), ("/inventario/administracion/saldos", "get"), ("/inventario/alertas", "get"), ("/inventario/ubicaciones", "get"), ("/interno/productos/skus/filtrar", "post"), ("/interno/inventario/reservas/{reservaId}/evidencia-cupon", "get"), ("/precios/administracion/productos/{productoId}", "get"), ("/precios/administracion/skus/{sku}", "get")})
+        self.assertEqual(set(added), {("/carga-masiva/productos/importaciones/por-correlacion/{correlationId}", "get"), ("/carga-masiva/productos/exportaciones/por-correlacion/{correlationId}", "get"), ("/combos/{comboId}/reactivar", "post"), ("/cupones/consumos", "post"), ("/cupones/restauraciones", "post"), ("/cupones/operaciones/{operationId}", "get"), ("/inventario/reservas/{reservaId}/estado", "get"), ("/interno/carga-masiva/contenidos/{contentId}", "get"), ("/inventario/administracion/saldos", "get"), ("/inventario/alertas", "get"), ("/inventario/ubicaciones", "get"), ("/interno/productos/skus/filtrar", "post"), ("/interno/inventario/reservas/{reservaId}/evidencia-cupon", "get"), ("/precios/administracion/productos/{productoId}", "get"), ("/precios/administracion/skus/{sku}", "get"), ("/productos/imagenes", "post")})
         for path in ("/inventario/reservas", "/inventario/reservas/{reservaId}/confirmar", "/inventario/reservas/{reservaId}/liberar", "/inventario/operaciones/{operationId}", "/inventario/disponibilidad", "/inventario/reintegros", "/inventario/conciliaciones-offline", "/cupones/validar"):
             for method in ("get", "post", "put", "patch", "delete"):
                 if method in old["paths"].get(path, {}) and method in self.openapi["paths"].get(path, {}):
