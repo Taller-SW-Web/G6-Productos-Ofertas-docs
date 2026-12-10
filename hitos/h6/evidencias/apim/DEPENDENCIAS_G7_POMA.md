@@ -55,6 +55,6 @@ Gabriel Poma coordina las referencias de homologación de G7 para la revisión p
 
 ## Sesiones y casos negativos
 
-- Referencia a una sesión humana real con <code>GESTOR_COMERCIAL</code> para las operaciones administrativas, incluidas las dos de Pricing. Añadir una sesión de homologación sin el rol para el rechazo 403 y un token legítimo expirado para el rechazo 401.
+- Marco decidió omitir las sesiones humanas de homologación. El resultado de sus pruebas positivas se registra como <code>NO_EJECUTADO_POR_DECISION_DEL_RESPONSABLE</code>.
 - Referencias a tokens auténticos con scope, audiencia o cliente no admitidos en casos controlados, para aislar cada causa de rechazo. Para G5, confirmar los grants de <code>modulo-ventas</code> de las cuatro operaciones identificadas en la tabla.
 - Asociar las pruebas de escritura con datos de homologación aislados. El resultado positivo incluye correlación y evidencia de APIM y Gateway. La coordinación con G7 corresponde a Poma.

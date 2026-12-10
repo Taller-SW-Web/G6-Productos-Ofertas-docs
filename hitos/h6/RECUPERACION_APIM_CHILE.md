@@ -54,6 +54,14 @@ Los límites se aplican al APIM G6. La comparación con el tráfico y los ensayo
 
 Las identidades aún sin evidencia de homologación se gestionan en la [matriz para Poma](evidencias/apim/DEPENDENCIAS_G7_POMA.md).
 
+## Criterio técnico de aceptación para H6
+
+Marco aprobó por mensaje la publicación técnica sin sesiones humanas de QA ni datos nuevos de homologación. Las pruebas funcionales positivas humanas se registran como <code>NO_EJECUTADO_POR_DECISION_DEL_RESPONSABLE</code>. El plan de recuperación no realiza escrituras, importaciones ni modificaciones de datos de producción.
+
+El promotor comprueba para las 154 operaciones el inventario del Gateway y Azure, las políticas desplegadas y ambos rechazos por JWT ausente o inválido con trazas reales. Una prueba local ejecuta la expresión de autorización de APIM con identidades sintéticas para tipos, roles, scopes, clientes y audiencias. CORS, las cinco exclusiones, la conectividad al Gateway mediante <code>/health</code> y el ensayo de reversión se corroboran en Azure. Esta evidencia acredita el borde y la rampa de publicación.
+
+Las pruebas funcionales M2M pendientes se registran por separado. G5 conserva la bandera habilitada en el Gateway y sus cuatro controles de cliente y scope. La publicación no concede grants. La confirmación operativa de las identidades y grants sigue a cargo de Poma.
+
 ## Publicación y reversión
 
 1. Exportar el estado de APIM antes de la mutación, incluidas APIs, revisiones, políticas y diagnóstico. Tomar el SHA, el digest y las banderas de la revisión ACA activa. El [respaldo histórico](../../docs/AZURE_APIM_CHILE_RESTORE_2026-11-29.md) documenta el archivo privado. Desde este host el firewall impidió su lectura. El respaldo sanitizado del estado ARM actual es la referencia de reversión. La aprobación para H6 permite continuar con el catálogo vigente y los límites provisionales.
