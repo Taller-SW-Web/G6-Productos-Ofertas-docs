@@ -19,7 +19,7 @@ Estado contractual según Docs `master` `4404b7c7d3cd9254ddc6932532ab3a9ba1a52f7
 | MK-013 | Pricing / Vera | Precio, programación, prevalidación e importación HTTP existentes. | `CONTRATO_EXISTENTE`; #233 se mantiene como única vía de importación masiva de precios. |
 | MK-014 | Price Audit / Vera | Historial, detalle y exportación append-only existentes. | `CONTRATO_EXISTENTE`; no añadir asientos ni comandos. |
 | MK-015 | Inventory / Taco | Disponibilidad, reservas, incidencias, reintegros, traslados y umbrales existentes; agrega saldos de administración. | `CONTRATO_EXISTENTE` + `listarSaldosFisicosAdministracion`; GET de estado de reserva conserva allowlist `modulo-ventas`. |
-| MK-016 | Inventory / Taco | Dashboard solo acepta `sku` y `locationId`; OpenAPI `0.7.0-rc.3` incluye alertas y ubicaciones administrativas. | Contrato interno `APPROVED_G6`. Alertas y ubicaciones implementadas en Backend, pendientes de verificación autenticada en el Gateway directo de Chile. Filtros Catalog ampliados pendientes de adaptador. |
+| MK-016 | Inventory / Taco | Dashboard solo acepta `sku` y `locationId`; OpenAPI `0.7.0-rc.3` incluye alertas y ubicaciones administrativas. | Contrato interno `APPROVED_G6`. Alertas y ubicaciones conservan `IMPLEMENTADO_BACKEND_PENDIENTE_VERIFICACION`. El 7 de diciembre se observó HTTP `200` con sesión G7 mediante Vercel → Gateway. Pendientes de verificación por acceso directo, SHA desplegado de esa sesión y grants G7 efectivos por operación. Filtros Catalog ampliados pendientes de adaptador. |
 
 ### Evidencia de integración Bulk Retry
 
@@ -39,8 +39,8 @@ Backend PR #252 fue fusionado mediante el commit `9e4ac0af2a3ea882784413401bd501
 
 ### Discrepancias y evidencia pendiente
 
-* Inventory #248 describe helpers internos de alertas/ubicaciones, no endpoints HTTP; frontend #90 permanece bloqueado hasta handler, Gateway, grant G7 y prueba.
-* El runtime #248 trata paginación/`soloActivas=false` y `available=NULL` con diferencias frente al contrato aquí fijado. Corregir y probar el servicio antes de activar clientes.
+* Inventory #248 documentó helpers internos y diferencias históricas de paginación, `soloActivas=false` y `available=NULL`. El Backend auditado ya registra las dos rutas administrativas en el Gateway. [Registro de rutas en Backend `12d206c`](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/12d206c432995bbb09f96802847136c5ecfa5bc2/apps/api-gateway/src/routing/contract-routes.ts)
+* El recorrido del 7 de diciembre observó HTTP `200` para alertas y ubicaciones mediante Vercel → Gateway. El registro de esa sesión contiene el estado HTTP de esas lecturas. Quedan pendientes la verificación autenticada por acceso directo al Gateway de Chile, la identificación del SHA desplegado durante esa sesión y la verificación de los grants G7 efectivos por operación. [Evidencia del recorrido](../hitos/h6/evidencias/auditoria-funcional/2026-12-07-inventario-y-bulk-taco.md#recorrido-autenticado-en-el-despliegue)
 * Filtros `productoId`, `categoriaId` y `marcaId` del dashboard se retiran de la operación actual; el código vigente devuelve 400 a filtros no reconocidos. La etapa futura depende de `POST /interno/productos/skus/filtrar`.
 
 Rutas en OpenAPI son relativas a `/api/v1`. Identidad de evidencia: baseline de contrato arriba; revalidar SHA exacto de Backend/Frontend y de este PR antes de declarar estados probados.

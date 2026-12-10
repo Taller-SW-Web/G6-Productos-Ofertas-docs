@@ -26,6 +26,10 @@ El job **API real aislada con PostgreSQL 17** ejecutó 24 escenarios funcionales
 | Combos | FUNCIONA | Alta de combo con dos SKU y comprobación de su composición tras recargar. |
 | Bulk | FUNCIONA | Admisión `202`, procesamiento terminal CSV y XLSX, rechazo de CSV inválido y pruebas de exportación. |
 
+## Cierre del hallazgo de Node en Gateway
+
+La revalidación del 4 de diciembre utilizó el mismo checkout de Backend (`a2183e7116b942a22a40ddcb1ab079f6c5820c1e`) y la misma suite de generación de rutas. Con Node `22.16.0` pasaron 6 de 7 pruebas. Con Node `22.22.3` pasaron 7 de 7, incluido el caso de conciliación de Bulk. El hallazgo se atribuye al runtime `22.16.0`, que está fuera del rango admitido por el repositorio (`^22.22.3 || >=24.15.0`). [Revalidación del 4 de diciembre](2026-12-04-revalidacion-gateway-inventario-taco.md) · [Rango de Node de ese checkout](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/a2183e7116b942a22a40ddcb1ab079f6c5820c1e/package.json)
+
 ## Alcance de UX entregado
 
 | Prioridad | Entregado y fusionado | Seguimiento |
@@ -38,10 +42,10 @@ El job **API real aislada con PostgreSQL 17** ejecutó 24 escenarios funcionales
 
 ## Verificación del merge y despliegue
 
-Frontend #125 quedó fusionado en `0ed8d71d108eed2558097311ef29722baf0d91cd`. La integración aislada con PostgreSQL del merge terminó en éxito. También terminó la verificación del evento de Vercel asociado al SHA fusionado. [API aislada del merge](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend/actions/runs/48652030851/job/149529741053) · [Verificación de Vercel](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend/actions/runs/48652230490)
+Frontend #125 quedó fusionado en `0ed8d71d108eed2558097311ef29722baf0d91cd`. La CI posterior al merge, incluida la integración aislada con PostgreSQL, terminó en éxito. [CI del merge](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend/actions/runs/48652030851) También terminó la verificación del evento de Vercel asociado al SHA fusionado. [API aislada del merge](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend/actions/runs/48652030851/job/149529741053) · [Verificación de Vercel](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend/actions/runs/48652230490)
 
 | Función | Resultado | Observación |
 | --- | --- | --- |
-| Lecturas administrativas en el despliegue | FUNCIONA para el alcance probado el 7 de diciembre | Dashboard, saldos y umbrales devolvieron HTTP `200` con la cuenta G7 en ese recorrido. |
-| Lectura de Traslados en el despliegue | FALLA en la sesión del 7 de diciembre | `GET /api/v1/inventario/traslados` devolvió `403`. Para una cuenta habilitada con `INVENTARIO_TRASLADOS_LEER`, se espera HTTP `200` con la lista o una lista vacía. Queda confirmar la asignación efectiva con el responsable del entorno. |
+| Lecturas administrativas en el despliegue | HTTP `200` observado el 7 de diciembre | Dashboard, alertas, ubicaciones, saldos y umbrales respondieron vía Vercel → Gateway con la cuenta G7. Quedan pendientes la verificación autenticada por acceso directo al Gateway de Chile, la identificación del SHA desplegado durante esa sesión y la verificación de los grants G7 efectivos por operación. [Registro de la sesión](2026-12-07-inventario-y-bulk-taco.md#recorrido-autenticado-en-el-despliegue) |
+| Lectura de Traslados en el despliegue | HTTP `403` observado el 7 de diciembre | Denegación observada de causa pendiente. El permiso efectivo `INVENTARIO_TRASLADOS_LEER` de la cuenta sigue por confirmar. El fragmento de consola conserva método, ruta y estado HTTP. La captura de Network, el cuerpo, el identificador de correlación y la hora exacta quedaron sin recuperar. [Evidencia disponible del navegador](2026-12-07-inventario-y-bulk-taco.md#evidencia-disponible-del-navegador) |
 | Revalidación autenticada de Traslados del 10 de diciembre | NO PROBADO | El inicio de sesión llegó al desafío MFA de G7. El plazo para introducir el código terminó antes de completar la autenticación y la consulta. Se conserva el último resultado de la sesión del 7 de diciembre. |

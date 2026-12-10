@@ -21,7 +21,20 @@ El 7 de diciembre, el navegador abrió el panel publicado de Vercel y completó 
 | --- | --- | --- |
 | Abrir Dashboard, alertas y ubicaciones | FUNCIONA | GET de dashboard, alertas y ubicaciones devolvieron HTTP 200. |
 | Control de stock y Umbrales | FUNCIONA para lectura | GET de saldos administrativos y umbrales devolvieron HTTP 200. |
-| Listar traslados con la cuenta de prueba | FALLA para este recorrido | Abrir Inventario → Traslados tras autenticarse. Esperado para un gestor habilitado con la capacidad de lectura, respuesta 200 con la lista o un resultado vacío. Obtenido, HTTP 403 en GET /api/v1/inventario/traslados, mientras ubicaciones devolvió 200. El contrato exige INVENTARIO_TRASLADOS_LEER. Queda por verificar la asignación efectiva con el responsable del entorno. |
+| Listar traslados con la cuenta de prueba | HTTP `403` observado. Permiso efectivo por verificar. | Abrir Inventario → Traslados tras autenticarse. Para una cuenta con `INVENTARIO_TRASLADOS_LEER` se espera HTTP `200`, incluso si la lista está vacía. La sesión observó `403` para Traslados y `200` para Ubicaciones. El resultado se registra como una denegación observada de causa pendiente, sin atribuirla a un defecto de G6. |
 | Escrituras de umbral y recepción en el despliegue | NO PROBADO | La sesión consultó datos compartidos. Las escrituras de prueba y su persistencia se comprobaron en el entorno aislado indicado arriba. |
 
-La CI identifica el árbol del merge. Durante este recorrido el despliegue no expuso un SHA verificado en la interfaz.
+Quedan pendientes la verificación autenticada por acceso directo al Gateway de Chile, la identificación del SHA desplegado durante esa sesión y la verificación de los grants G7 efectivos por operación. Los SHA de las pruebas aisladas pertenecen a sus respectivas ejecuciones de CI.
+
+### Evidencia disponible del navegador
+
+Fragmento sanitizado de la salida de consola del recorrido Playwright del 7 de diciembre. El registro original visible durante la sesión consignó método, ruta y estado HTTP.
+
+```text
+GET /api/v1/inventario/alertas 200
+GET /api/v1/inventario/ubicaciones 200
+GET /api/v1/inventario/traslados 403
+GET /api/v1/inventario/ubicaciones 200
+```
+
+El material disponible permite identificar la fecha de la sesión, el trayecto Vercel → Gateway y los estados HTTP observados. La revisión de los artefactos conservados dejó sin recuperar la captura de Network, el HAR, el cuerpo de la respuesta, el identificador de correlación y la hora exacta con zona horaria. El permiso efectivo `INVENTARIO_TRASLADOS_LEER` de la cuenta sigue pendiente de comprobación con el responsable del entorno. Si se confirma que la cuenta tenía ese permiso en aquella sesión, corresponde investigar la denegación con la evidencia del Gateway.
