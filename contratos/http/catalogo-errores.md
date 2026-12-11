@@ -29,6 +29,7 @@ Los consumidores deben ramificar por `Problem.code`, nunca por `title` o `detail
 | `IDEMPOTENCY_CONFLICT` | La misma identidad idempotente fue reutilizada para otra intención. |
 | `ERROR_INTERNO` | Fallo no controlado del servicio. |
 | `SERVICIO_NO_DISPONIBLE` | Dependencia o servicio temporalmente no disponible. |
+| `EXPORTACION_NO_ADMITIDA` | Solo POST de exportación de Auditoría, HTTP 503 previo al INSERT: no se creó trabajo. Permite un nuevo intento manual posterior. Un 503 genérico, timeout o respuesta perdida conserva resultado incierto. |
 | `OPERACION_MAESTRA_NO_ENCONTRADA` | Operación maestra no encontrada. |
 | `AUDITORIA_PRECIO_NO_ENCONTRADA` | Auditoría de precio no encontrada. |
 | `LIMITE_EXPORTACION_AUDITORIA_EXCEDIDO` | Límite de exportación de auditoría excedido. |

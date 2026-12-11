@@ -221,6 +221,19 @@ class H5SemifinalContractTests(unittest.TestCase):
                 current["responses"].pop("409", None)
                 current["x-error-codes"].pop("409", None)
                 self.assertEqual(current, historical_operation)
+            elif (path, method) == ("/auditoria-precios/exportaciones", "post"):
+                # H6 añade solo rechazo tipado anterior al INSERT; preservar todo H4 restante.
+                current = copy.deepcopy(self.openapi["paths"][path][method])
+                self.assertEqual(current["x-error-codes"]["503"], ["SERVICIO_NO_DISPONIBLE", "EXPORTACION_NO_ADMITIDA"])
+                response = current["responses"]["503"]
+                self.assertEqual(response["description"], "EXPORTACION_NO_ADMITIDA certifica rechazo previo al INSERT; SERVICIO_NO_DISPONIBLE no permite inferir ausencia de trabajo")
+                schema = response["content"]["application/problem+json"]["schema"]["allOf"][1]
+                self.assertEqual(schema["properties"]["code"]["enum"], ["SERVICIO_NO_DISPONIBLE", "EXPORTACION_NO_ADMITIDA"])
+                schema["properties"]["code"]["enum"].remove("EXPORTACION_NO_ADMITIDA")
+                # PyYAML preserva el alias entre enum y x-error-codes.
+                current["x-error-codes"]["503"] = historical_operation["x-error-codes"]["503"]
+                response["description"] = historical_operation["responses"]["503"]["description"]
+                self.assertEqual(current, historical_operation)
             elif (path, method) == ("/precios/importaciones/prevalidar", "post"):
                 # La conciliación H6 habilita la prevalidación síncrona (200) de importación de precios.
                 current = copy.deepcopy(self.openapi["paths"][path][method])
