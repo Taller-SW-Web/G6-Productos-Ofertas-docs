@@ -12,7 +12,7 @@
 
 | ID | Categoría OWASP | Módulo / alcance | Estado | Evidencia |
 |---|---|---|---|---|
-| OWASP-H6-ZAP-05 | A05 Security Misconfiguration (baseline pasivo; ZAP no certifica ausencia de vulnerabilidades) | API Gateway local (`http://127.0.0.1:3000`), rutas observadas por spider | **FAIL** (hallazgo confirmado: `X-Powered-By: Express`) | `hitos/h6/evidencias/seguridad/zap-baseline-2026-12-10.html`, `zap-baseline-2026-12-10.json`, `zap-baseline-2026-12-10.md`, `zap.yaml`, `ensayo-owasp-gateway-2026-12-10.log` |
+| OWASP-H6-ZAP-05 | A05 Security Misconfiguration (baseline pasivo; ZAP no certifica ausencia de vulnerabilidades) | API Gateway local (`http://127.0.0.1:3000`), rutas observadas por spider | **FAIL** (hallazgo confirmado: `X-Powered-By: Express`) | `hitos/h6/evidencias/seguridad/zap-baseline-2026-12-10.html`, `zap-baseline-2026-12-10.json`, `zap-baseline-2026-12-10.md`, `ensayo-owasp-gateway-2026-12-10.log` |
 | OWASP-H6-XSS-04 | A03 Injection / Cross-Site Scripting (XSS) | **Frontend Taxonomy** (`/categorias/nueva` y árbol `/categorias`) en `VITE_DATA_MODE=mock` (escenario alternativo al de Catálogo del plan original) | **PASS** (flujo probado) | `hitos/h6/evidencias/seguridad/xss-categoria-2026-12-10-creada.png`, `xss-categoria-2026-12-10-arbol.png`, `xss-categoria-2026-12-10.log` |
 | OWASP-H6-AUTH-01 | A07 Identification and Authentication Failures | Gateway/Catalog admin endpoint (contrato) | **NOT_RUN** | Bloqueado por G7 (ver detalle abajo). |
 | OWASP-H6-AUTHZ-02 | A01 Broken Access Control | Gateway/Catalog admin endpoint (contrato) | **NOT_RUN** | Bloqueado por G7 (ver detalle abajo). |

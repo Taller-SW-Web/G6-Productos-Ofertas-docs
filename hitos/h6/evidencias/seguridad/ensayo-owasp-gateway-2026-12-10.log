@@ -5,23 +5,23 @@
 PASS compilación Gateway SHA=9d4898d9484ecd17fa5a2c62eb96f66812f761f7
 {"service":"api-gateway","code":"APPLICATION_STARTED"}
 PASS health HTTP 200
-{"service":"api-gateway","event":"gateway_request","operationId":"listarProductosAdministracion","method":"GET","owner":"catalog-svc","status":401,"transportState":"rejected","durationMs":2,"correlationId":"9a406326-9bb5-472d-b15c-0f13027034ca","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"auth_failed"}
+{"service":"api-gateway","event":"gateway_request","operationId":"listarProductosAdministracion","method":"GET","owner":"catalog-svc","status":401,"transportState":"rejected","durationMs":2,"correlationId":"8f2fa9ae-22d9-4536-9fec-44082803c897","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"auth_failed"}
 PASS sin-token HTTP 401
-{"service":"api-gateway","event":"gateway_request","operationId":"listarProductosAdministracion","method":"GET","owner":"catalog-svc","status":401,"transportState":"rejected","durationMs":1,"correlationId":"5c69c4d3-377e-4383-b681-3e79ecfbacab","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"auth_failed"}
+{"service":"api-gateway","event":"gateway_request","operationId":"listarProductosAdministracion","method":"GET","owner":"catalog-svc","status":401,"transportState":"rejected","durationMs":1,"correlationId":"f37018c4-b937-4fe6-8e81-92804a96ca1d","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"auth_failed"}
 PASS bearer-malformado HTTP 401
-{"service":"api-gateway","event":"gateway_request","operationId":"listarProductosAdministracion","method":"GET","owner":"catalog-svc","status":401,"transportState":"rejected","durationMs":1,"correlationId":"3bb953fb-a91f-46b0-8286-75c743ac854a","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"auth_failed"}
+{"service":"api-gateway","event":"gateway_request","operationId":"listarProductosAdministracion","method":"GET","owner":"catalog-svc","status":401,"transportState":"rejected","durationMs":0,"correlationId":"71521f4b-b001-4dd3-9c63-b6e18837a567","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"auth_failed"}
 PASS identidad-falsificada HTTP 401
-{"service":"api-gateway","event":"gateway_request","operationId":null,"method":"OPTIONS","owner":null,"status":404,"transportState":"rejected","durationMs":0,"correlationId":"37208809-0e1c-4a22-9b98-3e7e5a633dbe","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"route_not_found"}
+{"service":"api-gateway","event":"gateway_request","operationId":null,"method":"OPTIONS","owner":null,"status":404,"transportState":"rejected","durationMs":0,"correlationId":"869669c8-5355-4c6f-9bb5-2dfca2fbd5e5","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"route_not_found"}
 PASS CORS sin Access-Control-Allow-Origin HTTP 404
 CABECERAS /api HTTP=404 X-Powered-By=Express Cache-Control= X-Content-Type-Options=
 CABECERAS /api/v1 HTTP=404 X-Powered-By=Express Cache-Control= X-Content-Type-Options=
-{"service":"api-gateway","event":"gateway_request","operationId":"listarProductos","method":"GET","owner":"catalog-svc","status":401,"transportState":"rejected","durationMs":1,"correlationId":"583f026a-aab3-4b92-a434-e32dabcba9b5","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"auth_failed"}
+{"service":"api-gateway","event":"gateway_request","operationId":"listarProductos","method":"GET","owner":"catalog-svc","status":401,"transportState":"rejected","durationMs":1,"correlationId":"f7ddb3b5-2d4b-4d66-8d07-2a43b51bdfca","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"auth_failed"}
 CABECERAS /api/v1/productos HTTP=401 X-Powered-By=Express Cache-Control= X-Content-Type-Options=
-{"service":"api-gateway","event":"gateway_request","operationId":"listarProductosAdministracion","method":"GET","owner":"catalog-svc","status":401,"transportState":"rejected","durationMs":1,"correlationId":"2931657a-e557-490f-b91e-3878e779c79f","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"auth_failed"}
+{"service":"api-gateway","event":"gateway_request","operationId":"listarProductosAdministracion","method":"GET","owner":"catalog-svc","status":401,"transportState":"rejected","durationMs":1,"correlationId":"c9fbd710-8a1d-4c1b-aed9-800941ab03ae","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"auth_failed"}
 CABECERAS /api/v1/productos/administracion HTTP=401 X-Powered-By=Express Cache-Control= X-Content-Type-Options=
-{"service":"api-gateway","event":"gateway_request","operationId":"listarProductosAdministracion","method":"GET","owner":"catalog-svc","status":401,"transportState":"rejected","durationMs":1,"correlationId":"91f37d1e-e78b-4b12-950d-85064b3ae706","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"auth_failed"}
-{"service":"api-gateway","event":"gateway_request","operationId":"listarProductos","method":"GET","owner":"catalog-svc","status":401,"transportState":"rejected","durationMs":1,"correlationId":"342241e6-0f76-458d-bfd5-5fec1db54e8a","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"auth_failed"}
-{"service":"api-gateway","event":"gateway_request","operationId":"listarProductosAdministracion","method":"GET","owner":"catalog-svc","status":401,"transportState":"rejected","durationMs":1,"correlationId":"53ad8374-4967-4868-ae4d-df435e7497ce","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"auth_failed"}
+{"service":"api-gateway","event":"gateway_request","operationId":"listarProductosAdministracion","method":"GET","owner":"catalog-svc","status":401,"transportState":"rejected","durationMs":1,"correlationId":"c558855b-3f6b-4ecd-a683-9a56500aa7f1","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"auth_failed"}
+{"service":"api-gateway","event":"gateway_request","operationId":"listarProductos","method":"GET","owner":"catalog-svc","status":401,"transportState":"rejected","durationMs":1,"correlationId":"8aee5297-cf49-4d52-9e9e-cc5e773f10ba","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"auth_failed"}
+{"service":"api-gateway","event":"gateway_request","operationId":"listarProductosAdministracion","method":"GET","owner":"catalog-svc","status":401,"transportState":"rejected","durationMs":1,"correlationId":"c5dce608-07c0-4763-ba80-02cfc938ebd0","resultOrigin":"gateway","failureOrigin":"gateway","upstreamReached":false,"preUpstreamOutcome":"auth_failed"}
 Using the Automation Framework
 Total of 8 URLs
 PASS: Vulnerable JS Library (Powered by Retire.js) [10003]
@@ -90,11 +90,10 @@ PASS: Charset Mismatch [90011]
 PASS: Application Error Disclosure [90022]
 PASS: WSDL File Detection [90030]
 PASS: Loosely Scoped Cookie [90033]
-WARN-NEW: Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s) [10037] x 5 
+WARN-NEW: Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s) [10037] x 4 
 	http://host.docker.internal:3000/ (404 Not Found)
-	http://host.docker.internal:3000/api (404 Not Found)
 	http://host.docker.internal:3000/api/v1/productos (401 Unauthorized)
-	http://host.docker.internal:3000/robots.txt (404 Not Found)
+	http://host.docker.internal:3000/api/v1/productos/administracion (401 Unauthorized)
 	http://host.docker.internal:3000/sitemap.xml (404 Not Found)
 WARN-NEW: Non-Storable Content [10049] x 7 
 	http://host.docker.internal:3000/api/v1/productos (401 Unauthorized)
@@ -106,6 +105,6 @@ FAIL-NEW: 0	FAIL-INPROG: 0	WARN-NEW: 2	WARN-INPROG: 0	INFO: 0	IGNORE: 0	PASS: 66
 Automation plan warnings:
 	Job spider error accessing URL http://host.docker.internal:3000/api/v1/productos/administracion status code returned : 401 expected 200
 	Job spider error accessing URL http://host.docker.internal:3000/ status code returned : 404 expected 200
-ZAP_EXIT=2; artefactos=C:\Users\User\AppData\Local\Temp\g6-h6-zap-4028c6239df24624aa4991e151db6141
+ZAP_EXIT=2; artefactos=C:\Users\User\Desktop\Taller\G6-Productos-Ofertas-docs\hitos\h6\evidencias\seguridad
 ZAP EJECUTADO CON ADVERTENCIAS; no es PASS limpio.
 Gateway detenido.

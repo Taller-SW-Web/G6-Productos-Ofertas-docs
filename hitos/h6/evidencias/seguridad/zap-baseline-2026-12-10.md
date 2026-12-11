@@ -63,13 +63,6 @@ The web/application server is leaking information via one or more "X-Powered-By"
   * Attack: ``
   * Evidence: `X-Powered-By: Express`
   * Other Info: ``
-* URL: http://host.docker.internal:3000/api
-  * Node Name: `http://host.docker.internal:3000/api`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `X-Powered-By: Express`
-  * Other Info: ``
 * URL: http://host.docker.internal:3000/api/v1/productos
   * Node Name: `http://host.docker.internal:3000/api/v1/productos`
   * Method: `GET`
@@ -77,8 +70,8 @@ The web/application server is leaking information via one or more "X-Powered-By"
   * Attack: ``
   * Evidence: `X-Powered-By: Express`
   * Other Info: ``
-* URL: http://host.docker.internal:3000/robots.txt
-  * Node Name: `http://host.docker.internal:3000/robots.txt`
+* URL: http://host.docker.internal:3000/api/v1/productos/administracion
+  * Node Name: `http://host.docker.internal:3000/api/v1/productos/administracion`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
