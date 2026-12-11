@@ -65,7 +65,7 @@ El mismo componente compartido puede usar pruebas/evidencia reutilizables, pero 
 
 **Escritorio (≥1024 px):** inicial expandido con iconos/textos, objetivo **256 px**; contraído a **solo iconos**, objetivo **72 px**. Se permiten pequeños ajustes técnicos que preserven el comportamiento y accesibilidad. Botón siempre visible con etiqueta dinámica «Expandir menú»/«Contraer menú», operable por Enter y Espacio. Ancho transiciona **220 ms**; sin overflow horizontal ni cubrir contenido. La preferencia desktop se guarda de forma segura y versionada en `localStorage`, sin tokens, PII ni datos comerciales.
 
-**Contraído:** cada icono muestra tooltip con el nombre completo idéntico al expandido, tanto con hover como con foco de Tab. El trigger tiene nombre accesible independiente. Tooltip legible en ambos temas, no recortado ni bloqueante; Escape lo cierra sin perder foco; debe poder alcanzarse con el puntero sin desaparecer intempestivamente. Retraso permitido de mouse 150–300 ms; foco por teclado sin demora perceptible. Usar semántica ARIA adecuada, sin duplicación innecesaria. El tooltip no tiene controles interactivos y no reemplaza submenús.
+**Contraído:** cada icono muestra tooltip con el nombre completo idéntico al expandido, tanto con hover como con foco de Tab. El trigger tiene nombre accesible independiente. Tooltip con posición preferente a la derecha del icono, reposicionado cuando el viewport lo requiera; legible en ambos temas, no recortado ni bloqueante; Escape lo cierra sin perder foco; debe poder alcanzarse con el puntero sin desaparecer intempestivamente. Retraso permitido de mouse 150–300 ms; foco por teclado sin demora perceptible. Usar semántica ARIA adecuada, sin duplicación innecesaria. El tooltip no tiene controles interactivos y no reemplaza submenús.
 
 Si una opción agrupa destinos, esos hijos siguen accesibles cuando el sidebar está contraído: activar por el control apropiado abre menú/popover con las subopciones existentes; Escape cierra y devuelve foco al activador; estado expandido se expone semánticamente (`aria-expanded` cuando aplique). No se inventan rutas ni roles.
 
@@ -75,7 +75,7 @@ Si una opción agrupa destinos, esos hijos siguen accesibles cuando el sidebar e
 
 ### UIUX-04 — Tema claro y oscuro
 
-**Decisión:** primera visita siempre **clara**, sin leer preferencia del sistema operativo. Selector accesible y visible con solo dos opciones: Claro y Oscuro. Oscuro es manual. Tema elegido se guarda localmente; valor ausente/inválido vuelve a claro. El cambio es sin recarga, con transición de colores, fondos y bordes de **180 ms**, sin animar posición/tamaño ni bloquear eventos. Evitar flash de tema incorrecto; reduced-motion elimina la transición.
+**Decisión:** primera visita siempre **clara**, sin leer preferencia del sistema operativo. Selector ubicado de forma visible y accesible en el encabezado principal, con solo dos opciones: Claro y Oscuro. Oscuro es manual. Tema elegido se guarda localmente; valor ausente/inválido vuelve a claro. El cambio es sin recarga, con transición de colores, fondos y bordes de **180 ms**, sin animar posición/tamaño ni bloquear eventos. Evitar flash de tema incorrecto; reduced-motion elimina la transición.
 
 **Aceptación:** cobertura coherente de navegación, encabezados, controles, tablas, tarjetas, gráficos, diálogos, menús/tooltips, skeleton/loading, empty/error, validación, notificaciones e importaciones/exportaciones; ningún componente queda ilegible o mezclado. Centralizar tokens semánticos y definir paleta/token faltante en implementación/validación. Objetivos de contraste aplicable WCAG 2.2 AA: texto normal 4.5:1, texto grande 3:1 y componentes/indicadores no textuales relevantes 3:1. No usar color como único portador de información.
 
@@ -120,7 +120,7 @@ La [matriz completa T-01–T-44](MATRIZ_VERIFICACION_UI_UX_EXTENSION_H6.csv) es 
 | E-02 | Video/GIF real de rutas/pestañas y navegación rápida, contrastando reduced-motion | UIUX-01 |
 | E-03 | Video/GIF real de hover, active, focus-visible y disabled en controles representativos, claro/oscuro | UIUX-02 |
 | E-04 | Video/GIF de sidebar expandido/contraído, tooltips hover/focus, submenús, persistencia, móvil, Escape, Tab y resize | UIUX-03 |
-| E-05 | Capturas comparativas claro/oscuro de rutas y estados representativos: gráficos, formularios, notificaciones, modales, loading/empty/error | UIUX-04 |
+| E-05 | Capturas comparativas claro/oscuro de todas las rutas inventariadas, además de estados especiales representativos: gráficos, formularios, notificaciones, modales, loading/empty/error; se permite reutilizar evidencia de componentes compartidos si todas las rutas consumidoras quedan verificadas | UIUX-04 |
 | E-06 | Recorrido grabado sin mouse: Tab/Shift+Tab, sidebar contraído/tooltip, tabs, formulario/validación, modal/cierre seguro, acción de tabla, cerrar notificación, tema; incluye contraste, reduced-motion y patrones especiales | UIUX-05 y cruces pertinentes |
 | E-07 | SHA/HEAD final y entorno, comandos realmente ejecutados, conteos PASS/FAIL/SKIP, build, lint/typecheck si existen, CI y defectos conocidos | Implementación y verificación técnica |
 
