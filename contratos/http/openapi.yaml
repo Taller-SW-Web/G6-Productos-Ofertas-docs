@@ -19765,10 +19765,7 @@ paths:
         Lectura administrativa para navegador mediante Gateway/APIM y JWT humano validado; requiere rol GESTOR_COMERCIAL y capacidad autorizada.
         No es anónima ni M2M. Es lectura pura de snapshots; no envía notificaciones ni publica eventos.
         Excluye ubicaciones inactivas y SKU sin saldo observado. AGOTADO cuando available es cero; STOCK_BAJO cuando es positivo y menor o igual al umbral efectivo.
-        No clasifica valores NULL como disponibles.
-        El 7 de diciembre de 2026 se observó HTTP 200 con sesión G7 mediante el proxy de Vercel hacia el Gateway.
-        Quedan pendientes la verificación autenticada por acceso directo al Gateway de Chile, la identificación del SHA
-        desplegado durante esa sesión y la verificación del grant efectivo de G7 para esta operación.
+        No clasifica valores NULL como disponibles. Pendiente de verificación autenticada a través del Gateway directo de Chile.
       x-owner: inventory-svc
       x-source-spec: [SPEC-016]
       x-contract-status: SEMIFINAL_G6
@@ -19818,10 +19815,7 @@ paths:
       description: >-
         Lectura administrativa para navegador mediante Gateway/APIM y JWT humano validado; requiere rol GESTOR_COMERCIAL y capacidad autorizada.
         No es anónima ni M2M. Incluye ubicaciones sin saldo. soloActivas=true filtra activas; false o ausente incluye todas.
-        Orden code, name e id ascendente.
-        El 7 de diciembre de 2026 se observó HTTP 200 con sesión G7 mediante el proxy de Vercel hacia el Gateway.
-        Quedan pendientes la verificación autenticada por acceso directo al Gateway de Chile, la identificación del SHA
-        desplegado durante esa sesión y la verificación del grant efectivo de G7 para esta operación.
+        Orden code, name e id ascendente. Pendiente de verificación autenticada a través del Gateway directo de Chile.
       x-owner: inventory-svc
       x-source-spec: [SPEC-015, SPEC-016]
       x-contract-status: SEMIFINAL_G6

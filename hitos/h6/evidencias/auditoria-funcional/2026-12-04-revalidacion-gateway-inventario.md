@@ -5,7 +5,7 @@
 - Backend `taco`: `a2183e7116b942a22a40ddcb1ab079f6c5820c1e`.
 - Frontend `taco`: `e388972ebb318f0071fa145c28305a5a8b6b07f3`.
 
-Esta sesión repite el hallazgo de Gateway y amplía las pruebas de Inventario. Para el estado de los otros siete componentes, consultar la [auditoría de los nueve componentes del 2 de diciembre](2026-12-02-auditoria-funcional-taco.md).
+Esta sesión repite el hallazgo de Gateway y amplía las pruebas de Inventario. Para el estado de los otros siete componentes, consultar la [auditoría de los nueve componentes del 2 de diciembre](2026-12-02-evaluacion-local-nueve-componentes.md).
 
 | Función | Resultado | Evidencia |
 | --- | --- | --- |

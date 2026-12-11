@@ -2,7 +2,7 @@
 
 Miguel Taco · [Auditoría funcional #335](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/issues/335)
 
-La [auditoría de los nueve componentes](2026-12-02-auditoria-funcional-taco.md) y la [revalidación de Gateway e Inventario](2026-12-04-revalidacion-gateway-inventario-taco.md) conservan los resultados y limitaciones de cada sesión.
+La [auditoría de los nueve componentes](2026-12-02-evaluacion-local-nueve-componentes.md) y la [revalidación de Gateway e Inventario](2026-12-04-revalidacion-gateway-inventario.md) conservan los resultados y limitaciones de cada sesión.
 
 | Función | Resultado | Entorno y evidencia |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Quedan pendientes la verificación autenticada por acceso directo al Gateway de 
 
 ### Evidencia disponible del navegador
 
-Fragmento sanitizado de la salida de consola del recorrido Playwright del 7 de diciembre. El registro original visible durante la sesión consignó método, ruta y estado HTTP.
+Transcripción sanitizada de la salida de consola de la sesión Playwright del 7 de diciembre, sin artefacto original adjunto. Las líneas transcritas consignan método, ruta y estado HTTP.
 
 ```text
 GET /api/v1/inventario/alertas 200
@@ -37,4 +37,4 @@ GET /api/v1/inventario/traslados 403
 GET /api/v1/inventario/ubicaciones 200
 ```
 
-El material disponible permite identificar la fecha de la sesión, el trayecto Vercel → Gateway y los estados HTTP observados. La revisión de los artefactos conservados dejó sin recuperar la captura de Network, el HAR, el cuerpo de la respuesta, el identificador de correlación y la hora exacta con zona horaria. El permiso efectivo `INVENTARIO_TRASLADOS_LEER` de la cuenta sigue pendiente de comprobación con el responsable del entorno. Si se confirma que la cuenta tenía ese permiso en aquella sesión, corresponde investigar la denegación con la evidencia del Gateway.
+El material disponible permite identificar la fecha de la sesión, el trayecto Vercel → Gateway y los estados HTTP observados. La revisión de los artefactos conservados dejó sin recuperar la captura de Network, el HAR, el cuerpo de la respuesta, el identificador de correlación (`correlationId`) y la hora exacta con zona horaria. El permiso efectivo `INVENTARIO_TRASLADOS_LEER` de la cuenta sigue pendiente de comprobación con el responsable del entorno. Si se confirma que la cuenta tenía ese permiso en aquella sesión, corresponde investigar la denegación con la evidencia del Gateway.

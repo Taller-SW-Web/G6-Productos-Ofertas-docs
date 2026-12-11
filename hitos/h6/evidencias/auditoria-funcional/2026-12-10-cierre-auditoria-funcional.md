@@ -2,11 +2,11 @@
 
 Miguel Taco · 10 de diciembre de 2026 (Lima) · [Backend #335](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/issues/335)
 
-Este corte reúne la [auditoría local de los nueve componentes](2026-12-02-auditoria-funcional-taco.md), la [revalidación de Gateway e Inventario](2026-12-04-revalidacion-gateway-inventario-taco.md) y la [prueba autenticada del 7 de diciembre](2026-12-07-inventario-y-bulk-taco.md). Cada informe conserva el alcance y el entorno de su sesión.
+Este corte reúne la [auditoría local de los nueve componentes](2026-12-02-evaluacion-local-nueve-componentes.md), la [revalidación de Gateway e Inventario](2026-12-04-revalidacion-gateway-inventario.md) y la [prueba autenticada del 7 de diciembre](2026-12-07-revalidacion-inventario-bulk-y-despliegue.md). Cada informe conserva el alcance y el entorno de su sesión.
 
 ## Verificación integrada en GitHub Actions
 
-El job **API real aislada con PostgreSQL 17** ejecutó 24 escenarios funcionales, 6 de exportación de Bulk y 1 de rechazo con la fuente de exportación sin configurar. Los escenarios usaron una instancia aislada, datos de prueba y autenticación G7 del entorno de CI. [Log del job](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend/actions/runs/48620638373/job/149419893062)
+El job **API real aislada con PostgreSQL 17** ejecutó 24 escenarios funcionales, 6 de exportación de Bulk y 1 de rechazo con la fuente de exportación sin configurar. Los escenarios usaron datos de prueba y autenticación de prueba compatible con el flujo G7 en entorno aislado. El alcance de la autenticación probada corresponde a esa ejecución de CI. [Log del job](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-frontend/actions/runs/48620638373/job/149419893062)
 
 | Repositorio participante | SHA de la ejecución |
 | --- | --- |
@@ -28,7 +28,7 @@ El job **API real aislada con PostgreSQL 17** ejecutó 24 escenarios funcionales
 
 ## Cierre del hallazgo de Node en Gateway
 
-La revalidación del 4 de diciembre utilizó el mismo checkout de Backend (`a2183e7116b942a22a40ddcb1ab079f6c5820c1e`) y la misma suite de generación de rutas. Con Node `22.16.0` pasaron 6 de 7 pruebas. Con Node `22.22.3` pasaron 7 de 7, incluido el caso de conciliación de Bulk. El hallazgo se atribuye al runtime `22.16.0`, que está fuera del rango admitido por el repositorio (`^22.22.3 || >=24.15.0`). [Revalidación del 4 de diciembre](2026-12-04-revalidacion-gateway-inventario-taco.md) · [Rango de Node de ese checkout](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/a2183e7116b942a22a40ddcb1ab079f6c5820c1e/package.json)
+La revalidación del 4 de diciembre utilizó el mismo checkout de Backend (`a2183e7116b942a22a40ddcb1ab079f6c5820c1e`) y la misma suite de generación de rutas. Con Node `22.16.0` pasaron 6 de 7 pruebas. Con Node `22.22.3` pasaron 7 de 7, incluido el caso de conciliación de Bulk. El hallazgo se atribuye al runtime `22.16.0`, que está fuera del rango admitido por el repositorio (`^22.22.3 || >=24.15.0`). [Revalidación del 4 de diciembre](2026-12-04-revalidacion-gateway-inventario.md) · [Rango de Node de ese checkout](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/a2183e7116b942a22a40ddcb1ab079f6c5820c1e/package.json)
 
 ## Alcance de UX entregado
 
@@ -46,6 +46,6 @@ Frontend #125 quedó fusionado en `0ed8d71d108eed2558097311ef29722baf0d91cd`. La
 
 | Función | Resultado | Observación |
 | --- | --- | --- |
-| Lecturas administrativas en el despliegue | HTTP `200` observado el 7 de diciembre | Dashboard, alertas, ubicaciones, saldos y umbrales respondieron vía Vercel → Gateway con la cuenta G7. Quedan pendientes la verificación autenticada por acceso directo al Gateway de Chile, la identificación del SHA desplegado durante esa sesión y la verificación de los grants G7 efectivos por operación. [Registro de la sesión](2026-12-07-inventario-y-bulk-taco.md#recorrido-autenticado-en-el-despliegue) |
-| Lectura de Traslados en el despliegue | HTTP `403` observado el 7 de diciembre | Denegación observada de causa pendiente. El permiso efectivo `INVENTARIO_TRASLADOS_LEER` de la cuenta sigue por confirmar. El fragmento de consola conserva método, ruta y estado HTTP. La captura de Network, el cuerpo, el identificador de correlación y la hora exacta quedaron sin recuperar. [Evidencia disponible del navegador](2026-12-07-inventario-y-bulk-taco.md#evidencia-disponible-del-navegador) |
+| Lecturas administrativas en el despliegue | HTTP `200` observado el 7 de diciembre | Dashboard, alertas, ubicaciones, saldos y umbrales respondieron vía Vercel → Gateway con la cuenta G7. Quedan pendientes la verificación autenticada por acceso directo al Gateway de Chile, la identificación del SHA desplegado durante esa sesión y la verificación de los grants G7 efectivos por operación. [Registro de la sesión](2026-12-07-revalidacion-inventario-bulk-y-despliegue.md#recorrido-autenticado-en-el-despliegue) |
+| Lectura de Traslados en el despliegue | HTTP `403` observado el 7 de diciembre | Denegación observada de causa pendiente. El permiso efectivo `INVENTARIO_TRASLADOS_LEER` de la cuenta sigue por confirmar. La transcripción sanitizada conserva método, ruta y estado HTTP, sin artefacto original adjunto. El HAR, la captura de Network, el cuerpo, el identificador de correlación y la hora exacta quedaron sin recuperar. [Evidencia disponible del navegador](2026-12-07-revalidacion-inventario-bulk-y-despliegue.md#evidencia-disponible-del-navegador) |
 | Revalidación autenticada de Traslados del 10 de diciembre | NO PROBADO | El inicio de sesión llegó al desafío MFA de G7. El plazo para introducir el código terminó antes de completar la autenticación y la consulta. Se conserva el último resultado de la sesión del 7 de diciembre. |
