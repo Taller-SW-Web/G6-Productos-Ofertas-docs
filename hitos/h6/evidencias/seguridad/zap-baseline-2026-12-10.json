@@ -1,8 +1,8 @@
 {
 	"@programName": "ZAP",
 	"@version": "2.17.1",
-	"@generated": "Fri, 11 Dec 2026 02:36:57",
-	"created": "2026-12-11T02:36:57.536429398Z",
+	"@generated": "Fri, 11 Dec 2026 03:09:11",
+	"created": "2026-12-11T03:09:11.514318598Z",
 	"insights":[
 		{
 			"level": "Info",
@@ -63,7 +63,7 @@
 					"desc": "<p>The web/application server is leaking information via one or more \"X-Powered-By\" HTTP response headers. Access to such information may facilitate attackers identifying other frameworks/components your web application is reliant upon and the vulnerabilities such components may be subject to.</p>",
 					"instances":[ 
 						{
-							"id": "1",
+							"id": "2",
 							"uri": "http://host.docker.internal:3000/",
 							"nodeName": "http:\/\/host.docker.internal:3000\/",
 							"method": "GET",
@@ -73,7 +73,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "3",
+							"id": "4",
 							"uri": "http://host.docker.internal:3000/api",
 							"nodeName": "http:\/\/host.docker.internal:3000\/api",
 							"method": "GET",
@@ -83,7 +83,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "8",
+							"id": "7",
 							"uri": "http://host.docker.internal:3000/api/v1/productos",
 							"nodeName": "http:\/\/host.docker.internal:3000\/api\/v1\/productos",
 							"method": "GET",
@@ -93,7 +93,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "4",
+							"id": "1",
 							"uri": "http://host.docker.internal:3000/robots.txt",
 							"nodeName": "http:\/\/host.docker.internal:3000\/robots.txt",
 							"method": "GET",
@@ -101,9 +101,19 @@
 							"attack": "",
 							"evidence": "X-Powered-By: Express",
 							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://host.docker.internal:3000/sitemap.xml",
+							"nodeName": "http:\/\/host.docker.internal:3000\/sitemap.xml",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: Express",
+							"otherinfo": ""
 						}
 					],
-					"count": "4",
+					"count": "5",
 					"systemic": true,
 					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to suppress \"X-Powered-By\" headers.</p>",
 					"otherinfo": "",
@@ -123,7 +133,7 @@
 					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
 					"instances":[ 
 						{
-							"id": "14",
+							"id": "15",
 							"uri": "http://host.docker.internal:3000/api/v1/productos",
 							"nodeName": "http:\/\/host.docker.internal:3000\/api\/v1\/productos",
 							"method": "GET",
@@ -133,7 +143,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "11",
+							"id": "16",
 							"uri": "http://host.docker.internal:3000/api/v1/productos/administracion",
 							"nodeName": "http:\/\/host.docker.internal:3000\/api\/v1\/productos\/administracion",
 							"method": "GET",
@@ -163,7 +173,7 @@
 					"desc": "<p>The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where \"shared\" caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
 					"instances":[ 
 						{
-							"id": "13",
+							"id": "11",
 							"uri": "http://host.docker.internal:3000/",
 							"nodeName": "http:\/\/host.docker.internal:3000\/",
 							"method": "GET",
@@ -173,7 +183,7 @@
 							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
 						},
 						{
-							"id": "12",
+							"id": "10",
 							"uri": "http://host.docker.internal:3000/api",
 							"nodeName": "http:\/\/host.docker.internal:3000\/api",
 							"method": "GET",
@@ -183,7 +193,7 @@
 							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
 						},
 						{
-							"id": "17",
+							"id": "9",
 							"uri": "http://host.docker.internal:3000/api/v1",
 							"nodeName": "http:\/\/host.docker.internal:3000\/api\/v1",
 							"method": "GET",
@@ -193,7 +203,7 @@
 							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
 						},
 						{
-							"id": "15",
+							"id": "12",
 							"uri": "http://host.docker.internal:3000/robots.txt",
 							"nodeName": "http:\/\/host.docker.internal:3000\/robots.txt",
 							"method": "GET",
@@ -203,7 +213,7 @@
 							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
 						},
 						{
-							"id": "16",
+							"id": "14",
 							"uri": "http://host.docker.internal:3000/sitemap.xml",
 							"nodeName": "http:\/\/host.docker.internal:3000\/sitemap.xml",
 							"method": "GET",

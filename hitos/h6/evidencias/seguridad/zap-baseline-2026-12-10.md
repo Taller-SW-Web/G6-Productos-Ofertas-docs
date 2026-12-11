@@ -84,6 +84,13 @@ The web/application server is leaking information via one or more "X-Powered-By"
   * Attack: ``
   * Evidence: `X-Powered-By: Express`
   * Other Info: ``
+* URL: http://host.docker.internal:3000/sitemap.xml
+  * Node Name: `http://host.docker.internal:3000/sitemap.xml`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `X-Powered-By: Express`
+  * Other Info: ``
 
 Instances: Systemic
 

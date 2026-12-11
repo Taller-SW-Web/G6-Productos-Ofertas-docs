@@ -1,8 +1,13 @@
 #requires -Version 7.0
 [CmdletBinding()]
-param([Parameter(Mandatory)][string]$BackendPath, [int]$Port = 31879, [string]$OutputPath = (Join-Path ([IO.Path]::GetTempPath()) ("g6-h6-zap-" + [guid]::NewGuid().ToString("N"))))
+param(
+  [Parameter(Mandatory)][string]$BackendPath,
+  [int]$Port = 3000,
+  [string]$OutputPath = (Join-Path ([IO.Path]::GetTempPath()) ("g6-h6-zap-" + [guid]::NewGuid().ToString("N"))),
+  [string]$ExpectedSha = '9d4898d9484ecd17fa5a2c62eb96f66812f761f7'
+)
 $ErrorActionPreference = 'Stop'
-$expectedSha = '1e7448ad319571ccbc167643cfcd7d8f7f6f0207'
+$expectedSha = $ExpectedSha
 $root = (Resolve-Path -LiteralPath $BackendPath).Path
 $sha = (& git -C $root rev-parse HEAD).Trim()
 if ($LASTEXITCODE -ne 0 -or $sha -ne $expectedSha) { throw "Backend SHA no coincide con $expectedSha" }
@@ -65,18 +70,18 @@ try {
   if (-not (Get-Command docker -ErrorAction SilentlyContinue)) { throw 'NO EJECUTADO / FAIL: Docker no instalado.' }
   & docker info --format '{{.ServerVersion}}' *> $null
   if ($LASTEXITCODE -ne 0) { throw 'NO EJECUTADO / FAIL: Docker no responde.' }
-  New-Item -ItemType Directory -Path $OutputPath -ErrorAction Stop | Out-Null
+  New-Item -ItemType Directory -Path $OutputPath -Force -ErrorAction Stop | Out-Null
   $output = (Resolve-Path -LiteralPath $OutputPath).Path
   $image='ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c'
-  & docker run --rm --mount "type=bind,source=$output,target=/zap/wrk" $image zap-baseline.py -t "http://host.docker.internal:$Port/api/v1/productos/administracion" -m 2 -r zap-baseline.html -J zap-baseline.json
+  & docker run --rm --mount "type=bind,source=$output,target=/zap/wrk" $image zap-baseline.py -t "http://host.docker.internal:$Port/api/v1/productos/administracion" -m 2 -r zap-baseline-2026-12-10.html -J zap-baseline-2026-12-10.json -w zap-baseline-2026-12-10.md
   $zapExit=$LASTEXITCODE
   Write-Output "ZAP_EXIT=$zapExit; artefactos=$output"
   if ($zapExit -notin @(0,2)) { throw "FAIL: ZAP terminó con código $zapExit." }
-  foreach ($name in @('zap-baseline.json','zap-baseline.html')) {
+  foreach ($name in @('zap-baseline-2026-12-10.json','zap-baseline-2026-12-10.html','zap-baseline-2026-12-10.md')) {
     $artifact = Join-Path $output $name
     if (-not (Test-Path -LiteralPath $artifact) -or (Get-Item -LiteralPath $artifact).Length -eq 0) { throw "FAIL: falta artefacto $name." }
   }
-  try { $report = Get-Content -Raw -LiteralPath (Join-Path $output 'zap-baseline.json') | ConvertFrom-Json } catch { throw 'FAIL: JSON ZAP inválido.' }
+  try { $report = Get-Content -Raw -LiteralPath (Join-Path $output 'zap-baseline-2026-12-10.json') | ConvertFrom-Json } catch { throw 'FAIL: JSON ZAP inválido.' }
   if (-not $report.site -or -not $report.'@version') { throw 'FAIL: reporte ZAP incompleto.' }
   if ($zapExit -eq 2) { Write-Output 'ZAP EJECUTADO CON ADVERTENCIAS; no es PASS limpio.' }
   if ($failed -gt 0) { throw "$failed aserciones o ejecuciones fallidas." }
@@ -85,3 +90,7 @@ try {
   if ($process) { $process.Dispose() }
   Write-Output 'Gateway detenido.'
 }
+
+
+
+
