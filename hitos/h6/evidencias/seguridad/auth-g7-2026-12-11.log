@@ -1,0 +1,42 @@
+AUTH G7 real (JWS RS256, G7 Auth Service) - 2026-12-11
+Ruta: GET http://127.0.0.1:3000/api/v1/productos/administracion
+Operacion: listarProductosAdministracion (userBearer, rol requerido: GESTOR_COMERCIAL, introspection: false)
+
+Configuracion Gateway local (real G7, sin mock ZAP):
+- G6_SECURITY_MODE=G7_AUTHENTICATED
+- AUTH_ISSUER=https://g7-auth-service.onrender.com/api/v1/auth
+- AUTH_JWKS_URL=https://g7-auth-service.onrender.com/api/v1/auth/.well-known/jwks.json (OIDC discovery JWKS)
+- GATEWAY_CORS_ALLOWED_ORIGINS=(vacio)
+- GATEWAY_G5_H5_ENABLED=false
+- GATEWAY_SERVICE_CLIENT_SECRET=NOT_CONFIGURED (no requerido en esta ruta porque introspection=false)
+- Upstreams: dummy 127.0.0.1:31998; Catalog local NO levantado (aislamiento)
+
+Tokens (redactados, NO almacenados):
+- G7_TOKEN_GESTOR=<REDACTED_JWT> (QA_GESTOR_COMERCIAL, rol GESTOR_COMERCIAL, formatoAcceso=JWS, RS256, 3 partes)
+- G7_TOKEN_CLIENTE=<REDACTED_JWT> (QA_CLIENTE, rol CLIENTE, formatoAcceso=JWS, RS256, 3 partes)
+
+Resultados reales observados (2026-12-11):
+CASE=a) sin-token
+  Request: GET /api/v1/productos/administracion (sin Authorization)
+  HTTP=401
+  Resultado: PASS (rechazo esperado sin credencial)
+
+CASE=b) token-invalido
+  Request: Authorization: Bearer token-invalido
+  HTTP=401
+  Resultado: PASS (rechazo esperado de token invalido)
+
+CASE=c) cliente (JWS real G7, rol CLIENTE)
+  Request: Authorization: Bearer <REDACTED_JWT>
+  HTTP=403
+  Resultado: PASS (rol insuficiente rechazado por gateway)
+
+CASE=d) gestor_comercial (JWS real G7, rol GESTOR_COMERCIAL)
+  Request: Authorization: Bearer <REDACTED_JWT>
+  HTTP=503
+  Resultado: BLOQUEO UPSTREAM CATALOG LOCAL NO OPERATIVO (no PASS global, no 200)
+  Detalle: el token JWS supero la verificacion de firma RS256/JWKS y el control de rol en gateway (ruta con introspection:false). La falla 503 ocurre al enrutar hacia Catalog local no levantado (upstream dummy/no disponible). No se atribuye a GATEWAY_SERVICE_CLIENT_SECRET.
+
+Limpieza:
+- Gateway local detenido limpiamente al finalizar.
+- No se escribieron tokens/credenciales en este log (solo <REDACTED_JWT>).
