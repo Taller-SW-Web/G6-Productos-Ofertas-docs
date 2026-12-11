@@ -1,6 +1,9 @@
 # Evidencia visual local H6
 
-Capturas Playwright de código en `correcciones-posteriores`, modo mock explícito, tema claro. Revisadas a 390 y 1440px; 360/768 también verifican ausencia de overflow y posición responsive. No acreditan producción ni modo oscuro (el producto fuerza tema claro).
+Capturas históricas de Playwright tomadas sobre la rama `correcciones-posteriores` previa al merge de `master`, en modo mock explícito y tema claro. Revisadas a 390 y 1440px; 360/768 también verifican ausencia de overflow y posición responsive. No acreditan producción.
+
+> [!NOTE]
+> **Actualización de integración con `master` (PR #128 / `UiPreferencesProvider`):** `master` incorpora el sistema de preferencias de UI (`UiPreferencesProvider`), por lo que la aplicación soporta tema claro y oscuro. Las capturas enlazadas abajo corresponden a **evidencia histórica** capturada en modo claro; la **evidencia de UI/UX claro/oscuro** de Vera reside en PR #128 (`hitos/h6/EXTENSION_REQUISITOS_UI_UX_H6.md`), y la **integración combinada** de Frontend #127 + `master` se valida mediante las suites unitarias y Playwright focalizadas ejecutadas sobre el HEAD integrado.
 
 ![Característica 390px](evidencias/caracteristicas-390.png)
 

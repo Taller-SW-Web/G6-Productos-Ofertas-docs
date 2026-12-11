@@ -90,7 +90,7 @@ Los HEAD y enlaces definitivos se registran en los PR integrales (no se introduc
 - Contratos: `npm --prefix swagger run validate`: OpenAPI 0.7.0-rc.3, 159 operaciones, cero issues. Nuevos campos/código son aditivos, sin alterar versiones técnicas ni AsyncAPI.
 - Los comandos exactos y resultados finales están en la descripción del PR. No sumar ejecuciones repetidas como pruebas distintas.
 - Evidencia inicial con doble HTTP ampliada por Supabase real local descartable y ambas credenciales de servidor. Reiniciar Nest demuestra persistencia fuera del proceso; no sustituye reemplazo de revisión ACA.
-- El producto fuerza tema claro según DESIGN 1.1.0; las capturas no acreditan un tema oscuro de producto que no existe. Mock UI y G7 de laboratorio no equivalen a producción.
+- Las capturas históricas de esta ronda se tomaron en tema claro antes de integrar `UiPreferencesProvider` (`master` / PR #128, que habilita tema claro y oscuro). Mock UI y G7 de laboratorio no equivalen a producción.
 - CI integral pendiente del HEAD y del flujo de revisión. Los PR permanecen Draft conforme a AGENTS.md; no marcar Ready, fusionar ni desplegar sin revisión/autorización aplicable.
 
 ## Evidencia operativa de solo lectura (2026-12-10)
