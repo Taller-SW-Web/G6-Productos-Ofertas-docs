@@ -1,0 +1,1 @@
+RESULT={"dialogSeen":false,"injectedImg":0,"injectedSvg":0,"xssFlag":false,"bodyHasPayloadText":true,"injectedImg2":0,"injectedSvg2":0,"xssFlag2":false,"url":"http://127.0.0.1:5173/categorias"}
