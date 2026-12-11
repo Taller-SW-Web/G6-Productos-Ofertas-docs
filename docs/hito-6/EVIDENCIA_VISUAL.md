@@ -47,6 +47,23 @@ Las capturas de Catálogo/Inventario/Taxonomía usan mocks; Auditoría usa HTTP 
 
 Código de las capturas R2: Frontend `0728636af93126f0a7d1cdce1e6c0390d9b4297c`; generado con las dos suites H6 (19 PASS) antes del commit, sin cambios de interfaz posteriores; una corrección posterior del arnés API real sirve los bytes persistidos de imagen bajo su hostname de prueba y no altera estas capturas.
 
+## Regresión responsive de filtros y asociaciones — Chromium
+
+Generada por `tests/h6-responsive-corrections.spec.ts` sobre la rama `correcciones-posteriores`, con modo mock y viewport de altura 900px. Las cuatro capturas de filtros corresponden a cuatro pruebas geométricas obligatorias (búsqueda, categoría, tipo, modelo cuando aplica y estado); también se evalúa teclado y overflow horizontal del documento. La tabla se captura con el modal cerrado y se comprueba su scroll interno, ancho legible y ausencia de ruptura carácter por carácter; capturas separadas confirman que el diálogo de desactivación funciona.
+
+| Evidencia final | Captura |
+|---|---|
+| Gestión de productos, 360px | ![Filtros a 360px](evidencias/qa12-filtros-360.png) |
+| Gestión de productos, 390px | ![Filtros a 390px](evidencias/qa12-filtros-390.png) |
+| Gestión de productos, 768px | ![Filtros a 768px](evidencias/qa12-filtros-768.png) |
+| Gestión de productos, 1440px | ![Filtros a 1440px](evidencias/qa12-filtros-1440.png) |
+| Características asociadas, modal cerrado, 390px | ![Asociaciones a 390px](evidencias/qa10-caracteristicas-asociadas-390.png) |
+| Características asociadas, modal cerrado, 1440px | ![Asociaciones a 1440px](evidencias/qa10-caracteristicas-asociadas-1440.png) |
+| Diálogo de desactivación, 390px | ![Diálogo a 390px](evidencias/qa10-dialogo-desactivacion-390.png) |
+| Diálogo de desactivación, 1440px | ![Diálogo a 1440px](evidencias/qa10-dialogo-desactivacion-1440.png) |
+
+Playwright final focalizado: **6 PASS / 0 FAIL / 0 SKIP**. Inspección visual confirmada: filtros apilados y utilizables en móvil; layout compacto en escritorio; nombres íntegros; scroll contenido; diálogo con texto y acciones visibles. El modo mock no acredita integración API o G7.
+
 ## Verificación tras integrar master en Frontend #127
 
 Capturas regeneradas desde el merge de `7cfe4cb` en `d1534e06` (las imágenes sin diferencias conservan sus mismos bytes). 25 E2E focalizadas PASS y 38 unitarias PASS. La inspección confirma distribución horizontal a 390px, modal opaco a 1440px y resumen/recuperación con solicitud PDF bloqueada. Se conserva toda la matriz 390/1440 anterior. [Catálogo con adaptador alternativo](evidencias/alternate-1440.png) acredita también la regresión de inyección del adaptador y carga de imagen de la fixture. Datos mock o HTTP aislado explícitos: no certifican producción.

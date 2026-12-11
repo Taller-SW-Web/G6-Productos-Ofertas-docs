@@ -4,6 +4,14 @@ La revisión más reciente considera Backend y contratos aprobables a nivel de c
 
 Se solicita el dictamen final de **código** con CI del conjunto sobre HEAD finales; se mantienen los tres PR Draft, sin merge. La certificación operativa de Azure/G7/Supabase se gestiona por separado y no es una condición para terminar las correcciones de código, por instrucción expresa del auditor. No se accede a Azure ni se modifican los lotes antiguos.
 
+## Hallazgos responsive posteriores
+
+La revisión de `qa12-paginacion-390.png` confirmó que Gestión de productos aún tenía `gridColumn: "span 2"` con una columna móvil y un selector Estado fijo fuera de la cuadrícula. Se implementó layout responsive, buscador a una columna en móvil y cinco columnas desde escritorio; filtros API/mock, parámetros y paginación permanecen. Nueva prueba geométrica sin aserciones opcionales: **4/4 viewports PASS**, sin colisiones ni overflow, con Tab/Shift+Tab/Enter.
+
+`ProductTypeDetailPage.tsx` fijaba la tabla compartida a 700px aunque sus columnas requieren 920px. `EntityTable.module.css` aplicaba `overflow-wrap:anywhere`, partiendo nombres normales. La tabla de esta pantalla ahora conserva scroll local con columnas legibles y wrapping normal; el ajuste es específico y no altera otras tablas. La regresión de tabla y modal pasó a **2/2 viewports (390/1440)**; el diálogo abre y cierra con teclado y las acciones quedan visibles.
+
+Evidencia nueva: `qa12-filtros-{360,390,768,1440}.png`, `qa10-caracteristicas-asociadas-{390,1440}.png` y `qa10-dialogo-desactivacion-{390,1440}.png`, generadas desde el código probado e inspeccionadas visualmente. La captura anterior mostraba el problema de ancho útil de la primera columna y provocó el ajuste de 180 a 190px; la ejecución final quedó 6/6 PASS.
+
 ## Auditoría R1 preservada como antecedente
 
 # Respuesta a auditoría cruzada H6 — 2026-12-10

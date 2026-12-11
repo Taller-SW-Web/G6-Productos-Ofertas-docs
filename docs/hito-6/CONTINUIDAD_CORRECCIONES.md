@@ -20,6 +20,16 @@ El runbook Backend y las referencias históricas se actualizan. Los documentos f
 
 Los tres PR se mantienen Draft, sin merge ni despliegue; se espera dictamen final y autorización coordinada. HEAD, CI integral y mergeable definitivos quedan registrados en sus PR para evitar SHAs autorreferentes.
 
+## Cierre integral posterior — filtros y Características asociadas
+
+Frontend #127 mantiene el merge normal previo de `master` (`7cfe4cb`); Backend #364 se reconcilió con `master` (`9d4898d`) mediante merge normal en el checkout de esta campaña. Docs #173 ya contiene `master` (`774eff6`) como ancestro. Backend `ci.yml` conserva restauración APIM, controles H6, Storage, contratos y checks cruzados con PR #127/#173; se revisó el diff semántico y el merge no tuvo conflicto textual.
+
+En `src/features/catalog/components/ProductFilters.tsx`, P1-01 elimina el span fijo de dos columnas, hace el buscador de ancho completo en móvil, mantiene cinco columnas desde desktop y presenta Estado como control etiquetado y flexible. Se conserva la paginación y la lógica de filtros/URL/modos. `tests/h6-responsive-corrections.spec.ts` comprueba cajas, anchuras mínimas, overflow del documento y recorrido Tab/Shift+Tab/Enter a 360/390/768/1440.
+
+P2-01 fija a 920px la tabla de asociaciones: columnas Característica 190px, Tipo 100px, Regla 180px, Estado 120px, Condición 210px y Acciones 120px. El scroll sigue dentro de la región enfocada por teclado. `EntityTable` admite clases específicas para ancho fijo y envoltura normal solo en esta tabla; no se cambian las demás tablas. Se verifica texto no fragmentado, ancho útil, scroll interno sin overflow de documento y operación/cierre del diálogo de baja en 390/1440.
+
+Playwright focalizado: **6/6 PASS**. Chromium, modo mock. Capturas finales inspeccionadas y guardadas en este repositorio. Typecheck/lint y CI integral se registran con su resultado y SHA una vez completados. No se ejecutaron migraciones ni se accedió a producción. Supabase conserva la migración ya aplicada `20261210224257`; pendientes operativos Azure/G7 y lotes históricos siguen sin cambios.
+
 # Reauditoría final de código — R2 (2026-12-10)
 
 Alcance autorizado: mismos PR Backend #364, Frontend #127 y Docs #173, rama `correcciones-posteriores`, todos Draft y sin merge. Backend y contratos son aprobables a nivel de código según la revisión recibida; no se necesita nueva migración SQL ni acceso Azure para este cierre.
