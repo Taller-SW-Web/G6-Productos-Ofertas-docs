@@ -2,10 +2,42 @@
  * Reproducción mínima OWASP-H6-XSS-04 (Taxonomy, mock).
  * Requiere frontend corriendo en http://127.0.0.1:5173 con VITE_DATA_MODE=mock.
  *
- * Ejecutar desde la raíz del repo Frontend:
+ * Ejecutar (desde raíz del repo Frontend, con deps instaladas):
  *   node ../G6-Productos-Ofertas-docs/hitos/h6/evidencias/seguridad/reproducir-xss-categoria.mjs
+ * Opcional: FRONTEND_ROOT=/ruta/al/frontend  o  --frontend-root=/ruta/al/frontend
  */
-import { chromium } from '@playwright/test';
+import { createRequire } from 'node:module';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const argRoot = process.argv.find((a) => a.startsWith('--frontend-root='))?.split('=')[1];
+const candidates = [
+  process.env.FRONTEND_ROOT,
+  argRoot,
+  path.resolve(__dirname, '../../../../../G6-Productos-Ofertas-frontend'), // Docs/hitos/h6/evidencias/seguridad -> Taller
+  path.resolve(process.cwd(), '../G6-Productos-Ofertas-frontend'),
+  path.resolve(process.cwd()),
+].filter(Boolean);
+
+const FRONTEND_ROOT = candidates.map((p) => path.resolve(p)).find((p) => existsSync(path.join(p, 'package.json')));
+if (!FRONTEND_ROOT) {
+  console.error('No se encontró repo Frontend. Define FRONTEND_ROOT o --frontend-root.');
+  process.exit(1);
+}
+const frontendRequire = createRequire(path.join(FRONTEND_ROOT, 'package.json'));
+let chromium;
+try {
+  ({ chromium } = frontendRequire('@playwright/test'));
+} catch (error) {
+  console.error(`No se pudo resolver @playwright/test desde ${FRONTEND_ROOT}.`);
+  console.error('Instala dependencias en el repo Frontend o define FRONTEND_ROOT/--frontend-root.');
+  console.error(String(error?.message ?? error));
+  process.exit(1);
+}
 
 const BASE_URL = process.env.BASE_URL ?? 'http://127.0.0.1:5173';
 const PAYLOAD = '<img src=x onerror=window.__h6xss=1><svg data-h6xss="RUN_ID">';
