@@ -105,7 +105,6 @@ Foco visible y contraste funcionan en ambos temas; no lo oculta contenido sticky
 ### UIUX-06 — Favicon institucional de Inka Athletics
 El frontend mostrará el icono oficial de Inka Athletics en la pestaña del navegador junto al título existente **Productos y Ofertas | Inka Athletics**. Reutilizar la identidad gráfica institucional disponible en Frontend en `src/assets/brand/INKA_ATHLETICS.svg`, que actualmente mide 59 × 44 y contiene una imagen rasterizada incrustada. Durante la implementación se evaluará el uso directo o la generación de una versión optimizada para favicon.
 
-El frontend mostrará el icono oficial de Inka Athletics en la pestaña del navegador junto al título existente **Productos y Ofertas | Inka Athletics**. Reutilizar la identidad gráfica institucional disponible en Frontend en `src/assets/brand/INKA_ATHLETICS.svg`, que actualmente mide 59 × 44 y contiene una imagen rasterizada incrustada. Durante la implementación se evaluará el uso directo o la generación de una versión optimizada para favicon.
 
 **Decisiones obligatorias:**
 
