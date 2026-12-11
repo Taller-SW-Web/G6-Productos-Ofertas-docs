@@ -1,0 +1,50 @@
+﻿ID,Requisito,Escenario,Resultado esperado (no ejecutado),Evidencia futura
+T-01,UIUX-01,Cambiar entre módulos,Fade de 180 ms; navegación funcional,E-02
+T-02,UIUX-01,Cambiar pestañas internas,Fade consistente sin pérdida de comportamiento,E-02
+T-03,UIUX-01,Navegación repetida rápida,Sin animaciones acumuladas ni contenido invisible,E-02
+T-04,UIUX-01/UIUX-05,Navegar con formulario sin guardar,Protección existente y estado conservado,E-02/E-06
+T-05,UIUX-02,Hover en sidebar,"Resaltado claro, seleccionado persistente",E-03
+T-06,UIUX-02,Hover en botones y acciones,Feedback consistente sin desplazamiento,E-03
+T-07,UIUX-02,Controles disabled,Sin activación ni hover engañoso,E-03
+T-08,UIUX-02/UIUX-05,Navegar mediante teclado,Focus-visible correcto,E-03/E-06
+T-09,UIUX-03,Contraer sidebar desktop,"Solo iconos, tooltips disponibles",E-04
+T-10,UIUX-03,Expandir sidebar desktop,Iconos y nombres completos,E-04
+T-11,UIUX-03,Recargar con sidebar contraído,Preferencia restaurada,E-04
+T-12,UIUX-03,Abrir y cerrar menú móvil,"Botón, Escape, clic exterior y navegación",E-04
+T-13,UIUX-03,Cambiar escritorio a móvil y regresar,"Sin overflow, preferencia desktop conservada",E-04
+T-14,UIUX-04,Primera visita sin preferencia,Tema claro independientemente del sistema,E-05
+T-15,UIUX-04,Alternar claro/oscuro,"Cambio completo sin reload, transición de 180 ms",E-05
+T-16,UIUX-04,Recargar en tema oscuro,Tema guardado sin destello claro,E-05
+T-17,UIUX-04,Recorrer rutas en ambos temas,Sin componentes ilegibles/mezclados,E-05
+T-18,UIUX-04,"Modales, gráficos y notificaciones",Estilos y contraste válidos en ambos temas,E-05
+T-19,UIUX-01/02/03/04,prefers-reduced-motion,Sin animaciones no esenciales,E-06
+T-20,UIUX-03/04,"375, 768, 1024 y 1440 px",Responsive sin scroll horizontal indebido,E-04/E-05
+T-21,UIUX-04,"Loading, empty, error",Visibles y correctos en ambos temas,E-05
+T-22,Todos,Regresión y CI de frontend,Sin fallas nuevas atribuibles al PR,E-07
+T-23,UIUX-03,Hover icono sidebar contraído,Tooltip muestra nombre completo correcto,E-04
+T-24,UIUX-03/05,Tab a icono sidebar contraído,Tooltip visible y focus-visible,E-04/E-06
+T-25,UIUX-03/05,Escape en tooltip,Cierra sin perder el foco del icono,E-04/E-06
+T-26,UIUX-03,Tooltip cerca del borde,No se recorta ni bloquea interacción,E-04
+T-27,UIUX-05,Tab por formulario de productos,Orden lógico entre campos y acciones,E-06
+T-28,UIUX-05,Shift+Tab por formulario,Retroceso lógico,E-06
+T-29,UIUX-05,Enter en formulario válido,Envío solo si corresponde y no duplicado,E-06
+T-30,UIUX-05,Enter en textarea,Inserta salto de línea,E-06
+T-31,UIUX-05,Espacio en checkbox/botón,Comportamiento nativo correcto,E-06
+T-32,UIUX-05,Teclado en pestañas internas,Flechas/Home/End y activación según patrón,E-06
+T-33,UIUX-05,Abrir modal y Tab,Foco contenido dentro del modal,E-06
+T-34,UIUX-05,Escape en modal,"Cierre permitido, respetando unsaved changes y retorno de foco",E-06
+T-35,UIUX-03/05,Navegar sidebar sin mouse,Todos los destinos/submenús accesibles,E-04/E-06
+T-36,UIUX-05,Filtros y dropdowns,Operación de teclado y control semántico,E-06
+T-37,UIUX-02/05,Acciones en tablas,"Alcanzables sin hover, activables por teclado",E-06
+T-38,UIUX-05,Cerrar notificaciones,Botón accesible con Enter/Espacio,E-06
+T-39,UIUX-03/04/05,Navegar en tema oscuro,Foco y tooltips legibles,E-05/E-06
+T-40,UIUX-05,Completar flujo funcional sin mouse,Tarea completa sin bloqueo ni ratón,E-06
+T-41,UIUX-05,Errores de validación,"Error anunciado, foco/reparación y valores conservados",E-06
+T-42,UIUX-01/02/03/04/05,Movimiento reducido,Animaciones no esenciales desactivadas,E-06
+T-43,UIUX-05,Skip link,Salta a contenido principal con foco,E-06
+T-44,UIUX-05,Cambios ruta/panel,"Foco apropiado, sin pérdida ni atrapamiento",E-06
+T-45,UIUX-06,Favicon oficial visible en la pestaña del navegador,Se muestra el icono oficial de Inka Athletics junto al título Productos y Ofertas | Inka Athletics,E-08
+T-46,UIUX-06,Login navegación interna y recarga directa de rutas,El favicon está disponible en autenticación y rutas internas tras recarga directa,E-08
+T-47,UIUX-06,Legibilidad visual en 16 × 16 y 32 × 32 sobre contextos claros y oscuros,El símbolo se reconoce sin distorsión ni recorte indebido y con fondo que no lo oculta,E-08
+T-48,UIUX-06,Resolución de recursos tras compilar,Los recursos locales del favicon cargan correctamente sin respuestas 404,E-08
+T-49,UIUX-06,Carga inicial y actualización de caché cuando corresponda,El icono institucional correcto aparece después de carga inicial y actualización de caché,E-08
