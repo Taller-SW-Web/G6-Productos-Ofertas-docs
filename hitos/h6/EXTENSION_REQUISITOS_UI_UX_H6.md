@@ -3,7 +3,7 @@
 **Fecha del acuerdo interno:** 10/12/2026
 **Ámbito:** frontend funcional de Productos y Ofertas G6, H6-06.
 **Estado de esta extensión:** **ACORDADO / PENDIENTE DE IMPLEMENTACIÓN Y VERIFICACIÓN**.
-**Entrega técnica prevista:** los cinco requisitos se implementarán en un único PR de Frontend, separado de este PR documental.
+**Entrega técnica prevista:** los seis requisitos se implementarán en un único PR de Frontend, separado de este PR documental.
 **Naturaleza:** decisión técnica interna complementaria; no modifica la rúbrica académica ni sustituye el backlog existente.
 
 > Este documento es la fuente canónica de la extensión. Sus criterios, matriz y evidencias describen alcance futuro: no acreditan implementación, pruebas, despliegue, certificación ni aceptación académica.
@@ -12,14 +12,14 @@
 
 La extensión aplica transversalmente a todas las rutas y componentes reales pertinentes del frontend en el SHA que se implemente; no basta con Dashboard ni con una selección de pantallas. Se conservan las funcionalidades, validaciones, roles y contratos actuales. El trabajo se limita al frontend: no cambia API, Gateway, APIM, microservicios, PostgreSQL, Supabase ni infraestructura, ni introduce nuevas pantallas comerciales o reglas de negocio.
 
-El alcance añade cinco requisitos internos a H6-06, cuyo peso académico permanece **10 %**. No constituye una exigencia adicional atribuida a la rúbrica. La implementación posterior será un único PR de Frontend. Este PR contiene únicamente documentación.
+El alcance añade seis requisitos internos a H6-06, cuyo peso académico permanece **10 %**. No constituye una exigencia adicional atribuida a la rúbrica. La implementación posterior será un único PR de Frontend. Este PR contiene únicamente documentación.
 
 ### Fuera de alcance
 
 - Cambios en backend, contratos HTTP/AsyncAPI, permisos, reglas comerciales, base de datos, Gateway/APIM, Azure, infraestructura o despliegue.
 - Un tercer tema «Sistema», rediseño total de identidad, animaciones 3D/parallax/rebotes, bibliotecas pesadas sin justificación o nuevas operaciones/rutas/roles.
 - Declarar certificación integral WCAG 2.2 AA o inventar una paleta/tokens oscuros antes de definirlos y validarlos en implementación.
-- Exigir 44 pruebas automatizadas independientes o 44 videos/capturas. Se exige cobertura suficiente de los escenarios mediante pruebas focalizadas y evidencia reutilizable.
+- Exigir 49 pruebas automatizadas independientes o 49 videos/capturas. Se exige cobertura suficiente de los escenarios mediante pruebas focalizadas y evidencia reutilizable.
 
 ### Relación con el backlog y el Design System
 
@@ -32,6 +32,7 @@ Se conservan sin renumerar ni reemplazar los 21 identificadores UX-P0/P1/P2 del 
 | UIUX-03 | UX-P1-03, UX-P1-07, UX-P2-05 | Jerarquía/navegación, responsive y preferencia local |
 | UIUX-04 | UX-P2-05 | Preferencias locales permitidas y tokens semánticos |
 | UIUX-05 | UX-P1-06, UX-P0-04, UX-P0-05 | Teclado, errores de formulario y protección de cambios sin guardar |
+| UIUX-06 | — | Favicon institucional de identidad; requisito visual nuevo sin equivalencia con backlog previo |
 
 El [Design System de mockups](../../ux/mockups/DESIGN.md) describe mockups históricos MK-001…MK-016 para escritorio de 1440 px y tema claro; no incluye variantes móvil/tablet ni tema oscuro. La presente extensión amplía el frontend funcional H6 y no modifica retroactivamente aquellos mockups ni sus aprobaciones. Las [UX Guidelines](../../ux/mockups/ux/ux-guidelines.md) y [UX Decisions](../../ux/mockups/ux/ux-decisions.md) siguen siendo referentes previos; cuando se requieran tokens para tema oscuro, se definirán y validarán durante la implementación, sin presumir que ya están adoptados.
 
@@ -101,6 +102,38 @@ Modales contienen Tab/Shift+Tab y restauran foco al activador cuando existe. En 
 
 Foco visible y contraste funcionan en ambos temas; no lo oculta contenido sticky; targets son suficientes. Priorizar HTML nativo y librerías accesibles presentes. No usar atajos globales no acordados como Ctrl+S. WCAG 2.2 AA es objetivo verificable para controles y criterios aplicables; no se alegará certificación global ni cobertura exhaustiva sin auditoría integral.
 
+### UIUX-06 — Favicon institucional de Inka Athletics
+El frontend mostrará el icono oficial de Inka Athletics en la pestaña del navegador junto al título existente **Productos y Ofertas | Inka Athletics**. Reutilizar la identidad gráfica institucional disponible en Frontend en `src/assets/brand/INKA_ATHLETICS.svg`, que actualmente mide 59 × 44 y contiene una imagen rasterizada incrustada. Durante la implementación se evaluará el uso directo o la generación de una versión optimizada para favicon.
+
+El frontend mostrará el icono oficial de Inka Athletics en la pestaña del navegador junto al título existente **Productos y Ofertas | Inka Athletics**. Reutilizar la identidad gráfica institucional disponible en Frontend en `src/assets/brand/INKA_ATHLETICS.svg`, que actualmente mide 59 × 44 y contiene una imagen rasterizada incrustada. Durante la implementación se evaluará el uso directo o la generación de una versión optimizada para favicon.
+
+**Decisiones obligatorias:**
+
+- Usar la identidad gráfica existente. No sustituirla por emojis, el icono de Vite, iconografía genérica ni diseños inventados.
+- Se permite una adaptación cuadrada optimizada que conserve fielmente la identidad; asegurar legibilidad en 16 × 16 y 32 × 32 px, sin distorsión, recorte indebido ni fondo que oculte el símbolo.
+- Declarar recursos compatibles con navegadores modernos y usar fallback PNG cuando sea necesario; declararlos en el documento HTML de entrada.
+- Asegurar disponibilidad local en todas las rutas, incluida autenticación, sin API, servicio externo ni backend.
+- Verificar que los recursos se sirvan después de compilar y que no haya errores 404. Mantener el título actual del navegador.
+- No exigir cambio dinámico del favicon al alternar tema salvo que sea necesario para legibilidad.
+
+**Criterios de aceptación:**
+
+| Criterio | Verificación futura |
+|---|---|
+| CA-06.1 — Identidad institucional | El favicon usa fielmente el recurso oficial existente; no aparece iconografía sustituta. |
+| CA-06.2 — Legibilidad | Se distingue en 16 × 16 y 32 × 32 px, en contextos claros y oscuros, sin distorsión ni recorte indebido. |
+| CA-06.3 — Rutas | Está disponible en login/autenticación, navegación interna y apertura directa de rutas. |
+| CA-06.4 — Recarga y caché | Se mantiene correcto tras carga inicial, recarga y actualización de caché cuando corresponda; el título actual no cambia. |
+| CA-06.5 — Compatibilidad visual | Se declara un formato compatible con navegadores modernos y fallback PNG cuando se requiera; el fondo preserva visibilidad del símbolo. |
+| CA-06.6 — Disponibilidad local | Los recursos son propios/locales, se declaran desde el HTML de entrada y funcionan sin API, servicio externo o backend. |
+| CA-06.7 — Compilación sin errores | Tras compilar, los recursos se resuelven correctamente y no producen errores 404. |
+
+La implementación y estas verificaciones pertenecen al único PR futuro de Frontend; este PR documental no modifica código ni acredita ejecución.
+
+
+
+
+
 ## 4. Restricciones de implementación y verificación
 
 - Breakpoints de revisión: **375, 768, 1024 y 1440 px**; ambos temas y reduced-motion.
@@ -110,7 +143,7 @@ Foco visible y contraste funcionan en ambos temas; no lo oculta contenido sticky
 
 ## 5. Matriz de verificación futura
 
-La [matriz completa T-01–T-44](MATRIZ_VERIFICACION_UI_UX_EXTENSION_H6.csv) es parte del acuerdo. Cada fila contiene escenario y resultado esperado, **no un resultado de ejecución**. Se requiere automatización focalizada donde aporte valor y verificación manual de rutas/patrones pertinentes. No se requieren 44 pruebas Playwright separadas ni 44 videos. Combinar pruebas representativas de componentes compartidos con inspección de todas sus rutas consumidoras. Los estados de la matriz solo se actualizarán tras ejecución reproducible sobre el HEAD final.
+La [matriz completa T-01–T-49](MATRIZ_VERIFICACION_UI_UX_EXTENSION_H6.csv) es parte del acuerdo. Cada fila contiene escenario y resultado esperado, **no un resultado de ejecución**. Se requiere automatización focalizada donde aporte valor y verificación manual de rutas/patrones pertinentes. No se requieren 49 pruebas Playwright separadas ni 49 videos. Combinar pruebas representativas de componentes compartidos con inspección de todas sus rutas consumidoras. Los estados de la matriz solo se actualizarán tras ejecución reproducible sobre el HEAD final.
 
 ## 6. Evidencias de la implementación posterior
 
@@ -123,12 +156,13 @@ La [matriz completa T-01–T-44](MATRIZ_VERIFICACION_UI_UX_EXTENSION_H6.csv) es 
 | E-05 | Capturas comparativas claro/oscuro de todas las rutas inventariadas, además de estados especiales representativos: gráficos, formularios, notificaciones, modales, loading/empty/error; se permite reutilizar evidencia de componentes compartidos si todas las rutas consumidoras quedan verificadas | UIUX-04 |
 | E-06 | Recorrido grabado sin mouse: Tab/Shift+Tab, sidebar contraído/tooltip, tabs, formulario/validación, modal/cierre seguro, acción de tabla, cerrar notificación, tema; incluye contraste, reduced-motion y patrones especiales | UIUX-05 y cruces pertinentes |
 | E-07 | SHA/HEAD final y entorno, comandos realmente ejecutados, conteos PASS/FAIL/SKIP, build, lint/typecheck si existen, CI y defectos conocidos | Implementación y verificación técnica |
+| E-08 | Capturas reales del favicon en la pestaña del navegador; comprobación del recurso cargado, referencia al archivo institucional original utilizado y evidencia de funcionamiento tras compilar | UIUX-06 en login y rutas pertinentes; implementación del Frontend |
 
-Las evidencias futuras deben proceder del frontend real en el HEAD de implementación; mockups o simulaciones no prueban funcionalidad. Se conserva el GIF obligatorio del skeleton completo y el uso de GIF para interacciones dinámicas y PNG para resultados estáticos definido en el [plan base](PLAN_MEJORAS_UI_UX_H6.md) y el [plan H6 de evidencias](PLAN_EVIDENCIAS_Y_DEMOS_H6.md). Artefactos reutilizables son válidos si se especifica qué criterio prueban. Este PR documental no genera E-02…E-07.
+Las evidencias futuras deben proceder del frontend real en el HEAD de implementación; mockups o simulaciones no prueban funcionalidad. Se conserva el GIF obligatorio del skeleton completo y el uso de GIF para interacciones dinámicas y PNG para resultados estáticos definido en el [plan base](PLAN_MEJORAS_UI_UX_H6.md) y el [plan H6 de evidencias](PLAN_EVIDENCIAS_Y_DEMOS_H6.md). Artefactos reutilizables son válidos si se especifica qué criterio prueban. Este PR documental no genera E-02…E-08.
 
 ## 7. Definición de terminado y auditoría
 
-La extensión podrá marcarse implementada/verificada solo cuando un único PR de Frontend cubra integralmente UIUX-01…05, inventario real completo, componentes compartidos y todas sus rutas consumidoras; ambos temas y breakpoints, teclado sin mouse, submenús/tooltips hover y focus, y reduced-motion; sin regresiones ni pérdida de datos ni defectos mayores/bloqueantes abiertos. Pruebas/CI realmente ejecutadas y evidencias genuinas deberán vincularse al SHA final y entorno. Toda limitación deberá registrarse y revisarse.
+La extensión podrá marcarse implementada/verificada solo cuando un único PR de Frontend cubra integralmente UIUX-01…06, inventario real completo, componentes compartidos y todas sus rutas consumidoras; ambos temas y breakpoints, teclado sin mouse, submenús/tooltips hover y focus, y reduced-motion; sin regresiones ni pérdida de datos ni defectos mayores/bloqueantes abiertos. Pruebas/CI realmente ejecutadas y evidencias genuinas deberán vincularse al SHA final y entorno. Toda limitación deberá registrarse y revisarse.
 
 El PR documental no habilita merge del PR de implementación ni acredita cumplimiento. No actualizar estado más allá de **ACORDADO / PENDIENTE DE IMPLEMENTACIÓN Y VERIFICACIÓN** sin auditoría y evidencia reproducible. Los artefactos, comandos, conteos, CI, despliegue y alcance observado se reportan por separado; no inferir un estado de otro.
 

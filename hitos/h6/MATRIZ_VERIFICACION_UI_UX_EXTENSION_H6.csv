@@ -43,3 +43,8 @@ T-41,UIUX-05,Errores de validación,"Error anunciado, foco/reparación y valores
 T-42,UIUX-01/02/03/04/05,Movimiento reducido,Animaciones no esenciales desactivadas,E-06
 T-43,UIUX-05,Skip link,Salta a contenido principal con foco,E-06
 T-44,UIUX-05,Cambios ruta/panel,"Foco apropiado, sin pérdida ni atrapamiento",E-06
+T-45,UIUX-06,Favicon oficial visible en la pestaña del navegador,Se muestra el icono oficial de Inka Athletics junto al título Productos y Ofertas | Inka Athletics,E-08
+T-46,UIUX-06,Login navegación interna y recarga directa de rutas,El favicon está disponible en autenticación y rutas internas tras recarga directa,E-08
+T-47,UIUX-06,Legibilidad visual en 16 × 16 y 32 × 32 sobre contextos claros y oscuros,El símbolo se reconoce sin distorsión ni recorte indebido y con fondo que no lo oculta,E-08
+T-48,UIUX-06,Resolución de recursos tras compilar,Los recursos locales del favicon cargan correctamente sin respuestas 404,E-08
+T-49,UIUX-06,Carga inicial y actualización de caché cuando corresponda,El icono institucional correcto aparece después de carga inicial y actualización de caché,E-08
