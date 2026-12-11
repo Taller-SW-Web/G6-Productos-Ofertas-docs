@@ -343,6 +343,10 @@ Este documento define exclusivamente los lineamientos de los **wireframes de baj
 Para recorrer los wireframes desde un único punto puede utilizarse:
 [`wireframes/Visor_Prototipos_PO.html`](ux/wireframes/Visor_Prototipos_PO.html)
 
+### Extensión UI/UX del frontend funcional H6
+
+La [extensión interna UIUX-01…05](hitos/h6/EXTENSION_REQUISITOS_UI_UX_H6.md) amplía el frontend funcional H6-06; su [backlog base de 21 IDs](hitos/h6/PLAN_MEJORAS_UI_UX_H6.md) se conserva y la [matriz T-01…T-44](hitos/h6/MATRIZ_VERIFICACION_UI_UX_EXTENSION_H6.csv) expresa verificaciones futuras, no resultados. Está acordada y pendiente de implementación/verificación; H6-06 mantiene su ponderación académica de 10%. La extensión no cambia retroactivamente el Design System histórico de mockups de escritorio/tema claro ni sus aprobaciones.
+
 ### 9.2. Alta fidelidad (Pipeline de Mockups)
 La evolución hacia mockups de alta fidelidad se rige de forma estricta por la gobernanza transversal del módulo documentada en:
 
