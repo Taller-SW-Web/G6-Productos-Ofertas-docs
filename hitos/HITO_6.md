@@ -39,6 +39,6 @@ Presentar el resultado funcional y técnico final de Productos y Ofertas, su arq
 - [Reparto de trabajo H6](h6/REPARTO_TRABAJO_H6.md)
 - [Plan de evidencias y demostraciones](h6/PLAN_EVIDENCIAS_Y_DEMOS_H6.md)
 - Desarrollo técnico de H6-03: [plan de pruebas OWASP](h6/PLAN_PRUEBAS_OWASP_H6.md) — diseño pendiente de ejecución.
-- Desarrollo técnico de H6-06: [plan de mejoras UI/UX](h6/PLAN_MEJORAS_UI_UX_H6.md) — backlog P0/P1/P2 pendiente de implementación.
+- Desarrollo técnico de H6-06: [plan y backlog UI/UX de 21 IDs](h6/PLAN_MEJORAS_UI_UX_H6.md) y [extensión interna UIUX-01…06](h6/EXTENSION_REQUISITOS_UI_UX_H6.md), con [matriz T-01…T-49](h6/MATRIZ_VERIFICACION_UI_UX_EXTENSION_H6.csv) — acordada, pendiente de implementación y verificación; peso académico H6-06 permanece en 10%.
 - Desarrollo técnico de H6-07: [plan de observabilidad y alertas](h6/PLAN_OBSERVABILIDAD_ALERTAS_H6.md) — diseño pendiente de instrumentación y configuración operativa.
 - [Hito 5 histórico](HITO_5.md) y [índice H5](h5/README.md)

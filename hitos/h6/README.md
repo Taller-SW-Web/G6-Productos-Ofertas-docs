@@ -15,7 +15,7 @@ H6 cubre resumen funcional, arquitectura final, seguridad OWASP, demo, integraci
 | Requisito | Fuente detallada | Responsable | Corte de estado |
 |---|---|---|---|
 | H6-03 OWASP y desarrollo seguro | [Plan de pruebas OWASP](PLAN_PRUEBAS_OWASP_H6.md) | Leonardo López; revisión de código Marco Castilla | Casos diseñados; todos pendientes de ejecución local reproducible. |
-| H6-06 UI/UX P0/P1/P2 | [Plan de mejoras UI/UX](PLAN_MEJORAS_UI_UX_H6.md) | Miguel Taco; auditoría de código Marco Castilla | Backlog acordado; no implementado ni probado por el plan. |
+| H6-06 UI/UX | [Plan/backlog de 21 IDs](PLAN_MEJORAS_UI_UX_H6.md), [extensión canónica UIUX-01…06](EXTENSION_REQUISITOS_UI_UX_H6.md), [matriz T-01…T-49](MATRIZ_VERIFICACION_UI_UX_EXTENSION_H6.csv) | Miguel Taco; auditoría de código Marco Castilla | Backlog previo conservado; extensión acordada y pendiente de implementación/verificación. Documentación no equivale a ejecución. |
 | H6-07 observabilidad y alertas | [Plan de observabilidad y alertas](PLAN_OBSERVABILIDAD_ALERTAS_H6.md) | Marco Castilla | Diseño pendiente; no se crean/activan recursos ni reglas en este PR. |
 
 Los planes definen por separado acuerdo, diseño, implementación, ejecución de pruebas y evidencia. Toda aceptación de resultado requiere SHA/versión, entorno y alcance observados.
