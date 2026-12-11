@@ -2,7 +2,7 @@
 
 **Responsable:** Miguel Taco · **Sesión:** 4 de diciembre de 2026 · **Issue:** [Backend #335](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/issues/335)
 
-- Backend `taco`: `a2183e7116b942a22a40ddcb1ab079f6c5820c1e`.
+- Backend `taco` local: `a2183e7116b942a22a40ddcb1ab079f6c5820c1e`. Es el commit de merge del checkout probado, confirmado mediante el objeto y el reflog locales. GitHub devuelve HTTP 422 al consultar ese SHA. Su [segundo padre, procedente de `origin/master`](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/commit/1e7448ad319571ccbc167643cfcd7d8f7f6f0207), está disponible como referencia parcial del checkout.
 - Frontend `taco`: `e388972ebb318f0071fa145c28305a5a8b6b07f3`.
 
 Esta sesión repite el hallazgo de Gateway y amplía las pruebas de Inventario. Para el estado de los otros siete componentes, consultar la [auditoría de los nueve componentes del 2 de diciembre](2026-12-02-evaluacion-local-nueve-componentes.md).

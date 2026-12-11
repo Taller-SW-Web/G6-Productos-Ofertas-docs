@@ -7,7 +7,7 @@ La [auditoría de los nueve componentes](2026-12-02-evaluacion-local-nueve-compo
 | Función | Resultado | Entorno y evidencia |
 | --- | --- | --- |
 | Dashboard, control de stock, umbrales y traslados | FUNCIONA | El árbol publicado en Frontend `5f01d293d14719fc817ef028e0b16a18b7bfb81c` registró 148 pruebas unitarias de Inventario y 54 casos Playwright de Inventario y UX P0 con datos simulados. |
-| Contrato HTTP de Inventario y operaciones de Ventas/Postventa | FUNCIONA | Backend local `a2183e7116b942a22a40ddcb1ab079f6c5820c1e`, 50 pruebas con Nest, repositorios en memoria y tokens de prueba. |
+| Contrato HTTP de Inventario y operaciones de Ventas/Postventa | FUNCIONA | Backend local `a2183e7116b942a22a40ddcb1ab079f6c5820c1e`, 50 pruebas con Nest, repositorios en memoria y tokens de prueba. El SHA está verificado localmente y su consulta en GitHub devuelve HTTP 422. La [revalidación del 4 de diciembre](2026-12-04-revalidacion-gateway-inventario.md) documenta la procedencia del checkout. |
 | Leer stock, modificar umbral global, recargar y recepcionar un traslado | FUNCIONA | El escenario 6 de la CI del merge verificó el umbral tras recarga y el traslado completado con cinco unidades recibidas y cinco de saldo en destino en PostgreSQL 17. |
 | Importación terminal CSV y XLSX | FUNCIONA | Los escenarios 8b observaron `COMPLETED` tras 9546 ms y 5681 ms respectivamente y comprobaron los resultados en los tres dominios. Son tiempos observados en el entorno aislado. |
 

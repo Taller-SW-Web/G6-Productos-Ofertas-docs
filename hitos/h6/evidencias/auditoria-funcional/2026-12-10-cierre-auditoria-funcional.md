@@ -28,7 +28,9 @@ El job **API real aislada con PostgreSQL 17** ejecutó 24 escenarios funcionales
 
 ## Cierre del hallazgo de Node en Gateway
 
-La revalidación del 4 de diciembre utilizó el mismo checkout de Backend (`a2183e7116b942a22a40ddcb1ab079f6c5820c1e`) y la misma suite de generación de rutas. Con Node `22.16.0` pasaron 6 de 7 pruebas. Con Node `22.22.3` pasaron 7 de 7, incluido el caso de conciliación de Bulk. El hallazgo se atribuye al runtime `22.16.0`, que está fuera del rango admitido por el repositorio (`^22.22.3 || >=24.15.0`). [Revalidación del 4 de diciembre](2026-12-04-revalidacion-gateway-inventario.md) · [Rango de Node de ese checkout](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/a2183e7116b942a22a40ddcb1ab079f6c5820c1e/package.json)
+La revalidación del 4 de diciembre utilizó el mismo checkout local de Backend (`a2183e7116b942a22a40ddcb1ab079f6c5820c1e`) y la misma suite de generación de rutas. Con Node `22.16.0` pasaron 6 de 7 pruebas. Con Node `22.22.3` pasaron 7 de 7, incluido el caso de conciliación de Bulk. El hallazgo se atribuye al runtime `22.16.0`, que está fuera del rango admitido por el repositorio (`^22.22.3 || >=24.15.0`). [Revalidación del 4 de diciembre](2026-12-04-revalidacion-gateway-inventario.md)
+
+GitHub devuelve HTTP 404 al consultar `package.json` en ese SHA local. El archivo del segundo padre del merge (`1e7448ad319571ccbc167643cfcd7d8f7f6f0207`) está disponible en GitHub y coincide con el del checkout probado por identificador de objeto Git (`70d1432c6adfca435bd88c0b68c7c052111ccb52`). El enlace acredita el rango de Node del archivo. Las pruebas siguen atribuidas al merge local. [`package.json` verificado en GitHub](https://github.com/Taller-SW-Web/G6-Productos-Ofertas-backend/blob/1e7448ad319571ccbc167643cfcd7d8f7f6f0207/package.json)
 
 ## Alcance de UX entregado
 
