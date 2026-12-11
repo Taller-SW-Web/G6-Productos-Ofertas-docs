@@ -49,7 +49,7 @@ Código de las capturas R2: Frontend `0728636af93126f0a7d1cdce1e6c0390d9b4297c`;
 
 ## Regresión responsive de filtros y asociaciones — Chromium
 
-Generada por `tests/h6-responsive-corrections.spec.ts` sobre la rama `correcciones-posteriores`, con modo mock y viewport de altura 900px. Las cuatro capturas de filtros corresponden a cuatro pruebas geométricas obligatorias (búsqueda, categoría, tipo, modelo cuando aplica y estado); también se evalúa teclado y overflow horizontal del documento. La tabla se captura con el modal cerrado y se comprueba su scroll interno, ancho legible y ausencia de ruptura carácter por carácter; capturas separadas confirman que el diálogo de desactivación funciona.
+Generada por `tests/h6-responsive-corrections.spec.ts` sobre la rama `correcciones-posteriores`, con modo mock y viewport de altura 900px. Las cuatro capturas de filtros corresponden a cuatro pruebas geométricas obligatorias (búsqueda, categoría, tipo, modelo cuando aplica y estado); móvil usa una columna, tablet dos, y desde 992px el buscador abarca dos columnas en una rejilla de cinco. También se evalúa teclado y overflow horizontal del documento. La tabla se captura con el modal cerrado y se comprueba su scroll interno, ancho legible y ausencia de ruptura carácter por carácter; capturas separadas confirman que el diálogo de desactivación funciona.
 
 | Evidencia final | Captura |
 |---|---|
