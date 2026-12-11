@@ -1,3 +1,25 @@
+# Integración posterior a R2 — 2026-12-10
+
+## P1-01 — Frontend y master
+
+Frontend #127 integra `master` `7cfe4cbf603080f1cebdd114e8f7a66cbb1532f1` mediante merge normal, HEAD `d1534e06bb393614bfcdc2e857cfb90aa6ff6d8b`. Conserva ambas líneas: `onDismiss` y foco accesible de master; `dismissBehavior`, avisos protegidos, preparación, idempotencia, conteos y contraste de H6. Se revisan también los solapamientos automáticos en BatchStatusPanel, ExportJobPanel, ProductTypeDetailPage y pruebas de catálogo/inventario. No se descartan cambios de otros integrantes ni se usa force-push.
+
+38 unitarias focalizadas y 25 E2E PASS; TypeScript y lint PASS. Los tests de conciliación ahora cierran/restauran el detalle y verifican que permanezcan resumen, recuperación y bloqueo, sin repetir mutaciones. Capturas 390/1440 regeneradas desde el merge e inspeccionadas: véase [evidencia visual](EVIDENCIA_VISUAL.md). CI integral sobre HEAD publicado en el mismo PR.
+
+## P1-02 — MK-001 Bulk
+
+Backend #364 incorpora `a9324ca6be53b6d5b90b6c6ce497154cfadeb546`. El run fallido `48667279814` terminó en arranque de Supabase antes de ejecutar pruebas comerciales; su salida interna estaba redirigida y no se conservó como artefacto, por lo que no se afirma una causa raíz sin evidencia. El nuevo arnés usa puertos libres, servicios necesarios para Storage con health checks vigentes, valida bucket privado, conserva diagnóstico sanitizado si falla y detiene su stack temporal. El arranque local real y consulta de privacidad PASS.
+
+Se corrige además la selección cruzada: Backend #364 usa PR #127 fijado por SHA y rechaza cambios del candidato durante el run. Las suites originales de navegador real, recuperación, almacenamiento, migraciones, performance e idempotencia permanecen intactas. La ejecución definitiva y CI integral se registran por URL en los mismos PR.
+
+## P2-01 — Supabase ya aplicado
+
+Proyecto `slzglmtiyrzygpkiuthf`, bucket `price-audit-exports`, `public=false`, límite `33554432` bytes (32 MiB), MIME exclusivamente `text/csv` y `application/pdf`. Migración productiva **ya aplicada por el solicitante**: `20261210224257`, nombre `g6_h6_price_audit_private_exports_bucket_20261210`. Lecturas de historial y `storage.buckets` confirmadas. [SQL exacto archivado](evidencias/supabase/20261210224257.aplicada.sql), fuera de migradores: **no ejecutar nuevamente**.
+
+El runbook Backend y las referencias históricas se actualizan. Los documentos fuente del plan permanecen como antecedente, no como estado operativo actual. Esta ronda no ejecutó migraciones ni escrituras productivas. Faltan las variables privadas Azure y certificación PDF/CSV con G7, a cargo de Axel. Los dos lotes históricos PROCESSING no se modifican ni reenvían.
+
+Los tres PR se mantienen Draft, sin merge ni despliegue; se espera dictamen final y autorización coordinada. HEAD, CI integral y mergeable definitivos quedan registrados en sus PR para evitar SHAs autorreferentes.
+
 # Reauditoría final de código — R2 (2026-12-10)
 
 Alcance autorizado: mismos PR Backend #364, Frontend #127 y Docs #173, rama `correcciones-posteriores`, todos Draft y sin merge. Backend y contratos son aprobables a nivel de código según la revisión recibida; no se necesita nueva migración SQL ni acceso Azure para este cierre.
@@ -12,7 +34,7 @@ Evidencias en Docs `docs/hito-6/EVIDENCIA_VISUAL.md`. Pruebas focalizadas de int
 
 ## Certificación operativa separada
 
-Por instrucción expresa de la reauditoría, Azure, pruebas reales G7 y Storage productivo no bloquean este cierre de correcciones de código. Axel diagnosticará cola, DLQ, permisos y revisiones de los dos lotes históricos; no se modifican ni reenvían. El solicitante coordina bucket `price-audit-exports` y configuración Supabase. Axel realizará despliegue Azure/Vercel y rollback después de la revisión y los controles aplicables. No se certifica importación masiva ni PDF productivos por pruebas simuladas.
+Por instrucción expresa de la reauditoría, Azure, pruebas reales G7 y Storage productivo no bloquean este cierre de correcciones de código. Axel diagnosticará cola, DLQ, permisos y revisiones de los dos lotes históricos; no se modifican ni reenvían. El bucket `price-audit-exports` ya está creado y verificado en `slzglmtiyrzygpkiuthf` por la migración productiva `20261210224257`: privado, 33554432 bytes, MIME CSV/PDF. Pendientes variables privadas Azure y certificación operativa a cargo de Axel. Axel realizará despliegue Azure/Vercel y rollback después de la revisión y los controles aplicables. No se certifica importación masiva ni PDF productivos por pruebas simuladas.
 
 ## Registro anterior R1 (contexto histórico)
 
@@ -63,7 +85,7 @@ Los HEAD y enlaces definitivos se registran en los PR integrales (no se introduc
 
 ## Evidencia operativa de solo lectura (2026-12-10)
 
-- Proyecto Supabase `slzglmtiyrzygpkiuthf`: `bulk-private` privado, `price-audit-exports` no existe al consultar `storage.buckets`.
+- Proyecto Supabase `slzglmtiyrzygpkiuthf`: `bulk-private` privado, `price-audit-exports` no existía en la consulta histórica R1. Estado actualizado: creado por la migración `20261210224257`, verificado privado, 32 MiB y MIME CSV/PDF; véase el registro de esta ronda.
 - Lotes `f11aaf4f-2866-4ea8-acf8-e4d1f4b5170c` y `5afc2a53-5a18-4b86-b57a-69dacdf14abd`: PROCESSING, Inventario PROCESSING, 0 filas terminales; en el segundo, Catálogo COMPLETED.
 - Resultados Inventario `inventory.bulk.stock.adjust.completed`, schema_version=1, producer=inventory-svc, kind=result. Entregas a `g6.bulk.from.inventory` con sent_at el 28/11 07:12:51 y 07:18:13 UTC, attempts=1, last_error=null.
 - `outbox.event_id` y `payload.message_id` son distintos. El relay actual usa payload.message_id, como exige el contrato. Esa diferencia por sí sola NO demuestra un defecto histórico ni autoriza modificar IDs.
@@ -76,7 +98,7 @@ Los HEAD y enlaces definitivos se registran en los PR integrales (no se introduc
 2. PDF/CSV privados en bucket exclusivo `price-audit-exports`; sin Azure Files ni claves de servidor en VITE.
 3. Solo `EXPORTACION_NO_ADMITIDA` del POST (problem+json, HTTP503) garantiza no INSERT. 500/503 genérico, transporte y respuesta perdida conservan latch. No se borran marcas antiguas masivamente.
 4. No se añadió búsqueda de exportaciones por correlación ni idempotencia durable pública: no existe contrato homologado. Una sesión con incertidumbre previa requiere recuperación asistida con su identidad/filtros/hora y SQL/telemetría de solo lectura; nunca repetir automáticamente. Riesgo residual explícito.
-5. Marco/operador debe autorizar bucket y configuración de servicio; testers G7 deben autorizar dos altas QA y, separadamente, inventario de una unidad en ubicación validada. Esos gates no bloquean el PR de código.
+5. Bucket ya creado y verificado mediante la migración `20261210224257`; Axel debe completar las variables privadas del servicio y su certificación; testers G7 deben autorizar dos altas QA y, separadamente, inventario de una unidad en ubicación validada. Esos gates no bloquean el PR de código.
 6. Axel ejecuta exclusivamente despliegue y rollback productivos, usando SHAs/digests de los PR aprobados. Sin merge/deploy en esta sesión.
 
 ## SIGUIENTE ACCIÓN EXACTA

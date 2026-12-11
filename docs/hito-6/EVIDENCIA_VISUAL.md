@@ -46,3 +46,7 @@ La tabla conserva seis columnas y cuatro ubicaciones de la fixture. A 390px el s
 Las capturas de Catálogo/Inventario/Taxonomía usan mocks; Auditoría usa HTTP interceptado. Son evidencia de interfaz y protección del cliente, sin certificación productiva ni G7. Azure, Storage productivo y lotes históricos quedan para los responsables operativos, fuera del cierre R2 de código.
 
 Código de las capturas R2: Frontend `0728636af93126f0a7d1cdce1e6c0390d9b4297c`; generado con las dos suites H6 (19 PASS) antes del commit, sin cambios de interfaz posteriores; una corrección posterior del arnés API real sirve los bytes persistidos de imagen bajo su hostname de prueba y no altera estas capturas.
+
+## Verificación tras integrar master en Frontend #127
+
+Capturas regeneradas desde el merge de `7cfe4cb` en `d1534e06` (las imágenes sin diferencias conservan sus mismos bytes). 25 E2E focalizadas PASS y 38 unitarias PASS. La inspección confirma distribución horizontal a 390px, modal opaco a 1440px y resumen/recuperación con solicitud PDF bloqueada. Se conserva toda la matriz 390/1440 anterior. [Catálogo con adaptador alternativo](evidencias/alternate-1440.png) acredita también la regresión de inyección del adaptador y carga de imagen de la fixture. Datos mock o HTTP aislado explícitos: no certifican producción.
