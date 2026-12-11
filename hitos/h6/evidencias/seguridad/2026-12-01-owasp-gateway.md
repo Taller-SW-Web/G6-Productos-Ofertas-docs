@@ -25,9 +25,10 @@
 - **Entorno:** Windows local, Node v24.22.0, Docker Desktop 29.9.1, Gateway `http://127.0.0.1:3000` aislado (G7 no real para este ensayo ZAP; issuer/JWKS sintéticos locales; sin upstreams reales/Azure/Service Bus/BD; sin datos reales).
 - **Script:** `hitos/h6/evidencias/seguridad/ensayo-owasp-gateway.ps1` (valida SHA `9d4898d...` por defecto, recompila gateway, ejecuta checks, ejecuta ZAP baseline, detiene gateway).
 - **Comando PowerShell exacto ejecutado (misma ejecución que log/reportes):**
-  `powershell
-  pwsh -NoProfile -File .\hitos\h6\evidencias\seguridad\ensayo-owasp-gateway.ps1 -BackendPath ..\G6-Productos-Ofertas-backend -Port 3000 -OutputPath .\hitos\h6\evidencias\seguridad
-  `
+
+```powershell
+pwsh -NoProfile -File .\hitos\h6\evidencias\seguridad\ensayo-owasp-gateway.ps1 -BackendPath ..\G6-Productos-Ofertas-backend -Port 3000 -OutputPath .\hitos\h6\evidencias\seguridad
+```
 - **Resultado:** PASS compilación/health/401-negativos/CORS. ZAP: exit 2 (advertencias), `FAIL-NEW=0 WARN-NEW=2 PASS=66`.
 
 ### (a) Alertas arrojadas por ZAP Baseline
@@ -58,9 +59,11 @@
 - **Aserciones observadas (creación + árbol cargado, sin skeleton):** `dialogSeen=false`, `payloadVisibleAsText=true`, `payloadTextInDom=true`, `skeletonCount=0`, `loadingBusyCount=0`, `tableRows=8`, `injectedImgCount=0`, `injectedSvgCount=0`, `xssFlag=false`. El payload aparece como texto literal en el DOM del árbol.
 - **Reproducción mínima ejecutable:** `hitos/h6/evidencias/seguridad/reproducir-xss-categoria.mjs` (resuelve `@playwright/test` desde `node_modules` del repo Frontend; no depende de node_modules en Docs).
 - **Comando exacto (desde raíz del repo Frontend, con deps instaladas y frontend mock en 5173):**
-  `powershell
-  node ..\G6-Productos-Ofertas-docs\hitos\h6\evidencias\seguridad\reproducir-xss-categoria.mjs
-  `
+
+```powershell
+node ..\G6-Productos-Ofertas-docs\hitos\h6\evidencias\seguridad\reproducir-xss-categoria.mjs
+```
+
   Opcional: `='..\G6-Productos-Ofertas-frontend'` o `--frontend-root=...`; `='http://127.0.0.1:5173'`.
 - **Verificación de ejecución real:** script ejecutado OK desde checkout Frontend (deps de Frontend instaladas) contra `http://127.0.0.1:5173` mock; devolvió PASS con las aserciones anteriores.
 
@@ -72,8 +75,8 @@
 - **Resultados reales observados (2026-12-11, redactados; ver `auth-g7-2026-12-11.log`):**
   - (a) **Sin token** -> **HTTP 401** `TOKEN_INVALIDO`. **PASS**.
   - (b) **Token inválido** (`Bearer token-invalido`) -> **HTTP 401** `TOKEN_INVALIDO`. **PASS**.
-  - (c) **Cuenta CLIENTE** (JWS real G7, `kxzasd1324@gmail.com`, rol `CLIENTE`, `formatoAcceso: JWS`, RS256, 3 partes) -> **HTTP 403**. **PASS** (rol insuficiente rechazado por gateway; firma/estructura JWS aceptadas por la capa de autenticación y autorización denegó por rol).
-  - (d) **Cuenta GESTOR_COMERCIAL** (JWS real G7, `kjsafss123@gmail.com`, rol `GESTOR_COMERCIAL`, `formatoAcceso: JWS`, RS256, 3 partes) -> **HTTP 503**. **BLOQUEO CONCRETO DE UPSTREAM CATALOG LOCAL NO OPERATIVO (no PASS global, no 200)**.
+  - (c) **Cuenta CLIENTE** (JWS real G7, `QA_CLIENTE`, rol `CLIENTE`, `formatoAcceso: JWS`, RS256, 3 partes) -> **HTTP 403**. **PASS** (rol insuficiente rechazado por gateway; firma/estructura JWS aceptadas por la capa de autenticación y autorización denegó por rol).
+  - (d) **Cuenta GESTOR_COMERCIAL** (JWS real G7, `QA_GESTOR_COMERCIAL`, rol `GESTOR_COMERCIAL`, `formatoAcceso: JWS`, RS256, 3 partes) -> **HTTP 503**. **BLOQUEO CONCRETO DE UPSTREAM CATALOG LOCAL NO OPERATIVO (no PASS global, no 200)**.
     - Detalle: el token JWS superó la verificación de firma RS256/JWKS y el control de rol en gateway (ruta `introspection:false`). La respuesta 503 ocurre al enrutar hacia Catalog local no levantado (upstream dummy/no disponible). **No se atribuye a `GATEWAY_SERVICE_CLIENT_SECRET`.** No se declara PASS global porque no se obtuvo respuesta 200 de Catalog.
 
 ## 4. OWASP-H6-INJ-03

@@ -12,8 +12,8 @@ Configuracion Gateway local (real G7, sin mock ZAP):
 - Upstreams: dummy 127.0.0.1:31998; Catalog local NO levantado (aislamiento)
 
 Tokens (redactados, NO almacenados):
-- G7_TOKEN_GESTOR=<REDACTED_JWT> (kjsafss123@gmail.com, rol GESTOR_COMERCIAL, formatoAcceso=JWS, RS256, 3 partes)
-- G7_TOKEN_CLIENTE=<REDACTED_JWT> (kxzasd1324@gmail.com, rol CLIENTE, formatoAcceso=JWS, RS256, 3 partes)
+- G7_TOKEN_GESTOR=<REDACTED_JWT> (QA_GESTOR_COMERCIAL, rol GESTOR_COMERCIAL, formatoAcceso=JWS, RS256, 3 partes)
+- G7_TOKEN_CLIENTE=<REDACTED_JWT> (QA_CLIENTE, rol CLIENTE, formatoAcceso=JWS, RS256, 3 partes)
 
 Resultados reales observados (2026-12-11):
 CASE=a) sin-token
