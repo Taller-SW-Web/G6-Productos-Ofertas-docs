@@ -14,8 +14,11 @@
 | `combos-svc` | `PASS` (`runtime.mjs`) | `PASS` (`UndiciInstrumentation`) | `PASS` (`postgreSql`) | `PASS` (`observeReceiver`) | `PASS` | `PASS` | `PASS` (`test:observability`) | Pendiente CD |
 | `bulk-svc` | `PASS` (`runtime.mjs`) | `PASS` (`UndiciInstrumentation`) | `PASS` (`postgreSql`) | `PASS` (`observeReceiver`) | `PASS` | `PASS` | `PASS` (`test:observability`) | Pendiente CD |
 
-- **Implementación en Backend (PR #365):** completada en rama `trabajo/castilla/h6-observabilidad-integral-v2`.
-- **CI / Despliegue CD / Certificación runtime Azure:** pendiente de finalización de GitHub Actions, merge y despliegue mediante CD oficial.
+- **Instrumentación disponible por servicio:** implementada en los 9 servicios en rama `trabajo/castilla/h6-observabilidad-integral-v2` (PR #365).
+- **Pruebas compartidas del SDK:** `npm run test:observability` (`22/22` tests compartidos sobre `runtime.mjs`, Workbook, sanitización y filtros). No equivale a 22 pruebas funcionales por microservicio.
+- **Pruebas de integración específicas ejecutadas:** pendientes de ejecución completa en CI de GitHub Actions tras corrección de formato.
+- **Evidencia histórica de Azure:** `env-g6-phase1-chile` configurado con `destination: "log-analytics"` hacia `law-g6-apim-chile`; alertas `ALT-H6-01..02C` verificadas habilitadas.
+- **Nueva certificación Azure:** pendiente de merge a `master` y despliegue mediante CD oficial.
 
 ## 2. Correcciones implementadas
 
