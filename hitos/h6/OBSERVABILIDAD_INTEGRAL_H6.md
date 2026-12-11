@@ -1,9 +1,21 @@
 # Observabilidad Integral Hito 6 — G6 Productos y Ofertas
 
-## 1. Estado de implementación, CI y despliegue
+## 1. Matriz técnica 9/9 y estado real
+
+| Servicio | HTTP entrante | HTTP saliente | PostgreSQL | Service Bus | Correlación W3C | Logs / Métricas | Pruebas locales | Estado Azure |
+|---|---|---|---|---|---|---|---|---|
+| `api-gateway` | `PASS` (`gateway-proxy.ts`) | `PASS` (`UndiciInstrumentation`) | `N/A` | `N/A` | `PARTIAL` (`trust=false` público; interno `PASS`) | `PASS` (`logFields`, `g6.http.*`) | `PASS` (`test:observability`) | Pendiente CD |
+| `catalog-svc` | `PASS` (`runtime.mjs`) | `PASS` (`UndiciInstrumentation`) | `PASS` (`postgreSql`) | `PASS` (`observeReceiver`) | `PASS` | `PASS` | `PASS` (`test:observability`) | Pendiente CD |
+| `taxonomy-svc` | `PASS` (`runtime.mjs`) | `PASS` (`UndiciInstrumentation`) | `PASS` (`postgreSql`) | `PASS` (`observeReceiver`) | `PASS` | `PASS` | `PASS` (`test:observability`) | Pendiente CD |
+| `pricing-svc` | `PASS` (`pricing-http.error.ts`) | `PASS` (`UndiciInstrumentation`) | `PASS` (`postgreSql`) | `PASS` (`observeReceiver`) | `PASS` | `PASS` (`logFields`, `safe-logger.ts`) | `PASS` (`test:observability`) | Pendiente CD |
+| `price-audit-svc` | `PASS` (`runtime.mjs`) | `PASS` (`UndiciInstrumentation`) | `PASS` (`postgreSql`) | `PASS` (`observeReceiver`) | `PASS` | `PASS` (`safe-logger.ts`) | `PASS` (`test:observability`) | Pendiente CD |
+| `promotions-svc` | `PASS` (`runtime.mjs`) | `PASS` (`internal-http.ts` + G5) | `PASS` (`classifyPostgresError`) | `PASS` (`recordServiceBusSettlement`) | `PASS` | `PASS` (`emitOperationalEvent`) | `PASS` (`test:observability`) | Pendiente CD |
+| `inventory-svc` | `PASS` (`runtime.mjs`) | `PASS` (`UndiciInstrumentation`) | `PASS` (`postgreSql`) | `PASS` (`observeReceiver`) | `PASS` | `PASS` (`sanitized-logger.ts`) | `PASS` (`test:observability`) | Pendiente CD |
+| `combos-svc` | `PASS` (`runtime.mjs`) | `PASS` (`UndiciInstrumentation`) | `PASS` (`postgreSql`) | `PASS` (`observeReceiver`) | `PASS` | `PASS` | `PASS` (`test:observability`) | Pendiente CD |
+| `bulk-svc` | `PASS` (`runtime.mjs`) | `PASS` (`UndiciInstrumentation`) | `PASS` (`postgreSql`) | `PASS` (`observeReceiver`) | `PASS` | `PASS` | `PASS` (`test:observability`) | Pendiente CD |
 
 - **Implementación en Backend (PR #365):** completada en rama `trabajo/castilla/h6-observabilidad-integral-v2`.
-- **CI / Despliegue CD / Certificación runtime Azure:** pendiente de aprobación de PR, ejecución de GitHub Actions y despliegue mediante CD oficial.
+- **CI / Despliegue CD / Certificación runtime Azure:** pendiente de finalización de GitHub Actions, merge y despliegue mediante CD oficial.
 
 ## 2. Correcciones implementadas
 
