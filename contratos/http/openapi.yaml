@@ -27274,7 +27274,6 @@ components:
       additionalProperties: true
       required:
       - nombre
-      - logo
     MarcaUpdateMultipart:
       type: object
       properties:
