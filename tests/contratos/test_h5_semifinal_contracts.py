@@ -472,7 +472,13 @@ class H5SemifinalContractTests(unittest.TestCase):
         self.assertEqual(api["asyncapi"], "3.0.0")
         self.assertEqual(api["info"]["version"], "0.7.0-rc.3")
         self.assertEqual(len(api["channels"]), 19)
-        self.assertEqual(len(api["components"]["messages"]), 32)
+        self.assertEqual(len(api["components"]["messages"]), 33)
+        # H6 adds one proposed commercial snapshot on the existing Inventory queue.
+        message = api["components"]["messages"]["CatalogSkuCommercialStateChanged"]
+        self.assertEqual(message["name"], "catalog.sku.commercial-state.changed")
+        self.assertEqual(message["x-consumers"], ["inventory-svc"])
+        self.assertEqual(message["x-contract-status"], "PROPOSED_G6_H6")
+        self.assertEqual(api["channels"]["g6_inventory_from_catalog"]["messages"]["CatalogSkuCommercialStateChanged"]["$ref"], "#/components/messages/CatalogSkuCommercialStateChanged")
         self.assertNotIn("servers", api)
         self.assertNotIn("x-rabbitmq-topology", api)
         self.assertIn("g6.promotions.commands", [channel["address"] for channel in api["channels"].values()])
