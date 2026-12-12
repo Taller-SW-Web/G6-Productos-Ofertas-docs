@@ -260,6 +260,13 @@ class H5SemifinalContractTests(unittest.TestCase):
         self.assertEqual(initial_stock["operationId"], "registrarStockInicial")
         self.assertEqual(initial_stock["security"], [{"userBearer": []}])
         self.assertEqual(initial_stock["x-required-role"], "GESTOR_COMERCIAL")
+        request_schema = initial_stock["requestBody"]["content"]["application/json"]["schema"]
+        self.assertEqual(set(request_schema["required"]), {"operation_id", "product_id", "sku", "quantity", "source_ref"})
+        result_schema = initial_stock["responses"]["200"]["content"]["application/json"]["schema"]
+        self.assertEqual(result_schema["properties"]["movement_id"]["format"], "uuid")
+        self.assertTrue({"movement_id", "source_ref"}.issubset(result_schema["required"]))
+        self.assertEqual(initial_stock["x-error-codes"]["404"], ["SKU_NO_ENCONTRADO"])
+        self.assertTrue({"PRODUCTO_NO_BORRADOR", "SKU_NO_PREPARADO"}.issubset(initial_stock["x-error-codes"]["422"]))
         self.assertEqual(initial_stock["x-required-local-capability"], "INVENTARIO_STOCK_INICIAL_REGISTRAR")
         self.assertEqual(set(added), {("/carga-masiva/productos/importaciones/por-correlacion/{correlationId}", "get"), ("/carga-masiva/productos/exportaciones/por-correlacion/{correlationId}", "get"), ("/combos/{comboId}/reactivar", "post"), ("/cupones/consumos", "post"), ("/cupones/restauraciones", "post"), ("/cupones/operaciones/{operationId}", "get"), ("/inventario/reservas/{reservaId}/estado", "get"), ("/interno/carga-masiva/contenidos/{contentId}", "get"), ("/inventario/administracion/saldos", "get"), ("/inventario/administracion/stock-inicial", "post"), ("/inventario/alertas", "get"), ("/inventario/ubicaciones", "get"), ("/interno/productos/skus/filtrar", "post"), ("/interno/inventario/reservas/{reservaId}/evidencia-cupon", "get"), ("/precios/administracion/productos/{productoId}", "get"), ("/precios/administracion/skus/{sku}", "get"), ("/productos/imagenes", "post")})
         for path in ("/inventario/reservas", "/inventario/reservas/{reservaId}/confirmar", "/inventario/reservas/{reservaId}/liberar", "/inventario/operaciones/{operationId}", "/inventario/disponibilidad", "/inventario/reintegros", "/inventario/conciliaciones-offline", "/cupones/validar"):
