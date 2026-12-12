@@ -73,6 +73,8 @@ channels:
     messages:
       CatalogSkuDeactivated:
         $ref: '#/components/messages/CatalogSkuDeactivated'
+      CatalogSkuCommercialStateChanged:
+        $ref: '#/components/messages/CatalogSkuCommercialStateChanged'
       InventorySkuInitializationRequested:
         $ref: '#/components/messages/InventorySkuInitializationRequested'
     x-producer: catalog-svc
@@ -320,6 +322,7 @@ operations:
       $ref: '#/channels/g6_inventory_from_catalog'
     messages:
     - $ref: '#/channels/g6_inventory_from_catalog/messages/CatalogSkuDeactivated'
+    - $ref: '#/channels/g6_inventory_from_catalog/messages/CatalogSkuCommercialStateChanged'
     - $ref: '#/channels/g6_inventory_from_catalog/messages/InventorySkuInitializationRequested'
     x-producer: catalog
     x-runtime-status: PENDIENTE_IMPLEMENTACION
@@ -329,6 +332,7 @@ operations:
       $ref: '#/channels/g6_inventory_from_catalog'
     messages:
     - $ref: '#/channels/g6_inventory_from_catalog/messages/CatalogSkuDeactivated'
+    - $ref: '#/channels/g6_inventory_from_catalog/messages/CatalogSkuCommercialStateChanged'
     - $ref: '#/channels/g6_inventory_from_catalog/messages/InventorySkuInitializationRequested'
     x-consumer: inventory
     x-runtime-status: PENDIENTE_IMPLEMENTACION
@@ -749,6 +753,32 @@ components:
       - product_id
       - product_version
       - changed_at
+      additionalProperties: false
+    CatalogSkuCommercialStateChangedData:
+      type: object
+      description: >-
+        Incremento interno H6 propuesto. Snapshot efectivo por SKU: padre ACTIVO
+        y variante ACTIVA (o producto simple ACTIVO). product_version siempre es
+        catalog_version del padre, actualizado bajo el mismo bloqueo en cada
+        transición propia o de un hijo. Nunca se compara con sku_version legado.
+        Tras el primer snapshot, desactivaciones legadas no pueden sobrescribirlo.
+      properties:
+        product_id:
+          type: string
+          format: uuid
+        sku:
+          type: string
+          minLength: 1
+        product_version:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        active:
+          type: boolean
+        changed_at:
+          type: string
+          format: date-time
+      required: [product_id, sku, product_version, active, changed_at]
       additionalProperties: false
     CatalogSkuDeactivatedData:
       type: object
@@ -2159,6 +2189,40 @@ components:
       x-transport: azure-service-bus-basic
       x-contract-status: SEMIFINAL_G6
       x-runtime-status: PENDIENTE_IMPLEMENTACION
+    CatalogSkuCommercialStateChanged:
+      name: catalog.sku.commercial-state.changed
+      title: Estado comercial efectivo del SKU
+      contentType: application/json
+      x-producer: catalog-svc
+      x-consumers: [inventory-svc]
+      x-deduplication-key: message_id
+      x-business-idempotency-key: product_id + sku + product_version
+      x-contract-status: PROPOSED_G6_H6
+      x-runtime-status: PENDIENTE_REVISION_Y_DESPLIEGUE
+      x-transport: azure-service-bus-basic
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/MessageEnvelope'
+        - type: object
+          properties:
+            producer:
+              type: string
+              const: catalog-svc
+            schema_version:
+              type: integer
+              const: 1
+            kind:
+              type: string
+              const: event
+            name:
+              type: string
+              const: catalog.sku.commercial-state.changed
+            operation_id:
+              type: string
+              format: uuid
+            data:
+              $ref: '#/components/schemas/CatalogSkuCommercialStateChangedData'
+          required: [producer, schema_version, kind, name, operation_id, data]
     CatalogSkuDeactivated:
       name: catalog.sku.deactivated
       title: catalog.sku.deactivated
