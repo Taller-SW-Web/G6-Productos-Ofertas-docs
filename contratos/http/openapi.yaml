@@ -19974,6 +19974,88 @@ paths:
         - ERROR_INTERNO
         '503':
         - SERVICIO_NO_DISPONIBLE
+  /inventario/administracion/stock-inicial:
+    post:
+      tags: [Inventario]
+      operationId: registrarStockInicial
+      summary: Registrar la primera entrada de stock del producto simple
+      description: >-
+        Requiere un SKU simple preparado en Inventario cuyo producto esté en BORRADOR
+        al validar con Catálogo. La ubicación se resuelve internamente al código activo
+        ALM-LURIN. Acepta una sola carga inicial por SKU y ubicación y rechaza
+        cualquier saldo con historial de movimientos. Un reintento idéntico devuelve
+        el resultado original. Si el producto se activa después de la validación,
+        la entrada en curso puede finalizar.
+      security:
+      - userBearer: []
+      x-owner: inventory-svc
+      x-source-spec: [SPEC-015]
+      x-contract-status: SEMIFINAL_G6
+      x-required-role: GESTOR_COMERCIAL
+      x-required-local-capability: INVENTARIO_STOCK_INICIAL_REGISTRAR
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        description: UUID idéntico al operation_id del cuerpo.
+        schema: {type: string, format: uuid}
+      - name: X-Correlation-Id
+        in: header
+        required: false
+        schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [operation_id, product_id, sku, quantity, source_ref]
+              properties:
+                operation_id: {type: string, format: uuid}
+                product_id: {type: string, format: uuid}
+                sku: {type: string, minLength: 1, maxLength: 128}
+                quantity: {type: integer, minimum: 1, maximum: 2147483647}
+                source_ref: {type: string, minLength: 1, maxLength: 200}
+      x-error-codes:
+        '400': [VALIDACION]
+        '401': [TOKEN_INVALIDO]
+        '403': [SCOPE_INSUFICIENTE]
+        '404': [SKU_NO_ENCONTRADO]
+        '409': [IDEMPOTENCY_CONFLICT, STOCK_INICIAL_YA_REGISTRADO]
+        '422': [PRODUCTO_NO_BORRADOR, SKU_NO_PREPARADO, SKU_NO_ELEGIBLE_STOCK_INICIAL, UBICACION_NO_ENCONTRADA]
+        '429': [RATE_LIMIT_EXCEDIDO]
+        '500': [ERROR_INTERNO]
+        '503': [SERVICIO_NO_DISPONIBLE]
+      responses:
+        '200':
+          description: Entrada registrada o resultado durable del mismo intento
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [operation_id, movement_id, source_ref, sku, location_id, on_hand, reserved, blocked, available, stock_version]
+                properties:
+                  operation_id: {type: string, format: uuid}
+                  movement_id: {type: string, format: uuid, description: Identificador durable del movimiento de Kardex.}
+                  source_ref: {type: string, minLength: 1, maxLength: 200}
+                  sku: {type: string}
+                  location_id: {type: string, format: uuid}
+                  on_hand: {type: integer, minimum: 1}
+                  reserved: {type: integer, minimum: 0}
+                  blocked: {type: integer, minimum: 0}
+                  available: {type: integer, minimum: 1}
+                  stock_version: {type: integer, minimum: 1}
+        '400': {description: VALIDACION, content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
+        '401': {description: TOKEN_INVALIDO, content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
+        '403': {description: SCOPE_INSUFICIENTE, content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
+        '404': {description: El SKU no existe para el producto indicado, content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
+        '409': {description: Conflicto de idempotencia o historial existente, content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
+        '422': {description: "Producto fuera de borrador, SKU sin preparación, modelo no elegible o ubicación inactiva", content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
+        '429': {$ref: '#/components/responses/RateLimitExceeded'}
+        '500': {description: ERROR_INTERNO, content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
+        '503': {description: SERVICIO_NO_DISPONIBLE, content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
   /inventario/alertas:
     get:
       operationId: listarAlertasOperativasInventario
