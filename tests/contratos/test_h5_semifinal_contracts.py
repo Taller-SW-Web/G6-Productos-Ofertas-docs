@@ -253,8 +253,8 @@ class H5SemifinalContractTests(unittest.TestCase):
                 self.assertEqual(current, historical_operation)
             else:
                 self.assertEqual(self.openapi["paths"][path][method], historical_operation, f"H4 operation changed: {method.upper()} {path}")
-        self.assertEqual(len(new_ops), 160)
-        self.assertEqual(len(set(ids)), 160)
+        self.assertEqual(len(new_ops), 161)
+        self.assertEqual(len(set(ids)), 161)
         added = [(p, m) for p, m, op in new_ops if op["operationId"] not in old_ids]
         initial_stock = self.openapi["paths"]["/inventario/administracion/stock-inicial"]["post"]
         self.assertEqual(initial_stock["operationId"], "registrarStockInicial")
@@ -268,7 +268,20 @@ class H5SemifinalContractTests(unittest.TestCase):
         self.assertEqual(initial_stock["x-error-codes"]["404"], ["SKU_NO_ENCONTRADO"])
         self.assertTrue({"PRODUCTO_NO_BORRADOR", "SKU_NO_PREPARADO"}.issubset(initial_stock["x-error-codes"]["422"]))
         self.assertEqual(initial_stock["x-required-local-capability"], "INVENTARIO_STOCK_INICIAL_REGISTRAR")
-        self.assertEqual(set(added), {("/carga-masiva/productos/importaciones/por-correlacion/{correlationId}", "get"), ("/carga-masiva/productos/exportaciones/por-correlacion/{correlationId}", "get"), ("/combos/{comboId}/reactivar", "post"), ("/cupones/consumos", "post"), ("/cupones/restauraciones", "post"), ("/cupones/operaciones/{operationId}", "get"), ("/inventario/reservas/{reservaId}/estado", "get"), ("/interno/carga-masiva/contenidos/{contentId}", "get"), ("/inventario/administracion/saldos", "get"), ("/inventario/administracion/stock-inicial", "post"), ("/inventario/alertas", "get"), ("/inventario/ubicaciones", "get"), ("/interno/productos/skus/filtrar", "post"), ("/interno/inventario/reservas/{reservaId}/evidencia-cupon", "get"), ("/precios/administracion/productos/{productoId}", "get"), ("/precios/administracion/skus/{sku}", "get"), ("/productos/imagenes", "post")})
+        manual_adjust = self.openapi["paths"]["/inventario/administracion/ajustes-stock"]["post"]
+        self.assertEqual(manual_adjust["operationId"], "ajustarStockManual")
+        self.assertEqual(manual_adjust["security"], [{"userBearer": []}])
+        self.assertEqual(manual_adjust["x-required-role"], "GESTOR_COMERCIAL")
+        self.assertEqual(manual_adjust["x-required-local-capability"], "INVENTARIO_STOCK_INICIAL_REGISTRAR")
+        adjust_request = manual_adjust["requestBody"]["content"]["application/json"]["schema"]
+        self.assertEqual(set(adjust_request["required"]), {"operation_id", "product_id", "sku", "expected_stock_version", "target_on_hand", "source_ref"})
+        adjust_result = manual_adjust["responses"]["200"]["content"]["application/json"]["schema"]
+        self.assertEqual(adjust_result["properties"]["movement_id"]["format"], "uuid")
+        self.assertTrue({"movement_id", "source_ref", "on_hand", "reserved", "blocked", "available", "stock_version"}.issubset(adjust_result["required"]))
+        self.assertEqual(manual_adjust["x-error-codes"]["404"], ["SKU_NO_ENCONTRADO"])
+        self.assertEqual(set(manual_adjust["x-error-codes"]["409"]), {"VERSION_STALE", "IDEMPOTENCY_CONFLICT"})
+        self.assertEqual(set(manual_adjust["x-error-codes"]["422"]), {"TARGET_BELOW_COMMITTED_UNITS", "UBICACION_NO_ENCONTRADA", "SKU_NO_ELEGIBLE_AJUSTE", "AJUSTE_SIN_CAMBIOS"})
+        self.assertEqual(set(added), {("/carga-masiva/productos/importaciones/por-correlacion/{correlationId}", "get"), ("/carga-masiva/productos/exportaciones/por-correlacion/{correlationId}", "get"), ("/combos/{comboId}/reactivar", "post"), ("/cupones/consumos", "post"), ("/cupones/restauraciones", "post"), ("/cupones/operaciones/{operationId}", "get"), ("/inventario/reservas/{reservaId}/estado", "get"), ("/interno/carga-masiva/contenidos/{contentId}", "get"), ("/inventario/administracion/ajustes-stock", "post"), ("/inventario/administracion/saldos", "get"), ("/inventario/administracion/stock-inicial", "post"), ("/inventario/alertas", "get"), ("/inventario/ubicaciones", "get"), ("/interno/productos/skus/filtrar", "post"), ("/interno/inventario/reservas/{reservaId}/evidencia-cupon", "get"), ("/precios/administracion/productos/{productoId}", "get"), ("/precios/administracion/skus/{sku}", "get"), ("/productos/imagenes", "post")})
         for path in ("/inventario/reservas", "/inventario/reservas/{reservaId}/confirmar", "/inventario/reservas/{reservaId}/liberar", "/inventario/operaciones/{operationId}", "/inventario/disponibilidad", "/inventario/reintegros", "/inventario/conciliaciones-offline", "/cupones/validar"):
             for method in ("get", "post", "put", "patch", "delete"):
                 if method in old["paths"].get(path, {}) and method in self.openapi["paths"].get(path, {}):
