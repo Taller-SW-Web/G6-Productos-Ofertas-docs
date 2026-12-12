@@ -136,3 +136,7 @@ Rollback coordinado: detener admisión de cambios de estado durante el corte aut
 Riesgos residuales: entrega eventual (no exactly-once), disponibilidad de HTTP Catalog para Combos, autorización/configuración efectiva no verificada, consistencia de revisiones durante el corte, incremento AsyncAPI pendiente de revisión, imágenes históricas requieren operación del gestor y ausencia de certificación de precio/checkout real.
 
 **Veredicto final: NO APTO para la demo integrada hasta completar las verificaciones runtime y externas indicadas. Corrección interna local: PASS; entrega global: PARTIAL. Cambios fuera del alcance: ninguno.**
+
+## Corrección adicional P0-04
+
+Se conserva íntegra la evidencia anterior. La continuación sobre los mismos PR y las pruebas FIS-01 a FIS-16 se documentan en [Perfil físico administrativo en BORRADOR](PERFIL_FISICO_BORRADOR.md).
