@@ -20056,6 +20056,95 @@ paths:
         '429': {$ref: '#/components/responses/RateLimitExceeded'}
         '500': {description: ERROR_INTERNO, content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
         '503': {description: SERVICIO_NO_DISPONIBLE, content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
+  /inventario/administracion/ajustes-stock:
+    post:
+      tags: [Inventario]
+      operationId: ajustarStockManual
+      summary: Ajustar manualmente el stock físico total de un SKU
+      description: >-
+        Ajuste absoluto del stock físico total de un SKU existente en la ubicación
+        activa ALM-LURIN, resuelta internamente por backend. Admite productos simples
+        y variantes individuales en estado ACTIVO/ACTIVA o BORRADOR elegible validado
+        contra Catálogo; rechaza productos o variantes inactivas, SKU padre con variantes
+        y productos simples en BORRADOR sin entrada inicial previa (que deben usar
+        registrarStockInicial). Reutiliza userBearer, rol GESTOR_COMERCIAL y la capacidad
+        local existente INVENTARIO_STOCK_INICIAL_REGISTRAR, cuyo alcance cubre el registro
+        inicial y el ajuste posterior en ALM-LURIN. Exige saldo existente, control de
+        versión optimista, motivo obligatorio y target_on_hand >= reserved + blocked;
+        rechaza ajustes sin cambios y registra Kardex AJUSTE_ABSOLUTO e
+        inventory.stock.changed en Outbox dentro de una sola transacción. Un reintento
+        idéntico del mismo actor y datos devuelve el resultado durable original.
+      security:
+      - userBearer: []
+      x-owner: inventory-svc
+      x-source-spec: [SPEC-015]
+      x-contract-status: SEMIFINAL_G6
+      x-required-role: GESTOR_COMERCIAL
+      x-required-local-capability: INVENTARIO_STOCK_INICIAL_REGISTRAR
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        description: UUID idéntico al operation_id del cuerpo.
+        schema: {type: string, format: uuid}
+      - name: X-Correlation-Id
+        in: header
+        required: false
+        schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [operation_id, product_id, sku, expected_stock_version, target_on_hand, source_ref]
+              properties:
+                operation_id: {type: string, format: uuid}
+                product_id: {type: string, format: uuid}
+                sku: {type: string, minLength: 1, maxLength: 128}
+                expected_stock_version: {type: integer, minimum: 0, maximum: 9007199254740991}
+                target_on_hand: {type: integer, minimum: 0, maximum: 2147483647}
+                source_ref: {type: string, minLength: 1, maxLength: 200}
+      x-error-codes:
+        '400': [VALIDACION]
+        '401': [TOKEN_INVALIDO]
+        '403': [SCOPE_INSUFICIENTE]
+        '404': [SKU_NO_ENCONTRADO]
+        '409': [VERSION_STALE, IDEMPOTENCY_CONFLICT]
+        '422': [TARGET_BELOW_COMMITTED_UNITS, UBICACION_NO_ENCONTRADA, SKU_NO_ELEGIBLE_AJUSTE, AJUSTE_SIN_CAMBIOS]
+        '429': [RATE_LIMIT_EXCEDIDO]
+        '500': [ERROR_INTERNO]
+        '503': [SERVICIO_NO_DISPONIBLE]
+      responses:
+        '200':
+          description: Ajuste registrado o resultado durable del mismo intento
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [operation_id, movement_id, sku, location_id, source_ref, on_hand, reserved, blocked, available, stock_version]
+                properties:
+                  operation_id: {type: string, format: uuid}
+                  movement_id: {type: string, format: uuid, description: Identificador durable del movimiento de Kardex.}
+                  sku: {type: string}
+                  location_id: {type: string, format: uuid}
+                  source_ref: {type: string, minLength: 1, maxLength: 200}
+                  on_hand: {type: integer, minimum: 0}
+                  reserved: {type: integer, minimum: 0}
+                  blocked: {type: integer, minimum: 0}
+                  available: {type: integer, minimum: 0}
+                  stock_version: {type: integer, minimum: 1}
+        '400': {description: VALIDACION, content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
+        '401': {description: TOKEN_INVALIDO, content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
+        '403': {description: SCOPE_INSUFICIENTE, content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
+        '404': {description: "SKU, producto asociado o saldo inexistente", content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
+        '409': {description: "Versión obsoleta o conflicto de idempotencia", content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
+        '422': {description: "Cantidad inferior a compromisos, ubicación inactiva, SKU no elegible o ajuste sin cambios", content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
+        '429': {$ref: '#/components/responses/RateLimitExceeded'}
+        '500': {description: ERROR_INTERNO, content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
+        '503': {description: SERVICIO_NO_DISPONIBLE, content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}}
   /inventario/alertas:
     get:
       operationId: listarAlertasOperativasInventario

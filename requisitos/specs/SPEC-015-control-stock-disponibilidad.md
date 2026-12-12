@@ -1104,6 +1104,43 @@ recupera el resultado original, incluidos `source_ref` y el identificador de Kar
 
 Consulta el [recorrido y la evidencia H6](../../hitos/h6/STOCK_INICIAL_MANUAL.md).
 
+## 26.2. Actualización manual del stock físico (ajuste absoluto)
+
+La capacidad local existente `INVENTARIO_STOCK_INICIAL_REGISTRAR` autoriza las dos
+operaciones de escritura manual de stock en `ALM-LURIN`: el registro inicial (§26.1)
+y el ajuste manual posterior del stock físico total. Se mantiene su identificador
+histórico y la lista local `INVENTORY_G7_STOCK_INITIAL_GRANTS`; este alcance ampliado
+no cubre traslados, otras ubicaciones ni otros roles.
+
+`POST /api/v1/inventario/administracion/ajustes-stock` (`operationId: ajustarStockManual`)
+permite a un `GESTOR_COMERCIAL` autorizado fijar un nuevo `target_on_hand` entero
+(`0..2147483647`) para un saldo ya existente en `ALM-LURIN`, enviando `operation_id`
+idéntico a `Idempotency-Key`, `product_id`, `sku`, `expected_stock_version` y motivo
+obligatorio `source_ref` (`1..200` caracteres). La ubicación se resuelve internamente
+a `ALM-LURIN` activa y nunca se recibe del cliente.
+
+Antes de abrir la transacción, Inventario valida la elegibilidad contra Catálogo
+(`GET /api/v1/productos/administracion/{productoId}` y, cuando el producto tiene
+variantes, `GET /api/v1/productos/{productoId}/variantes` paginado hasta verificar la
+variante exacta): admite productos simples `ACTIVO` o `BORRADOR` elegible y variantes
+individuales `ACTIVA` o `BORRADOR` elegible; rechaza productos o variantes inactivas,
+el SKU padre de un producto con variantes y cualquier estado desconocido. Un producto
+simple en `BORRADOR` con saldo cero, versión cero y sin Kardex previo debe usar
+`POST /api/v1/inventario/administracion/stock-inicial` y se rechaza con
+`422 SKU_NO_ELEGIBLE_AJUSTE`.
+
+Dentro de una única transacción atómica, Inventario verifica el replay idempotente,
+bloquea el saldo existente con `SELECT FOR UPDATE`, valida `expected_stock_version`
+(`409 VERSION_STALE`), `target_on_hand >= reserved + blocked`
+(`422 TARGET_BELOW_COMMITTED_UNITS`) y cambio efectivo (`422 AJUSTE_SIN_CAMBIOS`),
+actualiza `on_hand` e incrementa `stock_version` exactamente una vez sin modificar
+reservas, bloqueos ni umbrales, registra la operación (`AJUSTE_ABSOLUTO`, intención
+`manual.absolute-stock-adjustment`), inserta el movimiento firmado en `inventory.kardex`
+y emite `inventory.stock.changed` en Outbox hacia las entregas existentes (`R12` Combos
+y `R13` Promociones). Un reintento idéntico del mismo actor y payload devuelve el
+resultado durable original; reutilizar la clave con otro actor, intención o datos
+responde `409 IDEMPOTENCY_CONFLICT`.
+
 # 27. Kardex
 
 Toda mutación autoritativa de saldo debe ser trazable.

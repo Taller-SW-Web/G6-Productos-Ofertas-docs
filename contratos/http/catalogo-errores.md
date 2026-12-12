@@ -127,6 +127,10 @@ Los consumidores deben ramificar por `Problem.code`, nunca por `title` o `detail
 | `PRODUCTO_NO_BORRADOR` | El producto indicado dejó de estar en borrador. |
 | `SKU_NO_PREPARADO` | Inventario aún no confirmó la preparación del SKU. |
 | `SKU_NO_ELEGIBLE_STOCK_INICIAL` | Catálogo indica que el producto tiene variantes. |
+| `VERSION_STALE` | El saldo cambió desde la última lectura; recargar y reconfirmar con una nueva clave de idempotencia. |
+| `TARGET_BELOW_COMMITTED_UNITS` | El stock físico solicitado es inferior a la suma de unidades reservadas y bloqueadas. |
+| `SKU_NO_ELEGIBLE_AJUSTE` | El estado del producto o variante, el uso de un SKU padre con variantes o la ausencia de entrada inicial impide el ajuste manual. |
+| `AJUSTE_SIN_CAMBIOS` | El nuevo stock físico solicitado es igual al saldo físico actual. |
 
 | `CODIGO_BARRAS_NO_ENCONTRADO` | El código de barras recibido no puede resolverse a un SKU vendible para la integración autorizada. |
 
