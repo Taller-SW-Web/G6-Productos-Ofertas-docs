@@ -123,6 +123,8 @@ Los consumidores deben ramificar por `Problem.code`, nunca por `title` o `detail
 | `TRASLADO_NO_RECIBIBLE` | El traslado ya está cerrado o no admite nuevas recepciones. |
 | `CANTIDAD_RECIBIDA_EXCEDE_TRASLADO` | La recepción supera la cantidad aún pendiente. |
 | `DISPOSICION_RECEPCION_INVALIDA` | La disposición de recepción no es válida para la operación. |
+| `STOCK_INICIAL_YA_REGISTRADO` | El SKU y la ubicación ya tienen existencias o historial de movimientos. |
+| `SKU_NO_ELEGIBLE_STOCK_INICIAL` | Catálogo no confirma un producto simple en borrador con ese SKU preparado. |
 
 | `CODIGO_BARRAS_NO_ENCONTRADO` | El código de barras recibido no puede resolverse a un SKU vendible para la integración autorizada. |
 

@@ -1084,6 +1084,26 @@ La creación repetida del mismo SKU no debe generar saldos duplicados.
 
 ---
 
+## 26.1. Registro manual del stock inicial
+
+Después de la preparación de un SKU simple, un gestor comercial con la capacidad local
+`INVENTARIO_STOCK_INICIAL_REGISTRAR` puede registrar una entrada física opcional en
+`ALM-LURIN` desde Control de stock. Inventario verifica por backend que el SKU coincide,
+que su preparación ha concluido y que Catálogo lo informa en estado `BORRADOR`
+al validar. Si la activación ocurre después de esa validación, la entrada en curso
+puede finalizar.
+
+`POST /api/v1/inventario/administracion/stock-inicial` recibe la cantidad entera
+positiva, una referencia obligatoria, el producto, el SKU y el `operation_id` igual
+a `Idempotency-Key`. La primera entrada genera saldo, Kardex, auditoría de actor
+y referencia, e `inventory.stock.changed` en Outbox, dentro de una misma transacción.
+Se admite una única entrada inicial por SKU y ubicación y se rechazan los saldos
+con historial incluso cuando su cantidad es cero. La exclusión se garantiza también
+con peticiones concurrentes. Repetir el mismo intento con el mismo actor y datos
+recupera el resultado original.
+
+Consulta el [recorrido y la evidencia H6](../../hitos/h6/STOCK_INICIAL_MANUAL.md).
+
 # 27. Kardex
 
 Toda mutación autoritativa de saldo debe ser trazable.

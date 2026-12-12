@@ -253,10 +253,15 @@ class H5SemifinalContractTests(unittest.TestCase):
                 self.assertEqual(current, historical_operation)
             else:
                 self.assertEqual(self.openapi["paths"][path][method], historical_operation, f"H4 operation changed: {method.upper()} {path}")
-        self.assertEqual(len(new_ops), 159)
-        self.assertEqual(len(set(ids)), 159)
+        self.assertEqual(len(new_ops), 160)
+        self.assertEqual(len(set(ids)), 160)
         added = [(p, m) for p, m, op in new_ops if op["operationId"] not in old_ids]
-        self.assertEqual(set(added), {("/carga-masiva/productos/importaciones/por-correlacion/{correlationId}", "get"), ("/carga-masiva/productos/exportaciones/por-correlacion/{correlationId}", "get"), ("/combos/{comboId}/reactivar", "post"), ("/cupones/consumos", "post"), ("/cupones/restauraciones", "post"), ("/cupones/operaciones/{operationId}", "get"), ("/inventario/reservas/{reservaId}/estado", "get"), ("/interno/carga-masiva/contenidos/{contentId}", "get"), ("/inventario/administracion/saldos", "get"), ("/inventario/alertas", "get"), ("/inventario/ubicaciones", "get"), ("/interno/productos/skus/filtrar", "post"), ("/interno/inventario/reservas/{reservaId}/evidencia-cupon", "get"), ("/precios/administracion/productos/{productoId}", "get"), ("/precios/administracion/skus/{sku}", "get"), ("/productos/imagenes", "post")})
+        initial_stock = self.openapi["paths"]["/inventario/administracion/stock-inicial"]["post"]
+        self.assertEqual(initial_stock["operationId"], "registrarStockInicial")
+        self.assertEqual(initial_stock["security"], [{"userBearer": []}])
+        self.assertEqual(initial_stock["x-required-role"], "GESTOR_COMERCIAL")
+        self.assertEqual(initial_stock["x-required-local-capability"], "INVENTARIO_STOCK_INICIAL_REGISTRAR")
+        self.assertEqual(set(added), {("/carga-masiva/productos/importaciones/por-correlacion/{correlationId}", "get"), ("/carga-masiva/productos/exportaciones/por-correlacion/{correlationId}", "get"), ("/combos/{comboId}/reactivar", "post"), ("/cupones/consumos", "post"), ("/cupones/restauraciones", "post"), ("/cupones/operaciones/{operationId}", "get"), ("/inventario/reservas/{reservaId}/estado", "get"), ("/interno/carga-masiva/contenidos/{contentId}", "get"), ("/inventario/administracion/saldos", "get"), ("/inventario/administracion/stock-inicial", "post"), ("/inventario/alertas", "get"), ("/inventario/ubicaciones", "get"), ("/interno/productos/skus/filtrar", "post"), ("/interno/inventario/reservas/{reservaId}/evidencia-cupon", "get"), ("/precios/administracion/productos/{productoId}", "get"), ("/precios/administracion/skus/{sku}", "get"), ("/productos/imagenes", "post")})
         for path in ("/inventario/reservas", "/inventario/reservas/{reservaId}/confirmar", "/inventario/reservas/{reservaId}/liberar", "/inventario/operaciones/{operationId}", "/inventario/disponibilidad", "/inventario/reintegros", "/inventario/conciliaciones-offline", "/cupones/validar"):
             for method in ("get", "post", "put", "patch", "delete"):
                 if method in old["paths"].get(path, {}) and method in self.openapi["paths"].get(path, {}):
